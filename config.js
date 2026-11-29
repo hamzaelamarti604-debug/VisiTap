@@ -257,7 +257,7 @@ const PROFILES = [
     slug: "cabinet-boukhalf",
     firstName: "Cabinet",
     lastName: "Boukhalf",
-    nameAr: "مكتب الأستاذ الدكتور جلال أشرف بوخلف",
+    nameAr: "مكتب الأستاذ الدكتور جلال أشرف بوخالف",
     profession: "Cabinet d'avocat · Conseil juridique",
     company: "Dr. Jalal Achraf Boukhalf · Avocat au Barreau de Rabat",
     photo: "/photos/cabinet-boukhalf.jpg",
@@ -312,15 +312,15 @@ const PROFILES = [
     i18n: {
       ar: {
         firstName: "مكتب",
-        lastName: "الأستاذ بوخلف",
+        lastName: "الأستاذ بوخالف",
         nameAr: "Cabinet Dr. Jalal Achraf Boukhalf",
         profession: "مكتب محاماة · استشارات قانونية",
-        company: "الدكتور جلال أشرف بوخلف · محام بهيئة الرباط",
+        company: "الدكتور جلال أشرف بوخالف · محام بهيئة الرباط",
         description: "مكتب محاماة واستشارات قانونية بمدينة الرباط، ينتمي إلى هيئة المحامين بالرباط، ويتمتع بخبرة تزيد عن ستة عشر سنة في الممارسة القانونية مع التركيز على السرية والمهنية.",
         address: "الرباط، المغرب",
         whatsappLabel: "حجز موعد",
         whatsappSubtitle: "كتابة المكتب · واتساب",
-        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخلف بخصوص: ",
+        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخالف بخصوص: ",
         servicesTitle: "تواصل معنا",
         actions: [
           { label: "رشيد الرميدي", sub: "كاتب إداري · ⁦0661 07 76 71⁩", url: "tel:+212661077671", icon: "phone" }
@@ -331,7 +331,7 @@ const PROFILES = [
           { label: "أكثر من 16 سنة", sub: "من الممارسة القانونية", icon: "trophy" },
           { label: "هيئة الرباط", sub: "محام مسجل", icon: "scale" },
           { label: "السرية", sub: "السر المهني", icon: "shield" },
-          { label: "دكتور في القانون", sub: "ذ. ج. أ. بوخلف", icon: "grad" }
+          { label: "دكتور في القانون", sub: "ذ. ج. أ. بوخالف", icon: "grad" }
         ],
         companiesTitle: "التخصصات والخدمات القانونية",
         companies: [
@@ -404,16 +404,16 @@ const PROFILES = [
         nameAr: "Bureau Dr. Jalal Achraf Boukhalf",
         profession: "محام · دكتور في القانون",
         company: "محام بهيئة الرباط",
-        description: "الأستاذ جلال أشرف بوخلف، محام بهيئة الرباط ودكتور في القانون، يمارس المهنة منذ أكثر من ستة عشر سنة. يقدم الاستشارة والدفاع للأشخاص والشركات والإدارات أمام جميع المحاكم المغربية.",
+        description: "الأستاذ جلال أشرف بوخالف، محام بهيئة الرباط ودكتور في القانون، يمارس المهنة منذ أكثر من ستة عشر سنة. يقدم الاستشارة والدفاع للأشخاص والشركات والإدارات أمام جميع المحاكم المغربية.",
         address: "الرباط، المغرب",
         whatsappLabel: "حجز موعد",
         whatsappSubtitle: "عبر كتابة المكتب",
-        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخلف بخصوص: ",
+        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخالف بخصوص: ",
         servicesTitle: "تواصل",
         actions: [
           { label: "المكتب", sub: "التخصصات ومعلومات الاتصال", url: "/cabinet-boukhalf", icon: "briefcase" }
         ],
-        saveSubtitle: "حفظ الأستاذ بوخلف في هاتفك",
+        saveSubtitle: "حفظ الأستاذ بوخالف في هاتفك",
         badgesTitle: "باختصار",
         badges: [
           { label: "دكتور في القانون", sub: "شهادة جامعية", icon: "grad" },
