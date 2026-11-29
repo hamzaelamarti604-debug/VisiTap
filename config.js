@@ -259,7 +259,7 @@ const PROFILES = [
     lastName: "Moutchou",
     profession: "Comptable agréé",
     company: "B.E.C.J · Bureau d'Études & Conseils Juridiques",
-    photo: "/photos/hassan-moutchou-becj.jpg",
+    photo: "/photos/hassan-moutchou-becj2.jpg",
     description: "Comptable agréé à Agadir. Le bureau B.E.C.J accompagne entreprises, commerçants et porteurs de projets : comptabilité, fiscalité, création de société, études de projets, contrôle de gestion et conseil juridique.",
 
     phone: "+212 6 46 72 08 43",
