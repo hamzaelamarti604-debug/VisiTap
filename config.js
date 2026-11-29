@@ -253,6 +253,182 @@ const PROFILES = [
   },
 
   {
+    // CABINET DR. JALAL ACHRAF BOUKHALF (Rabat) — profil du cabinet, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "cabinet-boukhalf",
+    firstName: "Cabinet",
+    lastName: "Boukhalf",
+    nameAr: "مكتب الأستاذ الدكتور جلال أشرف بوخلف",
+    profession: "Cabinet d'avocat · Conseil juridique",
+    company: "Dr. Jalal Achraf Boukhalf · Avocat au Barreau de Rabat",
+    photo: "/photos/cabinet-boukhalf.jpg",
+    description: "Cabinet d'avocat et de conseil juridique à Rabat, inscrit au Barreau de Rabat. Plus de 16 ans de pratique du droit, avec un attachement particulier à la confidentialité et au professionnalisme.",
+
+    phone: "+212 6 61 07 76 71",
+    email: "rachidlhaj092@gmail.com",
+    address: "Rabat, Maroc",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rabat%2C%20Maroc",
+
+    whatsapp: "+212719193666",
+    whatsappLabel: "Prendre rendez-vous",
+    whatsappSubtitle: "Secrétariat du cabinet · WhatsApp",
+    whatsappMessage: "Bonjour, je souhaite prendre rendez-vous avec Maître Boukhalf au sujet de : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Rachid Rmidi", sub: "Secrétaire administratif · 0661 07 76 71", url: "tel:+212661077671", icon: "phone" }
+    ],
+    saveSubtitle: "Enregistrer le cabinet dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Le cabinet",
+    badges: [
+      { label: "+16 ans", sub: "de pratique du droit", icon: "trophy" },
+      { label: "Barreau de Rabat", sub: "avocat inscrit", icon: "scale" },
+      { label: "Confidentialité", sub: "secret professionnel", icon: "shield" },
+      { label: "Docteur en droit", sub: "Dr. J. A. Boukhalf", icon: "grad" }
+    ],
+    companiesTitle: "Domaines d'intervention",
+    companies: [
+      { name: "Droit de la famille", text: "Litiges familiaux : mariage, divorce, garde des enfants, pension alimentaire, polygamie… Accompagnement des Marocains et des étrangers dans les dossiers de mariage mixte.",
+        tags: ["Mariage", "Divorce", "Garde", "Pension alimentaire", "Mariage mixte"] },
+      { name: "Droit administratif & marchés publics", text: "Relations entre l'administration et les citoyens, suivi des dossiers de marchés publics et des contrats.",
+        tags: ["Contentieux administratif", "Marchés publics", "Contrats"] },
+      { name: "Civil, commercial & sociétés", text: "Consultations juridiques, rédaction de contrats, suivi des affaires de droit privé, d'immobilier et de commerce.",
+        tags: ["Consultations", "Rédaction de contrats", "Immobilier", "Sociétés"] },
+      { name: "Affaires pénales", text: "Plaidoirie et représentation dans les dossiers criminels : terrorisme, viol, blanchiment d'argent…",
+        tags: ["Défense pénale", "Plaidoirie", "Représentation"] },
+      { name: "Délits", text: "Accidents de la circulation, flagrants délits avec ou sans détention.",
+        tags: ["Accidents de la route", "Flagrant délit", "Détention"] }
+    ],
+    chipGroups: [
+      { title: "Toutes les juridictions du Maroc", items: ["Civiles", "Commerciales", "Administratives", "Sociales", "Sportives", "Pénales", "Immobilières"] },
+      { title: "Pour qui", items: ["Particuliers", "Personnes morales", "Entreprises", "Administrations", "Marocains du monde & étrangers"] }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "مكتب",
+        lastName: "الأستاذ بوخلف",
+        nameAr: "Cabinet Dr. Jalal Achraf Boukhalf",
+        profession: "مكتب محاماة · استشارات قانونية",
+        company: "الدكتور جلال أشرف بوخلف · محام بهيئة الرباط",
+        description: "مكتب محاماة واستشارات قانونية بمدينة الرباط، ينتمي إلى هيئة المحامين بالرباط، ويتمتع بخبرة تزيد عن ستة عشر سنة في الممارسة القانونية مع التركيز على السرية والمهنية.",
+        address: "الرباط، المغرب",
+        whatsappLabel: "حجز موعد",
+        whatsappSubtitle: "كتابة المكتب · واتساب",
+        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخلف بخصوص: ",
+        servicesTitle: "تواصل معنا",
+        actions: [
+          { label: "رشيد الرميدي", sub: "كاتب إداري · 0661 07 76 71", url: "tel:+212661077671", icon: "phone" }
+        ],
+        saveSubtitle: "حفظ المكتب في هاتفك",
+        badgesTitle: "المكتب",
+        badges: [
+          { label: "أكثر من 16 سنة", sub: "من الممارسة القانونية", icon: "trophy" },
+          { label: "هيئة الرباط", sub: "محام مسجل", icon: "scale" },
+          { label: "السرية", sub: "السر المهني", icon: "shield" },
+          { label: "دكتور في القانون", sub: "ذ. ج. أ. بوخلف", icon: "grad" }
+        ],
+        companiesTitle: "التخصصات والخدمات القانونية",
+        companies: [
+          { name: "قانون الأسرة", text: "معالجة النزاعات الأسرية وقضايا الزواج والطلاق والحضانة والنفقة والتعدد… بالإضافة إلى مرافقة المغاربة والأجانب في ملفات الزواج المختلط.",
+            tags: ["الزواج", "الطلاق", "الحضانة", "النفقة", "الزواج المختلط"] },
+          { name: "القانون الإداري والصفقات العمومية", text: "تنظيم العلاقة بين الإدارة والمواطن، ومتابعة ملفات الصفقات العمومية والعقود.",
+            tags: ["المنازعات الإدارية", "الصفقات العمومية", "العقود"] },
+          { name: "القضايا المدنية والتجارية والشركات", text: "تقديم الاستشارات القانونية وصياغة العقود ومتابعة قضايا القانون الخاص والعقار والتجارة.",
+            tags: ["استشارات", "صياغة العقود", "العقار", "الشركات"] },
+          { name: "القضايا الجنائية", text: "الترافع والتمثيل القانوني في الملفات الجنائية: الإرهاب، الاغتصاب، غسيل الأموال…",
+            tags: ["الدفاع الجنائي", "الترافع", "التمثيل القانوني"] },
+          { name: "القضايا الجنحية", text: "حوادث السير، جنح تلبسية تأديبية سراح، وجنح تلبسية تأديبية اعتقال.",
+            tags: ["حوادث السير", "التلبس", "الاعتقال"] }
+        ],
+        chipGroups: [
+          { title: "جميع المحاكم المغربية", items: ["مدنية", "تجارية", "إدارية", "اجتماعية", "رياضية", "جنائية", "عقارية"] },
+          { title: "لمن نقدم خدماتنا", items: ["الأشخاص الذاتيون", "الأشخاص الاعتباريون", "الشركات", "الإدارات", "المغاربة المقيمون بالخارج والأجانب"] }
+        ]
+      }
+    }
+  },
+
+  {
+    // DR. JALAL ACHRAF BOUKHALF (Rabat) — profil personnel, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "jalal-achraf-boukhalf",
+    firstName: "Jalal Achraf",
+    lastName: "Boukhalf",
+    nameAr: "الدكتور جلال أشرف بوخلف",
+    profession: "Avocat · Docteur en droit",
+    company: "Avocat au Barreau de Rabat",
+    photo: "/photos/jalal-achraf-boukhalf.jpg",
+    description: "Avocat au Barreau de Rabat et docteur en droit, Maître Jalal Achraf Boukhalf exerce depuis plus de 16 ans. Il conseille et défend particuliers, entreprises et administrations devant toutes les juridictions du Maroc.",
+
+    phone: "+212 6 61 07 76 71",
+    email: "rachidlhaj092@gmail.com",
+    address: "Rabat, Maroc",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rabat%2C%20Maroc",
+
+    whatsapp: "+212719193666",
+    whatsappLabel: "Prendre rendez-vous",
+    whatsappSubtitle: "Via le secrétariat du cabinet",
+    whatsappMessage: "Bonjour, je souhaite prendre rendez-vous avec Maître Boukhalf au sujet de : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Le cabinet", sub: "Domaines d'intervention et contacts", url: "/cabinet-boukhalf", icon: "briefcase" }
+    ],
+    saveSubtitle: "Enregistrer Maître Boukhalf dans votre téléphone",
+    website: "",
+
+    badgesTitle: "En bref",
+    badges: [
+      { label: "Docteur en droit", sub: "titre universitaire", icon: "grad" },
+      { label: "Barreau de Rabat", sub: "avocat inscrit", icon: "scale" },
+      { label: "+16 ans", sub: "de pratique du droit", icon: "trophy" },
+      { label: "Confidentialité", sub: "secret professionnel", icon: "shield" }
+    ],
+    chipGroups: [
+      { title: "Domaines", items: ["Droit de la famille", "Droit administratif", "Marchés publics", "Civil & commercial", "Sociétés", "Immobilier", "Pénal", "Délits"] }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "جلال أشرف",
+        lastName: "بوخلف",
+        nameAr: "Dr. Jalal Achraf Boukhalf",
+        profession: "محام · دكتور في القانون",
+        company: "محام بهيئة الرباط",
+        description: "الأستاذ جلال أشرف بوخلف، محام بهيئة الرباط ودكتور في القانون، يمارس المهنة منذ أكثر من ستة عشر سنة. يقدم الاستشارة والدفاع للأشخاص والشركات والإدارات أمام جميع المحاكم المغربية.",
+        address: "الرباط، المغرب",
+        whatsappLabel: "حجز موعد",
+        whatsappSubtitle: "عبر كتابة المكتب",
+        whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخلف بخصوص: ",
+        servicesTitle: "تواصل",
+        actions: [
+          { label: "المكتب", sub: "التخصصات ومعلومات الاتصال", url: "/cabinet-boukhalf", icon: "briefcase" }
+        ],
+        saveSubtitle: "حفظ الأستاذ بوخلف في هاتفك",
+        badgesTitle: "باختصار",
+        badges: [
+          { label: "دكتور في القانون", sub: "شهادة جامعية", icon: "grad" },
+          { label: "هيئة الرباط", sub: "محام مسجل", icon: "scale" },
+          { label: "أكثر من 16 سنة", sub: "من الممارسة القانونية", icon: "trophy" },
+          { label: "السرية", sub: "السر المهني", icon: "shield" }
+        ],
+        chipGroups: [
+          { title: "مجالات التدخل", items: ["قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
+        ]
+      }
+    }
+  },
+
+  {
     // HASSAN MOUTCHOU — B.E.C.J, comptable agréé (Agadir) — vraie carte client, ne pas supprimer
     slug: "hassan-moutchou",
     firstName: "Hassan",
