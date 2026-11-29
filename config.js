@@ -323,7 +323,7 @@ const PROFILES = [
         whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخلف بخصوص: ",
         servicesTitle: "تواصل معنا",
         actions: [
-          { label: "رشيد الرميدي", sub: "كاتب إداري · 0661 07 76 71", url: "tel:+212661077671", icon: "phone" }
+          { label: "رشيد الرميدي", sub: "كاتب إداري · ⁦0661 07 76 71⁩", url: "tel:+212661077671", icon: "phone" }
         ],
         saveSubtitle: "حفظ المكتب في هاتفك",
         badgesTitle: "المكتب",
@@ -357,9 +357,9 @@ const PROFILES = [
   {
     // DR. JALAL ACHRAF BOUKHALF (Rabat) — profil personnel, bilingue FR / AR — vraie carte client, ne pas supprimer
     slug: "jalal-achraf-boukhalf",
-    firstName: "Jalal Achraf",
+    firstName: "Bureau Dr. Jalal Achraf",
     lastName: "Boukhalf",
-    nameAr: "الدكتور جلال أشرف بوخلف",
+    nameAr: "رشيد الرميدي",
     profession: "Avocat · Docteur en droit",
     company: "Avocat au Barreau de Rabat",
     photo: "/photos/jalal-achraf-boukhalf.jpg",
@@ -399,9 +399,9 @@ const PROFILES = [
     lang: "fr",
     i18n: {
       ar: {
-        firstName: "جلال أشرف",
-        lastName: "بوخلف",
-        nameAr: "Dr. Jalal Achraf Boukhalf",
+        firstName: "رشيد",
+        lastName: "الرميدي",
+        nameAr: "Bureau Dr. Jalal Achraf Boukhalf",
         profession: "محام · دكتور في القانون",
         company: "محام بهيئة الرباط",
         description: "الأستاذ جلال أشرف بوخلف، محام بهيئة الرباط ودكتور في القانون، يمارس المهنة منذ أكثر من ستة عشر سنة. يقدم الاستشارة والدفاع للأشخاص والشركات والإدارات أمام جميع المحاكم المغربية.",
