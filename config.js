@@ -253,6 +253,57 @@ const PROFILES = [
   },
 
   {
+    // HASSAN MOUTCHOU — B.E.C.J, comptable agréé (Agadir) — vraie carte client, ne pas supprimer
+    slug: "hassan-moutchou",
+    firstName: "Hassan",
+    lastName: "Moutchou",
+    profession: "Comptable agréé",
+    company: "B.E.C.J · Bureau d'Études & Conseils Juridiques",
+    photo: "/photos/hassan-moutchou.jpg",
+    description: "Comptable agréé à Agadir. Le bureau B.E.C.J accompagne entreprises, commerçants et porteurs de projets : comptabilité, fiscalité, création de société, études de projets, contrôle de gestion et conseil juridique.",
+
+    phone: "+212 6 46 72 08 43",
+    phone2: "+212 5 28 21 00 37",
+    email: "hassan.becj@gmail.com",
+    address: "Lot A N° 576, Cité Al Qods, Agadir",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cit%C3%A9%20Al%20Qods%2C%20Agadir",
+
+    whatsapp: "+212646720843",
+    whatsappLabel: "Demander un rendez-vous",
+    whatsappSubtitle: "Réponse sur WhatsApp",
+    whatsappMessage: "Bonjour M. Moutchou, je souhaite prendre rendez-vous au sujet de : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Fixe du bureau", sub: "05 28 21 00 37", url: "tel:+212528210037", icon: "phone" }
+    ],
+    saveSubtitle: "Enregistrer Hassan Moutchou dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Comptabilité", sub: "Tenue et bilans", icon: "calc" },
+      { label: "Fiscalité", sub: "Déclarations et conseil", icon: "percent" },
+      { label: "Constitution de sociétés", sub: "Création de A à Z", icon: "briefcase" },
+      { label: "Études de projets", sub: "Faisabilité et montage", icon: "compass" },
+      { label: "Contrôle de gestion", sub: "Suivi et tableaux de bord", icon: "chart" },
+      { label: "Conseil juridique", sub: "Assistance et conseils", icon: "scale" }
+    ],
+    stepsTitle: "Comment ça se passe",
+    steps: [
+      { title: "Prise de contact", text: "Appelez ou écrivez sur WhatsApp en expliquant votre besoin." },
+      { title: "Étude de votre dossier", text: "Rendez-vous au bureau pour analyser votre situation et vos documents." },
+      { title: "Accompagnement", text: "Prise en charge de vos démarches et suivi régulier de votre activité." }
+    ],
+    chipGroups: [
+      { title: "Pour qui", items: ["Entreprises", "Commerçants", "Auto-entrepreneurs", "Porteurs de projets", "Professions libérales"] }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit"
+  },
+
+  {
     // GHALI BARIK-ALALLAH (Dakhla) — chauffeur professionnel & agent de sécurité privée — vraie carte client, ne pas supprimer — profil bilingue FR / AR
     slug: "ghali-barik-alallah",
     firstName: "Ghali",
