@@ -253,6 +253,82 @@ const PROFILES = [
   },
 
   {
+    // AKIL TRANSPORT TOURISTIQUE — Akil Dohar (Marrakech) — vraie carte client, ne pas supprimer — profil FR / EN
+    slug: "akil-transport",
+    firstName: "Akil",
+    lastName: "Dohar",
+    profession: "Guide · Transport touristique",
+    company: "AKIL Transport Touristique · Marrakech",
+    photo: "/photos/akil-transport.jpg",
+    description: "Transport touristique et chauffeur privé à Marrakech, à bord d'un van confortable. Transferts aéroport, excursions et circuits partout au Maroc, 7j/7 et 24h/24. Voyagez en toute sérénité.",
+
+    phone: "+212 6 87 00 53 32",
+    email: "akil.dohar@gmail.com",
+    address: "Marrakech, Maroc",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Marrakech%2C%20Maroc",
+
+    whatsapp: "+212687005332",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Réponse rapide · 7j/7 · 24h/24",
+    whatsappMessage: "Bonjour Akil, je souhaite réserver un transport pour : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer AKIL Transport dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Transferts aéroport", sub: "Accueil à l'arrivée, aller et retour", icon: "car" },
+      { label: "Excursions", sub: "Journées depuis Marrakech", icon: "compass" },
+      { label: "Circuits désert", sub: "Dunes, vallées et montagnes", icon: "sparkle" },
+      { label: "Chauffeur privé", sub: "Mise à disposition sur mesure", icon: "key" }
+    ],
+    stepsTitle: "Comment réserver",
+    steps: [
+      { title: "Écrivez-nous", text: "Envoyez la date, l'heure, le lieu de départ et le nombre de passagers sur WhatsApp." },
+      { title: "Confirmation", text: "Nous confirmons le trajet et le prix, sans surprise." },
+      { title: "Prise en charge", text: "Votre chauffeur vous attend à l'heure, à l'aéroport ou à votre hôtel." }
+    ],
+    chipGroups: [
+      { title: "Pourquoi AKIL", items: ["Van confortable", "Climatisé", "Ponctualité", "Disponible 7j/7 · 24h/24", "Service sur mesure"] }
+    ],
+
+    instagram: "akildohar", facebook: "https://www.facebook.com/share/1A2ycahssG/", tiktok: "akildohar", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "ivoire",
+
+    lang: "fr",
+    i18n: {
+      en: {
+        profession: "Guide · Tourist transport",
+        company: "AKIL Tourist Transport · Marrakech",
+        description: "Tourist transport and private driver in Marrakech, in a comfortable van. Airport transfers, day trips and tours all over Morocco, 7 days a week, 24/7. Travel with peace of mind.",
+        address: "Marrakech, Morocco",
+        whatsappLabel: "Book on WhatsApp",
+        whatsappSubtitle: "Quick reply · 7 days a week · 24/7",
+        whatsappMessage: "Hello Akil, I would like to book a ride for: ",
+        servicesTitle: "Contact",
+        saveSubtitle: "Save AKIL Transport to your phone",
+        badgesTitle: "Our services",
+        badges: [
+          { label: "Airport transfers", sub: "Meet & greet, one way or return", icon: "car" },
+          { label: "Day trips", sub: "Excursions from Marrakech", icon: "compass" },
+          { label: "Desert tours", sub: "Dunes, valleys and mountains", icon: "sparkle" },
+          { label: "Private driver", sub: "Tailor-made, at your disposal", icon: "key" }
+        ],
+        stepsTitle: "How to book",
+        steps: [
+          { title: "Message us", text: "Send the date, time, pick-up place and number of passengers on WhatsApp." },
+          { title: "Confirmation", text: "We confirm the ride and the price, no surprises." },
+          { title: "Pick-up", text: "Your driver is waiting on time, at the airport or at your hotel." }
+        ],
+        chipGroups: [
+          { title: "Why AKIL", items: ["Comfortable van", "Air-conditioned", "Always on time", "Available 7 days, 24/7", "Tailor-made service"] }
+        ]
+      }
+    }
+  },
+
+  {
     // KHATIR DESIGNS — Moulay Driss EL KHATIR (Salé), artiste-designer bois / époxy — vraie carte client, ne pas supprimer
     slug: "khatir-designs",
     firstName: "Moulay Driss",
