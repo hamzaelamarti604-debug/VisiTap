@@ -1211,7 +1211,9 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
     // Galerie, étapes, garanties (facultatif)
     var gb = galleryBlock(p.gallery);
-    if (gb) IN(el('section', { 'aria-label': T('Galerie') }, stitle(str(p.galleryTitle) || T('Galerie')), gb));
+    // galleryAtEnd: true -> la galerie s'affiche en bas, juste avant les réseaux
+    var gsec = gb ? el('section', { 'aria-label': T('Galerie') }, stitle(str(p.galleryTitle) || T('Galerie')), gb) : null;
+    if (gsec && !p.galleryAtEnd) IN(gsec);
     var sc = stepsCard(p.steps);
     if (sc) IN(el('section', { 'aria-label': T('Étapes') }, stitle(str(p.stepsTitle) || T('Comment commander')), sc));
     var bg = badgesGrid(p.badges);
@@ -1244,6 +1246,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     if (hc) IN(el('section', { 'aria-label': T('Horaires') }, stitle(T('Horaires')), hc));
 
     // Réseaux (grille)
+    if (gsec && p.galleryAtEnd) IN(gsec);
     var socials = [];
     SOCIALS.forEach(function (s) { var u = socialUrl(p[s[0]], s[2]); if (u) socials.push([u, s[0], s[1]]); });
     if (socials.length) {

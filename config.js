@@ -253,6 +253,67 @@ const PROFILES = [
   },
 
   {
+    // KHATIR DESIGNS — Moulay Driss EL KHATIR (Salé), artiste-designer bois / époxy — vraie carte client, ne pas supprimer
+    slug: "khatir-designs",
+    firstName: "Moulay Driss",
+    lastName: "El Khatir",
+    profession: "Artiste designer · Gérant",
+    company: "Khatir Designs",
+    photo: "/photos/khatir-designs.jpg",
+    description: "Khatir Designs crée des pièces uniques en bois massif et en résine époxy : tables, mobilier sur mesure, sculptures et objets de décoration. Chaque pièce est pensée et façonnée à la main dans notre atelier de Salé.",
+
+    phone: "+212 6 61 92 34 78",
+    phone2: "+212 7 66 23 63 46",
+    email: "khatir.designs@gmail.com",
+    address: "Route de Kénitra, près de Bricoma, stand Oulja – Salé",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bricoma%20Oulja%20Sal%C3%A9",
+
+    whatsapp: "+212661923478",
+    whatsappLabel: "Parler de votre projet",
+    whatsappSubtitle: "Devis et informations sur WhatsApp",
+    whatsappMessage: "Bonjour, j'ai vu votre travail et je souhaite un devis pour : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Deuxième numéro", sub: "+212 7 66 23 63 46", url: "tel:+212766236346", icon: "phone" }
+    ],
+    saveSubtitle: "Enregistrer Khatir Designs dans votre téléphone",
+    website: "https://khatirdesign.com",
+
+    galleryAtEnd: true,
+    galleryTitle: "Quelques créations",
+    gallery: [
+      { src: "/photos/khatir/1.jpg", caption: "Tables en bois brut" },
+      { src: "/photos/khatir/2.jpg", caption: "Tables basses rondins" },
+      { src: "/photos/khatir/3.jpg", caption: "Lit et tête de lit en bois massif" },
+      { src: "/photos/khatir/4.jpg", caption: "Table à manger live edge" },
+      { src: "/photos/khatir/5.jpg", caption: "Grande table de salle à manger" },
+      { src: "/photos/khatir/6.jpg", caption: "Porte coulissante en bois brut" },
+      { src: "/photos/khatir/7.jpg", caption: "Salon et lustre en bois flotté" }
+    ],
+    badgesTitle: "Notre savoir-faire",
+    badges: [
+      { label: "Tables en bois massif", sub: "Live edge, pièces uniques", icon: "tool" },
+      { label: "Résine époxy", sub: "Tables et objets d'art", icon: "sparkle" },
+      { label: "Mobilier sur mesure", sub: "Canapés, meubles, rangements", icon: "bed" },
+      { label: "Sculpture & décoration", sub: "Fontaines, objets, art mural", icon: "compass" }
+    ],
+    stepsTitle: "Votre pièce sur mesure",
+    steps: [
+      { title: "Votre idée", text: "Envoyez-nous une photo, une inspiration ou vos dimensions sur WhatsApp." },
+      { title: "Bois et finitions", text: "Nous choisissons ensemble le bois, la résine, les couleurs et la forme." },
+      { title: "Fabrication à l'atelier", text: "Votre pièce est façonnée à la main à Salé." },
+      { title: "Livraison", text: "Nous livrons et installons votre création chez vous." }
+    ],
+    chipGroups: [
+      { title: "Pour", items: ["Maisons et villas", "Salons", "Hôtels et riads", "Restaurants et cafés", "Bureaux", "Cadeaux d'exception"] }
+    ],
+
+    instagram: "moulay_driss_elkhatir", facebook: "Metier.art.contemporain", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "emeraude"
+  },
+
+  {
     // CABINET DR. JALAL ACHRAF BOUKHALF (Rabat) — profil du cabinet, bilingue FR / AR — vraie carte client, ne pas supprimer
     slug: "cabinet-boukhalf",
     firstName: "Cabinet",
