@@ -341,8 +341,8 @@ const PROFILES = [
     phone: "+212 6 61 92 34 78",
     phone2: "+212 7 66 23 63 46",
     email: "khatir.designs@gmail.com",
-    address: "Route de Kénitra, près de Bricoma, stand Oulja – Salé",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bricoma%20Oulja%20Sal%C3%A9",
+    address: "Oulja Factory, Route de Kénitra (N1), Oulja – Salé",
+    mapsUrl: "https://maps.app.goo.gl/zQKafD47WEatNRH99",
 
     whatsapp: "+212661923478",
     whatsappLabel: "Parler de votre projet",
