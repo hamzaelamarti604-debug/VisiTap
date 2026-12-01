@@ -253,6 +253,68 @@ const PROFILES = [
   },
 
   {
+    // CREATOR ESPACE (Casablanca) — profil de la société, carte sans QR (NFC) — vraie carte client, ne pas supprimer
+    slug: "creator-espace",
+    firstName: "CREATOR",
+    lastName: "ESPACE",
+    profession: "Aménagement de bureaux clé en main",
+    company: "Design & Build · Casablanca · Maroc",
+    photo: "/photos/creator-espace.jpg",
+    description: "Depuis plus de 15 ans, CREATOR ESPACE conçoit et réalise des environnements de travail sur mesure à Casablanca et partout au Maroc : aménagement de bureaux clé en main, de la conception à la réalisation.",
+
+    phone: "+212 6 61 36 68 79",
+    email: "info@creator.ma",
+    address: "152 Rue Hadj Omar Riffi, Quartier Mers-Sultan, 20250 Casablanca",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=152%20Rue%20Hadj%20Omar%20Riffi%2C%20Casablanca",
+
+    whatsapp: "+212661366879",
+    whatsappLabel: "Parler de votre projet",
+    whatsappSubtitle: "Étude et devis sur WhatsApp",
+    whatsappMessage: "Bonjour, je souhaite parler d'un projet d'aménagement : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer CREATOR ESPACE dans votre téléphone",
+    website: "https://creator.ma",
+
+    hours: [
+      { days: "Lundi – Vendredi", time: "8h30 – 19h00" },
+      { days: "Samedi", time: "8h30 – 12h30" },
+      { days: "Dimanche", time: "Fermé" }
+    ],
+
+    badgesTitle: "Design & Build",
+    badges: [
+      { label: "+15 ans", sub: "d'expérience à vos côtés", icon: "trophy" },
+      { label: "+500", sub: "projets réalisés clé en main", icon: "briefcase" },
+      { label: "90 %", sub: "de clients satisfaits", icon: "sparkle" },
+      { label: "Partout au Maroc", sub: "depuis Casablanca", icon: "compass" }
+    ],
+    companiesTitle: "De la conception à la réalisation",
+    companies: [
+      { name: "Architecture d'intérieur", text: "Un cabinet d'architectes interne, composé de spécialistes expérimentés dans le secteur de l'aménagement.",
+        tags: ["Conception", "Plans", "Design de bureaux"] },
+      { name: "Aménagement d'espace", text: "Gestion complète des travaux tous corps d'état pour l'aménagement intérieur.",
+        tags: ["Clé en main", "Tous corps d'état", "Rénovation"] },
+      { name: "Fabrication sur mesure", text: "Fabrication de mobilier de bureau, avec 15 ans de savoir-faire.",
+        tags: ["Mobilier de bureau", "Cloisons amovibles", "Solutions acoustiques", "Menuiserie & agencement"] }
+    ],
+    galleryAtEnd: true,
+    galleryTitle: "Quelques réalisations",
+    gallery: [
+      { src: "/photos/creator/1.jpg", caption: "Salles de réunion bois et verre" },
+      { src: "/photos/creator/2.jpg", caption: "Cloisons vitrées décorées" },
+      { src: "/photos/creator/3.jpg", caption: "Open space et cloisons" },
+      { src: "/photos/creator/4.jpg", caption: "Box de réunion vitré" }
+    ],
+
+    instagram: "creator.espace", facebook: "https://www.facebook.com/share/1SXhEvAR6w/", tiktok: "",
+    linkedin: "https://www.linkedin.com/company/creator-espace/", youtube: "", x: "", pinterest: "https://pin.it/4TxSALGOO", snapchat: "",
+    otherSocials: [
+      { label: "Najjarkom · Instagram", url: "https://www.instagram.com/najjarkom/", icon: "instagram" }
+    ],
+    theme: "noir"
+  },
+
+  {
     // AKIL TRANSPORT TOURISTIQUE — Akil Dohar (Marrakech) — vraie carte client, ne pas supprimer — profil FR / EN
     slug: "akil-transport",
     firstName: "Akil",
