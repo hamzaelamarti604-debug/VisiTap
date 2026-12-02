@@ -329,6 +329,54 @@ const PROFILES = [
   },
 
   {
+    // SASSAOUI GÉOTECHNIQUE & SERVICES — M. Abderrahim SASSAOUI, expert technique — vraie carte client, ne pas supprimer
+    slug: "sassaoui-geotechnique",
+    firstName: "Abderrahim",
+    lastName: "Sassaoui",
+    profession: "Expert technique · Géotechnique",
+    company: "Sassaoui Géotechnique & Services",
+    photo: "/photos/sassaoui-geotechnique.jpg",
+    description: "Sassaoui Géotechnique & Services accompagne vos projets au Maroc et en Afrique : sondages, forages, essais in situ, consulting et formation. 35 années d'expérience dans la reconnaissance géotechnique, au service de projets durables.",
+
+    phone: "+212 6 61 23 86 19",
+    email: "abdosassaoui@gmail.com",
+    address: "Maroc & Afrique",
+
+    whatsapp: "+212661238619",
+    whatsappLabel: "Parler de votre projet",
+    whatsappSubtitle: "Demande de devis ou d'intervention",
+    whatsappMessage: "Bonjour M. Sassaoui, je vous contacte au sujet d'un projet : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Abderrahim Sassaoui dans votre téléphone",
+    website: "",
+
+    badgesTitle: "En bref",
+    badges: [
+      { label: "35 ans", sub: "d'expérience en reconnaissance géotechnique", icon: "trophy" },
+      { label: "Maroc & Afrique", sub: "interventions sur tout le continent", icon: "compass" },
+      { label: "Expertise", sub: "solutions adaptées à chaque terrain", icon: "shield" },
+      { label: "Formation", sub: "sondeurs, techniciens, ingénieurs", icon: "grad" }
+    ],
+    companiesTitle: "Nos prestations",
+    companies: [
+      { name: "Sondages géotechniques", text: "Reconnaissance des sols pour vos projets de construction et d'infrastructure." },
+      { name: "Forages tous diamètres", text: "Forages adaptés à chaque terrain et à chaque besoin." },
+      { name: "Essais in situ", text: "Pressiomètre, SPT, pénétromètre, etc." },
+      { name: "Carottage et prélèvements", text: "Prélèvement d'échantillons de sol et de roche pour analyse." },
+      { name: "Sondages offshore et travaux maritimes", text: "Reconnaissance géotechnique en mer et sur les ouvrages maritimes." },
+      { name: "Instrumentation des ouvrages", text: "Mise en place d'instruments de mesure et suivi des ouvrages." }
+    ],
+    chipGroups: [
+      { title: "Consulting & formation", items: ["Conseil et assistance technique", "Études et suivi de projets", "Formation professionnelle", "Renforcement des compétences : sondeurs, techniciens, ingénieurs"] },
+      { title: "Notre engagement", items: ["Une expertise éprouvée", "Des solutions adaptées", "Un accompagnement personnalisé", "Une présence au Maroc et en Afrique"] }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit"
+  },
+
+  {
     // MAJDA FASHION (Kénitra) — boutique de mode féminine, carte noir & or « Maison MF » — vraie carte client, ne pas supprimer
     slug: "majda-fashion",
     firstName: "Majda",
