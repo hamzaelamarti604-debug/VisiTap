@@ -329,6 +329,129 @@ const PROFILES = [
   },
 
   {
+    // SYSTEMAIR MAROC (Mohammedia) — YASSINE ELKRATI, Directeur Général — vraie carte client, ne pas supprimer
+    slug: "yassine-elkrati",
+    discreetBrand: true,
+    firstName: "Yassine",
+    lastName: "ELKRATI",
+    profession: "Directeur Général",
+    company: "Systemair Maroc",
+    photo: "/photos/systemair.jpg",
+    description: "Systemair Maroc, à Mohammedia, accompagne vos projets de ventilation, de traitement de l'air et de climatisation : ventilateurs, centrales de traitement d'air, diffusion d'air, sécurité incendie, rideaux d'air Frico et service, pour le résidentiel, le tertiaire et l'industrie.",
+    phone: "+212 6 61 96 15 28", phone2: "",
+    email: "y.elkrati@systemair.ma",
+    address: "Mohammedia, Maroc",
+    mapsUrl: "https://maps.app.goo.gl/KBjimRyDQG622GcAA",
+    whatsapp: "",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Catalogue produits 2026", sub: "Télécharger le PDF · 13 Mo", url: "/catalogues/systemair-product-overview-2026.pdf", icon: "download" },
+      { label: "Prendre rendez-vous", sub: "Par e-mail", url: "mailto:y.elkrati@systemair.ma?subject=Demande%20de%20rendez-vous", icon: "calendar" }
+    ],
+    saveSubtitle: "Enregistrer Yassine Elkrati dans votre téléphone",
+    website: "https://www.systemair.com/fr-ma",
+    companiesTitle: "Nos gammes",
+    companies: [
+      { name: "Ventilateurs", text: "Ventilateurs de gaine, axiaux, de toiture, jet fans et centrifuges." },
+      { name: "Centrales de traitement d'air", text: "Centrales modulaires et compactes, dont des modèles à conception hygiénique." },
+      { name: "Climatisation", text: "Polarix, Serena, SysTemp, systèmes VRF et Split." },
+      { name: "Diffusion d'air", text: "Diffuseurs, grilles et persiennes, régulation du débit et de la pression." },
+      { name: "Sécurité incendie", text: "Clapets coupe-feu, volets de désenfumage et fermetures étanches aux fumées." },
+      { name: "Systèmes résidentiels", text: "Récupérateurs de chaleur SAVE et ventilateurs domestiques." },
+      { name: "Frico", text: "Rideaux d'air, aérothermes et panneaux radiants." },
+      { name: "Service", text: "Mise en service, maintenance, pièces détachées, réparations et rénovation (retrofit)." }
+    ],
+    chipGroups: [
+      { title: "Secteurs", items: ["Infrastructures et transport", "Enseignement", "Santé", "Hôtellerie et loisirs", "Résidentiel", "Commercial", "Industrie"] }
+    ],
+    instagram: "https://www.instagram.com/systemair/", facebook: "", tiktok: "", linkedin: "https://www.linkedin.com/company/systemair-maroc/posts/", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "systemair"
+  },
+
+  {
+    // SYSTEMAIR MAROC (Mohammedia) — SOUFIANE MOUBARIK, Directeur Administratif et Financier — vraie carte client, ne pas supprimer
+    slug: "soufiane-moubarik",
+    discreetBrand: true,
+    firstName: "Soufiane",
+    lastName: "MOUBARIK",
+    profession: "Directeur Administratif et Financier",
+    company: "Systemair Maroc",
+    photo: "/photos/systemair.jpg",
+    description: "Systemair Maroc, à Mohammedia, accompagne vos projets de ventilation, de traitement de l'air et de climatisation : ventilateurs, centrales de traitement d'air, diffusion d'air, sécurité incendie, rideaux d'air Frico et service, pour le résidentiel, le tertiaire et l'industrie.",
+    phone: "+212 6 61 87 69 18", phone2: "",
+    email: "s.moubarik@systemair.ma",
+    address: "Mohammedia, Maroc",
+    mapsUrl: "https://maps.app.goo.gl/KBjimRyDQG622GcAA",
+    whatsapp: "",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Catalogue produits 2026", sub: "Télécharger le PDF · 13 Mo", url: "/catalogues/systemair-product-overview-2026.pdf", icon: "download" },
+      { label: "Prendre rendez-vous", sub: "Par e-mail", url: "mailto:s.moubarik@systemair.ma?subject=Demande%20de%20rendez-vous", icon: "calendar" }
+    ],
+    saveSubtitle: "Enregistrer Soufiane Moubarik dans votre téléphone",
+    website: "https://www.systemair.com/fr-ma",
+    companiesTitle: "Nos gammes",
+    companies: [
+      { name: "Ventilateurs", text: "Ventilateurs de gaine, axiaux, de toiture, jet fans et centrifuges." },
+      { name: "Centrales de traitement d'air", text: "Centrales modulaires et compactes, dont des modèles à conception hygiénique." },
+      { name: "Climatisation", text: "Polarix, Serena, SysTemp, systèmes VRF et Split." },
+      { name: "Diffusion d'air", text: "Diffuseurs, grilles et persiennes, régulation du débit et de la pression." },
+      { name: "Sécurité incendie", text: "Clapets coupe-feu, volets de désenfumage et fermetures étanches aux fumées." },
+      { name: "Systèmes résidentiels", text: "Récupérateurs de chaleur SAVE et ventilateurs domestiques." },
+      { name: "Frico", text: "Rideaux d'air, aérothermes et panneaux radiants." },
+      { name: "Service", text: "Mise en service, maintenance, pièces détachées, réparations et rénovation (retrofit)." }
+    ],
+    chipGroups: [
+      { title: "Secteurs", items: ["Infrastructures et transport", "Enseignement", "Santé", "Hôtellerie et loisirs", "Résidentiel", "Commercial", "Industrie"] }
+    ],
+    instagram: "https://www.instagram.com/systemair/", facebook: "", tiktok: "", linkedin: "https://www.linkedin.com/company/systemair-maroc/posts/", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "systemair"
+  },
+
+  {
+    // SYSTEMAIR MAROC (Mohammedia) — OUALID EL ALAOUI, Responsable IT & Commercial — vraie carte client, ne pas supprimer
+    slug: "oualid-el-alaoui",
+    discreetBrand: true,
+    firstName: "Oualid",
+    lastName: "EL\u00A0ALAOUI",
+    profession: "Responsable IT & Commercial",
+    company: "Systemair Maroc",
+    photo: "/photos/systemair.jpg",
+    description: "Systemair Maroc, à Mohammedia, accompagne vos projets de ventilation, de traitement de l'air et de climatisation : ventilateurs, centrales de traitement d'air, diffusion d'air, sécurité incendie, rideaux d'air Frico et service, pour le résidentiel, le tertiaire et l'industrie.",
+    phone: "+212 6 61 87 46 31", phone2: "+212 7 03 03 09 04",
+    email: "o.elalaoui@systemair.ma",
+    address: "Mohammedia, Maroc",
+    mapsUrl: "https://maps.app.goo.gl/KBjimRyDQG622GcAA",
+    whatsapp: "",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Catalogue produits 2026", sub: "Télécharger le PDF · 13 Mo", url: "/catalogues/systemair-product-overview-2026.pdf", icon: "download" },
+      { label: "Prendre rendez-vous", sub: "Par e-mail", url: "mailto:o.elalaoui@systemair.ma?subject=Demande%20de%20rendez-vous", icon: "calendar" }
+    ],
+    saveSubtitle: "Enregistrer Oualid El Alaoui dans votre téléphone",
+    website: "https://www.systemair.com/fr-ma",
+    companiesTitle: "Nos gammes",
+    companies: [
+      { name: "Ventilateurs", text: "Ventilateurs de gaine, axiaux, de toiture, jet fans et centrifuges." },
+      { name: "Centrales de traitement d'air", text: "Centrales modulaires et compactes, dont des modèles à conception hygiénique." },
+      { name: "Climatisation", text: "Polarix, Serena, SysTemp, systèmes VRF et Split." },
+      { name: "Diffusion d'air", text: "Diffuseurs, grilles et persiennes, régulation du débit et de la pression." },
+      { name: "Sécurité incendie", text: "Clapets coupe-feu, volets de désenfumage et fermetures étanches aux fumées." },
+      { name: "Systèmes résidentiels", text: "Récupérateurs de chaleur SAVE et ventilateurs domestiques." },
+      { name: "Frico", text: "Rideaux d'air, aérothermes et panneaux radiants." },
+      { name: "Service", text: "Mise en service, maintenance, pièces détachées, réparations et rénovation (retrofit)." }
+    ],
+    chipGroups: [
+      { title: "Secteurs", items: ["Infrastructures et transport", "Enseignement", "Santé", "Hôtellerie et loisirs", "Résidentiel", "Commercial", "Industrie"] }
+    ],
+    instagram: "https://www.instagram.com/systemair/", facebook: "", tiktok: "", linkedin: "https://www.linkedin.com/company/systemair-maroc/posts/", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "systemair"
+  },
+
+  {
     // SASSAOUI GÉOTECHNIQUE & SERVICES — M. Abderrahim SASSAOUI, expert technique — vraie carte client, ne pas supprimer
     slug: "sassaoui-geotechnique",
     firstName: "Abderrahim",

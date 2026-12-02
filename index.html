@@ -82,6 +82,18 @@ html[data-theme="ivoire"]{
   color-scheme:light;
 }
 html[data-theme="ivoire"] .grain{opacity:.035;mix-blend-mode:multiply}
+/* Bleu Systemair & blanc (clair) */
+html[data-theme="systemair"]{
+  --bg:#f3f6fa; --bg-2:#e9eff6; --ink-rgb:12,40,76;
+  --text:#0f1d33; --muted:#4d5d74; --faint:#7b889d;
+  --gold-rgb:11,74,134; --gold:#0b4a86; --gold-hi:#cfe0f3; --gold-lo:#083a6b;
+  --gold-grad:linear-gradient(135deg,#1a69b3 0%,#0b4a86 55%,#08386e 100%); --on-gold:#ffffff;
+  --name-a:#0b3f75; --name-b:#0b4a86; --glow2:rgba(24,102,176,.16);
+  --notch:#eef3f9; --dlg-top:#ffffff; --photo-a:#ffffff; --photo-b:#e4edf7; --photo-shadow:0 18px 36px -16px rgba(10,50,100,.35);
+  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 40px -28px rgba(10,50,100,.35);
+  color-scheme:light;
+}
+html[data-theme="systemair"] .grain{opacity:.03;mix-blend-mode:multiply}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
@@ -237,6 +249,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ghost:active{transform:scale(.97)}
 .signature{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px;text-align:center}
 .signature .wordmark{opacity:.7;font-size:11px}
+.powered{text-align:center;font-size:8px;letter-spacing:.08em;color:var(--faint);opacity:.45;padding:2px 0 0}
 .signature .tag{margin:0;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--faint)}
 .note{display:flex;justify-content:center}
 .note span{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--line-strong);border-radius:999px;padding:6px 12px}
@@ -394,7 +407,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
-  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609' };
+  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609', systemair: '#f3f6fa' };
 
   var ICONS = {
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -1130,8 +1143,8 @@ html[dir="rtl"] .hours .ht{text-align:left}
         b.addEventListener('click', function () { if (l !== LANG && p.__switch) p.__switch(l); });
         sw.appendChild(b);
       });
-      IN(el('header', { class: 'top has-lang' }, wordmark(), sw));
-    } else IN(el('header', { class: 'top' }, wordmark()));
+      IN(el('header', { class: 'top has-lang' }, p.discreetBrand ? null : wordmark(), sw));
+    } else if (!p.discreetBrand) IN(el('header', { class: 'top' }, wordmark()));
 
     // Présentation
     var photoBox = el('div', { class: 'photo' });
@@ -1282,7 +1295,8 @@ html[dir="rtl"] .hours .ht{text-align:left}
     }
     IN(foot);
 
-    IN(signature());
+    // Option discreetBrand : pas de logo VisiTap en haut, simple mention discrète en bas
+    IN(p.discreetBrand ? el('footer', { class: 'powered' }, 'Powered by VisiTap') : signature());
 
     app.textContent = '';
     nodes.forEach(function (n) { app.appendChild(n); });
