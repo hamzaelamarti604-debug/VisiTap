@@ -329,6 +329,52 @@ const PROFILES = [
   },
 
   {
+    // MAJDA FASHION (Kénitra) — boutique de mode féminine, carte noir & or « Maison MF » — vraie carte client, ne pas supprimer
+    slug: "majda-fashion",
+    firstName: "Majda",
+    lastName: "Fashion",
+    profession: "Women's apparel & accessories",
+    company: "Boutique de mode féminine · Kénitra",
+    photo: "/photos/majda-fashion.jpg",
+    description: "Majda Fashion, c'est votre boutique de mode féminine à Kénitra : vêtements, tenues et accessoires choisis avec soin pour chaque occasion. Découvrez nos nouveautés sur Instagram et TikTok, puis écrivez-nous sur WhatsApp pour connaître la disponibilité, les tailles et les prix.",
+
+    phone: "+212 6 70 98 48 11",
+    email: "",
+    address: "Kénitra, Maroc",
+    mapsUrl: "https://maps.app.goo.gl/iqeTsG5CE3UReJeT8",
+
+    whatsapp: "+212670984811",
+    whatsappLabel: "Commander sur WhatsApp",
+    whatsappSubtitle: "Disponibilité, tailles et prix",
+    whatsappMessage: "Bonjour Majda Fashion, je suis intéressée par cet article : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Voir la boutique sur la carte", sub: "Kénitra · itinéraire Google Maps", url: "https://maps.app.goo.gl/iqeTsG5CE3UReJeT8", icon: "pin" }
+    ],
+    saveSubtitle: "Enregistrer Majda Fashion dans votre téléphone",
+    website: "",
+
+    badgesTitle: "La boutique",
+    badges: [
+      { label: "Vêtements femme", sub: "Tenues pour chaque occasion", icon: "hanger" },
+      { label: "Accessoires", sub: "Sacs et petits détails", icon: "bag" },
+      { label: "Nouveautés", sub: "À découvrir sur Instagram & TikTok", icon: "sparkle" },
+      { label: "Conseil", sub: "On vous aide à choisir", icon: "heart" }
+    ],
+    stepsTitle: "Commander, c'est simple",
+    steps: [
+      { title: "Repérez un article", text: "Parcourez nos nouveautés sur Instagram, TikTok ou Facebook." },
+      { title: "Écrivez-nous", text: "Envoyez la photo de l'article sur WhatsApp." },
+      { title: "On confirme", text: "Nous vous répondons pour la taille, la couleur, la disponibilité et le prix." },
+      { title: "Récupérez votre article", text: "Passez à la boutique à Kénitra ou convenez avec nous de la remise." }
+    ],
+
+    instagram: "majda_fashion59", facebook: "fashionmajda", tiktok: "magad166", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // KHATIR DESIGNS — Moulay Driss EL KHATIR (Salé), artiste-designer bois / époxy — vraie carte client, ne pas supprimer
     slug: "khatir-designs",
     firstName: "Moulay Driss",
