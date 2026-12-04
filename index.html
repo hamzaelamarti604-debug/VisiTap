@@ -389,6 +389,12 @@ html[dir="rtl"] .hours .ht{text-align:left}
 .veh figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
 .veh b{font-size:13.5px;font-weight:700;color:var(--text)}
 .veh span{font-size:11.5px;color:var(--muted)}
+.fgroup+.fgroup{margin-top:18px}
+.fgt{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.fmore{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.fgroup .veh{flex:0 0 46%;border-radius:14px}
+.fgroup .veh figcaption{padding:8px 10px 9px}
+.fgroup .veh b{font-size:12.5px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -1157,7 +1163,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     } else slot();
     IN(el('section', { class: 'hero' },
       el('div', { class: 'portrait' }, el('span', { class: 'halo', 'aria-hidden': 'true' }), el('span', { class: 'ring', 'aria-hidden': 'true' }), photoBox),
-      el('h1', { class: 'name' }, name),
+      el('h1', { class: 'name', style: (+p.nameScale > 0 && +p.nameScale !== 1) ? 'font-size:calc(clamp(38px,11vw,46px) * ' + (+p.nameScale) + ')' : null }, name),
       nameAr ? el('p', { class: 'name-ar', lang: 'ar', dir: 'rtl' }, nameAr) : null,
       profession ? el('p', { class: 'role' }, profession) : null,
       company ? el('p', { class: 'company' }, company) : null,
@@ -1209,6 +1215,31 @@ html[dir="rtl"] .hours .ht{text-align:left}
     var svcT = str(p.servicesTitle) || T('Services');
     if (rows.length) IN(el('section', { 'aria-label': svcT }, stitle(svcT), rowsCard(rows)));
 
+    // fleetFirst: true -> le catalogue s'affiche avant les services (companies)
+    // fleetAtEnd: true -> en bas, juste avant les réseaux
+    function fleetGroupsSection() {
+    // Catalogue par catégories (facultatif) : fleetGroups: [{ title, items: [{ img, label, sub }], more: "…" }]
+    var fgs = [];
+    (Array.isArray(p.fleetGroups) ? p.fleetGroups : []).forEach(function (g) {
+      if (!g) return;
+      var row = el('div', { class: 'fleet' }), k = 0;
+      (Array.isArray(g.items) ? g.items : []).forEach(function (v) {
+        if (!v || !str(v.label)) return;
+        var fu = safeUrl(v.img);
+        row.appendChild(el('figure', { class: 'veh' },
+          fu ? el('img', { src: fu, alt: str(v.label), loading: 'lazy', decoding: 'async' }) : null,
+          el('figcaption', null, el('b', null, str(v.label)), str(v.sub) ? el('span', null, str(v.sub)) : null)));
+        k++;
+      });
+      if (!k && !str(g.more)) return;
+      fgs.push(el('div', { class: 'fgroup' }, str(g.title) ? el('h3', { class: 'fgt' }, str(g.title)) : null,
+        k ? row : null, str(g.more) ? el('p', { class: 'fmore' }, str(g.more)) : null));
+    });
+    if (!fgs.length) return null;
+    var fgT = str(p.fleetGroupsTitle) || T('Notre flotte');
+    return el('section', { 'aria-label': fgT }, stitle(fgT), fgs, el('p', { class: 'ghint' }, T('Faites glisser pour voir plus →')));
+    }
+    if (p.fleetFirst) { var fgSec0 = fleetGroupsSection(); if (fgSec0) IN(fgSec0); }
     // Entreprises du groupe (facultatif) : companies: [{ logo, name, text, tags: [], url, label }]
     var cos = el('div', { class: 'cos' }), nco = 0;
     (Array.isArray(p.companies) ? p.companies : []).forEach(function (c) {
@@ -1245,6 +1276,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       nfl++;
     });
     if (nfl) { var flT = str(p.fleetTitle) || T('Notre flotte'); IN(el('section', { 'aria-label': flT }, stitle(flT), fl, nfl > 1 ? el('p', { class: 'ghint' }, T('Faites glisser pour voir plus →')) : null)); }
+    if (!p.fleetFirst && !p.fleetAtEnd) { var fgSec = fleetGroupsSection(); if (fgSec) IN(fgSec); }
     // Groupes de pastilles supplémentaires (facultatif) : [{ title, badges: [...] }]
     (Array.isArray(p.badgeGroups) ? p.badgeGroups : []).forEach(function (g) {
       var gg = g && badgesGrid(g.badges);
@@ -1263,6 +1295,8 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
     // Réseaux (grille)
     if (gsec && p.galleryAtEnd) IN(gsec);
+    // fleetAtEnd: true -> le catalogue s'affiche en bas, juste avant les réseaux
+    if (p.fleetAtEnd) { var fgSec2 = fleetGroupsSection(); if (fgSec2) IN(fgSec2); }
     var socials = [];
     SOCIALS.forEach(function (s) { var u = socialUrl(p[s[0]], s[2]); if (u) socials.push([u, s[0], s[1]]); });
     if (socials.length) {

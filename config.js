@@ -329,6 +329,133 @@ const PROFILES = [
   },
 
   {
+    // LUXE WHEELS EXCLUSIVE (Marrakech) — location de voitures premium, carte noir & or (NFC) — vraie carte client, ne pas supprimer
+    slug: "luxe-wheels-exclusive",
+    firstName: "Luxe Wheels",
+    lastName: "Exclusive",
+    nameScale: 0.88,
+    profession: "Location de voitures premium",
+    company: "Marrakech · Maroc",
+    photo: "/photos/luxe-wheels-exclusive.jpg",
+    description: "Luxe Wheels Exclusive met à votre disposition une flotte allant de la citadine au SUV de prestige. Votre voiture vous attend là où vous êtes\u00A0: à l'aéroport, à votre hôtel, riad ou villa, à Marrakech comme dans tout le Maroc.",
+
+    phone: "+212 6 61 65 54 88",
+    phone2: "",
+    email: "",
+    address: "Marrakech, Maroc",
+    mapsUrl: "",
+    whatsapp: "+212661655488",
+    whatsappLabel: "Demander une disponibilité",
+    whatsappSubtitle: "Réponse rapide sur WhatsApp",
+    whatsappMessage: "Bonjour Luxe Wheels Exclusive, je souhaite louer une voiture.",
+    servicesTitle: "Contact",
+    actions: [],
+    saveSubtitle: "Enregistrer Luxe Wheels Exclusive dans votre téléphone",
+    website: "",
+
+    fleetAtEnd: true,
+    fleetGroupsTitle: "La flotte",
+    fleetGroups: [
+      { title: "Citadines", items: [{ img: "/photos/infinity/clio-6.jpg", label: "Renault Clio 6" }, { img: "/photos/infinity/peugeot-208.jpg", label: "Peugeot 208" }, { img: "/photos/infinity/seat-ibiza-fr.jpg", label: "Seat Ibiza FR" }], more: "Également disponible : Renault Clio 5" },
+      { title: "Berlines & compactes premium", items: [{ img: "/photos/infinity/golf-8-5-r-line.jpg", label: "Volkswagen Golf 8.5 R-Line" }, { img: "/photos/infinity/mercedes-cla-220.jpg", label: "Mercedes CLA 220" }, { img: "/photos/infinity/mercedes-classe-c.jpg", label: "Mercedes Classe C" }], more: "Également disponibles : Mercedes Classe A, Audi A3 Sportback" },
+      { title: "Sport & cabriolet", items: [{ img: "/photos/infinity/audi-rs3.jpg", label: "Audi RS3" }, { img: "/photos/infinity/mercedes-cle-cabriolet.jpg", label: "Mercedes CLE Cabriolet" }, { img: "/photos/infinity/porsche-panamera-s.jpg", label: "Porsche Panamera S" }], more: "Également disponibles : Seat Cupra, Porsche 911" },
+      { title: "SUV & tout-terrain", items: [{ img: "/photos/infinity/toyota-prado.jpg", label: "Toyota Prado" }, { img: "/photos/infinity/range-rover-sport.jpg", label: "Range Rover Sport" }, { img: "/photos/infinity/porsche-cayenne.jpg", label: "Porsche Cayenne" }, { img: "/photos/infinity/audi-q8.jpg", label: "Audi Q8" }, { img: "/photos/infinity/porsche-macan-s.jpg", label: "Porsche Macan S" }], more: "Également disponibles : Volkswagen Touareg, Volkswagen T-Roc, Audi Q3, Range Rover Evoque R-Dynamic, Porsche Macan" },
+      { title: "Haut de gamme", items: [{ img: "/photos/infinity/rolls-royce-cullinan.jpg", label: "Rolls-Royce Cullinan" }, { img: "/photos/infinity/bentley-bentayga.jpg", label: "Bentley Bentayga" }, { img: "/photos/infinity/mercedes-g63.jpg", label: "Mercedes G63" }], more: "Également disponible : Range Rover Vogue" },
+      { title: "Minivan", items: [{ img: "/photos/infinity/mercedes-vito.jpg", label: "Mercedes Vito" }] }
+    ],
+
+    badgesTitle: "Nos prestations",
+    badges: [
+      { label: "Journée, week-end ou séjour", sub: "Des formules souples", icon: "clock" },
+      { label: "Remise à l'aéroport", sub: "Dans toutes les villes du Maroc", icon: "plane" },
+      { label: "Mariages & événements", sub: "Arrivées, cérémonies, shootings", icon: "sparkle" },
+      { label: "Déplacements d'affaires", sub: "Rendez-vous et transferts VIP", icon: "briefcase" },
+      { label: "Location longue durée", sub: "Conditions sur demande", icon: "key" },
+      { label: "Aide au choix", sub: "Le véhicule adapté à votre besoin", icon: "chat" }
+    ],
+
+    chipGroups: [
+      { title: "Remise & retour du véhicule", items: ["Aéroports du Maroc", "Hôtels", "Riads", "Villas", "Domicile", "Adresse de votre choix"] },
+      { title: "Règlement", items: ["Cash", "TPE / carte bancaire", "Virement", "Paiement en ligne"] }
+    ],
+
+    instagram: "luxe_wheels_exclusive_rentals",
+    facebook: "",
+    tiktok: "luxewheelsexclusive",
+    linkedin: "", youtube: "", x: "", pinterest: "",
+    snapchat: "",
+    otherSocials: [],
+    theme: "ivoire"
+  },
+  {
+    // INFINITY LUXURY RENTALS (Marrakech) — location de voitures, livraison aéroports & villes du Maroc, carte noir & or (NFC) — vraie carte client, ne pas supprimer
+    slug: "infinity-luxury-rentals",
+    firstName: "Infinity",
+    lastName: "Luxury Rentals",
+    profession: "Location de voitures",
+    company: "Agence basée à Marrakech",
+    nameScale: 0.88,
+    photo: "/photos/infinity-luxury-rentals.jpg",
+    description: "Un service de location de voitures haut de gamme, pensé pour Marrakech et tout le Maroc. De la citadine au véhicule de prestige, nous livrons et récupérons votre voiture partout au Maroc\u00A0: aéroport, hôtel, riad, villa, domicile ou adresse privée.",
+
+    phone: "+212 6 08 58 91 63",
+    phone2: "",
+    email: "",
+    address: "Marrakech, Maroc",
+    mapsUrl: "",
+    whatsapp: "+212608589163",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Disponibilité et tarifs",
+    whatsappMessage: "Bonjour Infinity Luxury Rentals, je souhaite réserver une voiture.",
+    servicesTitle: "Contact",
+    actions: [],
+    saveSubtitle: "Enregistrer Infinity Luxury Rentals dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Livraison & récupération",
+    badges: [
+      { label: "Aéroports", sub: "Tous les aéroports du Maroc", icon: "plane" },
+      { label: "Hôtels & riads", sub: "À votre adresse", icon: "city" },
+      { label: "Villas & domicile", sub: "Partout au Maroc", icon: "key" },
+      { label: "Événements", sub: "Mariages, cérémonies, shootings", icon: "sparkle" }
+    ],
+
+    chipGroups: [
+      { title: "Modes de paiement", items: ["Espèces", "Carte bancaire (TPE)", "Virement bancaire", "Paiement en ligne"] }
+    ],
+
+    fleetAtEnd: true,
+    fleetGroupsTitle: "Nos voitures",
+    fleetGroups: [
+      { title: "Économique", items: [{ img: "/photos/infinity/clio-6.jpg", label: "Renault Clio 6" }, { img: "/photos/infinity/peugeot-208.jpg", label: "Peugeot 208" }, { img: "/photos/infinity/seat-ibiza-fr.jpg", label: "Seat Ibiza FR" }], more: "Et plus : Renault Clio 5" },
+      { title: "Confort & Premium", items: [{ img: "/photos/infinity/golf-8-5-r-line.jpg", label: "Volkswagen Golf 8.5 R-Line" }, { img: "/photos/infinity/mercedes-cla-220.jpg", label: "Mercedes CLA 220" }, { img: "/photos/infinity/mercedes-classe-c.jpg", label: "Mercedes Classe C" }], more: "Et plus : Mercedes Classe A, Audi A3 Sportback" },
+      { title: "Sportive", items: [{ img: "/photos/infinity/audi-rs3.jpg", label: "Audi RS3" }, { img: "/photos/infinity/mercedes-cle-cabriolet.jpg", label: "Mercedes CLE Cabriolet" }, { img: "/photos/infinity/porsche-panamera-s.jpg", label: "Porsche Panamera S" }], more: "Et plus : Seat Cupra, Porsche 911" },
+      { title: "SUV & 4x4", items: [{ img: "/photos/infinity/toyota-prado.jpg", label: "Toyota Prado" }, { img: "/photos/infinity/range-rover-sport.jpg", label: "Range Rover Sport" }, { img: "/photos/infinity/porsche-cayenne.jpg", label: "Porsche Cayenne" }, { img: "/photos/infinity/audi-q8.jpg", label: "Audi Q8" }, { img: "/photos/infinity/porsche-macan-s.jpg", label: "Porsche Macan S" }], more: "Et plus : Volkswagen Touareg, Volkswagen T-Roc, Audi Q3, Range Rover Evoque R-Dynamic, Porsche Macan" },
+      { title: "Prestige", items: [{ img: "/photos/infinity/rolls-royce-cullinan.jpg", label: "Rolls-Royce Cullinan" }, { img: "/photos/infinity/bentley-bentayga.jpg", label: "Bentley Bentayga" }, { img: "/photos/infinity/mercedes-g63.jpg", label: "Mercedes G63" }], more: "Et plus : Range Rover Vogue" },
+      { title: "Van", items: [{ img: "/photos/infinity/mercedes-vito.jpg", label: "Mercedes Vito" }] }
+    ],
+
+    companiesTitle: "Nos services",
+    companies: [
+      { name: "Location courte durée", text: "Une journée, un week-end ou un séjour, à Marrakech et partout au Maroc." },
+      { name: "Livraison aéroport", text: "Livraison et récupération dans tous les aéroports du Maroc : Marrakech, Casablanca, Rabat, Agadir, Tanger, Fès et autres sur demande." },
+      { name: "Événements & mariages", text: "Voitures de prestige pour arrivées, cérémonies, shootings et moments d'exception." },
+      { name: "Séjours business", text: "Rendez-vous, transferts VIP et déplacements professionnels." },
+      { name: "Longue durée", text: "Tarifs et conditions sur demande pour les entreprises et les clients réguliers." },
+      { name: "Conseil véhicule", text: "Nous vous aidons à choisir la voiture adaptée à votre besoin." }
+    ],
+
+    instagram: "infinity_luxury_rentals",
+    facebook: "",
+    tiktok: "infinity_rentals",
+    linkedin: "", youtube: "", x: "", pinterest: "",
+    snapchat: "https://snapchat.com/t/74NqSYf7",
+    otherSocials: [
+      { label: "Instagram personnel", url: "https://www.instagram.com/hicham_b36", icon: "instagram" }
+    ],
+    theme: "noir"
+  },
+  {
     // SYSTEMAIR MAROC (Mohammedia) — YASSINE ELKRATI, Directeur Général — vraie carte client, ne pas supprimer
     slug: "yassine-elkrati",
     discreetBrand: true,
