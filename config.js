@@ -613,7 +613,7 @@ const PROFILES = [
     phone: "+212 6 61 07 76 71",
     email: "rachidlhaj092@gmail.com",
     address: "Rabat, Maroc",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rabat%2C%20Maroc",
+    mapsUrl: "https://maps.app.goo.gl/ef9isBbCH9etFn3u7",
 
     whatsapp: "+212719193666",
     whatsappLabel: "Prendre rendez-vous",
@@ -715,7 +715,7 @@ const PROFILES = [
     phone: "+212 6 61 07 76 71",
     email: "rachidlhaj092@gmail.com",
     address: "Rabat, Maroc",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rabat%2C%20Maroc",
+    mapsUrl: "https://maps.app.goo.gl/ef9isBbCH9etFn3u7",
 
     whatsapp: "+212719193666",
     whatsappLabel: "Prendre rendez-vous",
