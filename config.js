@@ -368,6 +368,69 @@ const PROFILES = [
   },
 
   {
+    // MOHAMED OUARDI (El Jadida) — Directeur Agence Etendard, Bank of Africa — vraie carte client, ne pas supprimer
+    slug: "mohamed-ouardi",
+    nameOneLine: true,
+    companyLikeName: true, font: "palatino",
+    nameScale: 0.74,
+    firstName: "Mohamed",
+    lastName: "OUARDI",
+    profession: "Directeur Agence Étendard",
+    company: "BANK OF AFRICA · Agence EL JADIDA 17001",
+    photo: "/photos/mohamed-ouardi.jpg",
+    description: "",
+
+    phone: "+212 6 57 97 19 70",
+    phone2: "+212 5 23 37 94 80",
+    email: "moouardi@bankofafrica.ma",
+    address: "9 Rue Fkih Mhammed Errafi, EL JADIDA, MAROC",
+    mapsUrl: "https://maps.app.goo.gl/kdGXZnUbYL1HsYSi8",
+    whatsapp: "+212657971970",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappSubtitle: "+212 6 57 97 19 70",
+    whatsappMessage: "Bonjour Monsieur Ouardi,",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Localisation de l'agence", sub: "Agence EL JADIDA 17001 · Itinéraire", url: "https://maps.app.goo.gl/kdGXZnUbYL1HsYSi8", icon: "compass" }
+    ],
+    saveSubtitle: "Enregistrer Mohamed OUARDI dans votre téléphone",
+    website: "https://www.bankofafrica.ma",
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
+    // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
+    slug: "houda-mabtoul",
+    nameOneLine: true,
+    nameScale: 0.66,
+    nameParts: [{ text: "Mme", gold: true }, { text: "Houda" }, { text: "MABTOUL", gold: true }],
+    firstName: "Mme Houda",
+    lastName: "MABTOUL",
+    profession: "Secrétaire générale",
+    company: "Docteur en Sciences de Gestion",
+    photo: "/photos/houda-mabtoul.jpg",
+    description: "Secrétaire générale de l'École Supérieure d'Éducation et de Formation (ESEF) d'EL JADIDA.",
+
+    phone: "+212 6 68 16 34 39",
+    phone2: "",
+    email: "Mabtoul.h@ucd.ac.ma",
+    address: "Route Nationale n°1, AL HAOUZIA, 24000 EL JADIDA",
+    mapsUrl: "",
+    whatsapp: "",
+    servicesTitle: "Contact",
+    actions: [],
+    saveSubtitle: "Enregistrer Mme Houda MABTOUL dans votre téléphone",
+    website: "https://www.ucd.ac.ma/esef",
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // LUXE WHEELS EXCLUSIVE (Marrakech) — location de voitures premium, carte noir & or (NFC) — vraie carte client, ne pas supprimer
     slug: "luxe-wheels-exclusive",
     firstName: "Luxe Wheels",

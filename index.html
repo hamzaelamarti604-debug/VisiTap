@@ -162,6 +162,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .role::before,.role::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .role::after{transform:scaleX(-1)}
 .company{margin:8px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;color:var(--muted)}
+.company.like-name{font-style:normal;font-weight:600;letter-spacing:.005em;font-size:16px;text-wrap:balance}
 .desc{margin:18px auto 0;max-width:33ch;font-size:15px;line-height:1.7;color:var(--muted);text-wrap:pretty}
 
 /* ---------- Bouton principal ---------- */
@@ -1194,7 +1195,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       el('h1', { class: 'name', style: nameStyle(p) }, nameNodes(p, name)),
       nameAr ? el('p', { class: 'name-ar', lang: 'ar', dir: 'rtl' }, nameAr) : null,
       profession ? el('p', { class: 'role' }, profession) : null,
-      company ? el('p', { class: 'company' }, company) : null,
+      company ? el('p', { class: 'company' + (p.companyLikeName ? ' like-name' : '') }, company) : null,
       description ? el('p', { class: 'desc', style: description.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, description) : null,
       descriptionAr ? el('p', { class: 'desc-ar', lang: 'ar', dir: 'rtl' }, descriptionAr) : null));
 
