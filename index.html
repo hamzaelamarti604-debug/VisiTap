@@ -1167,7 +1167,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       nameAr ? el('p', { class: 'name-ar', lang: 'ar', dir: 'rtl' }, nameAr) : null,
       profession ? el('p', { class: 'role' }, profession) : null,
       company ? el('p', { class: 'company' }, company) : null,
-      description ? el('p', { class: 'desc' }, description) : null,
+      description ? el('p', { class: 'desc', style: description.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, description) : null,
       descriptionAr ? el('p', { class: 'desc-ar', lang: 'ar', dir: 'rtl' }, descriptionAr) : null));
 
     // Bouton principal : « Ajouter aux contacts » (par défaut) ou WhatsApp si primaryAction: "whatsapp"

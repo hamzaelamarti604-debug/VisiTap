@@ -396,7 +396,7 @@ const PROFILES = [
     company: "Agence basée à Marrakech",
     nameScale: 0.88,
     photo: "/photos/infinity-luxury-rentals.jpg",
-    description: "Un service de location de voitures haut de gamme, pensé pour Marrakech et tout le Maroc. De la citadine au véhicule de prestige, nous livrons et récupérons votre voiture partout au Maroc\u00A0: aéroport, hôtel, riad, villa, domicile ou adresse privée.",
+    description: "INFINITY LUXURY RENTALS – Location de voitures haut de gamme à Marrakech et partout au Maroc.\n\nNous proposons un service de location de voitures adapté à tous vos besoins, de la citadine au véhicule de prestige. Profitez d’une expérience de location alliant confort, élégance et flexibilité, avec livraison et récupération de votre véhicule à l’adresse de votre choix\u00A0: aéroport, hôtel, riad, villa, domicile ou tout autre lieu au Maroc.\n\nAvec INFINITY LUXURY RENTALS, bénéficiez d’un service personnalisé et d’une expérience de conduite à la hauteur de vos attentes.",
 
     phone: "+212 6 08 58 91 63",
     phone2: "",
