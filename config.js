@@ -402,6 +402,40 @@ const PROFILES = [
   },
 
   {
+    // ROBE CHIC CASABLANCA — boutique de robes (Gautier), carte ivoire & bordeaux — vraie carte client, ne pas supprimer
+    slug: "robe-chic-casablanca",
+    firstName: "Robe Chic",
+    lastName: "",
+    profession: "Boutique de mode · Casablanca",
+    company: "",
+    photo: "/photos/robe-chic-casablanca.jpg",
+    description: "Boutique de prêt-à-porter féminin, spéciale robes : robes de cocktail et robes de soirée.\nOuvert 7j/7 de 10h à 20h · Livraison à domicile.",
+
+    phone: "+212 6 74 34 68 57",
+    phone2: "05 20 76 38 29",
+    email: "",
+    address: "9 rue Badr Assayab, Gautier, Casablanca",
+    mapsUrl: "https://maps.app.goo.gl/JB6ZAo1bPtcy1suV7",
+    whatsapp: "0674346857",
+    whatsappMessage: "Bonjour, je vous contacte depuis votre carte Robe Chic.",
+    actions: [
+      { label: "Instagram", sub: "@robe.chiccasablanca", url: "https://www.instagram.com/robe.chiccasablanca/", icon: "instagram" }
+    ],
+    saveSubtitle: "Enregistrer Robe Chic dans votre téléphone",
+    website: "https://robechic.bio.link",
+
+    instagram: "robe.chiccasablanca",
+    tiktok: "robe.chiccasablanca",
+    facebook: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+
+    hours: [
+      { days: "Tous les jours", time: "10h – 20h" }
+    ],
+    theme: "robechic"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,

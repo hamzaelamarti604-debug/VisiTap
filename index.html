@@ -82,6 +82,18 @@ html[data-theme="ivoire"]{
   color-scheme:light;
 }
 html[data-theme="ivoire"] .grain{opacity:.035;mix-blend-mode:multiply}
+/* Ivoire & bordeaux (Robe Chic) */
+html[data-theme="robechic"]{
+  --bg:#f7f3ec; --bg-2:#efe8dd; --ink-rgb:43,26,26;
+  --text:#221a19; --muted:#5f5450; --faint:#8a7d77;
+  --gold-rgb:134,29,31; --gold:#861d1f; --gold-hi:#e9c9b9; --gold-lo:#6a1517;
+  --gold-grad:linear-gradient(135deg,#a3292b 0%,#861d1f 55%,#5f1214 100%); --on-gold:#fbf6ef;
+  --name-a:#221a19; --name-b:#4a3a37; --glow2:rgba(170,60,60,.14);
+  --notch:#f2ece2; --dlg-top:#fcf9f4; --photo-a:#fffdf9; --photo-b:#efe9de; --photo-shadow:0 18px 36px -16px rgba(90,30,30,.32);
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 40px -28px rgba(90,30,30,.32);
+  color-scheme:light;
+}
+html[data-theme="robechic"] .grain{opacity:.035;mix-blend-mode:multiply}
 /* Bleu Systemair & blanc (clair) */
 html[data-theme="systemair"]{
   --bg:#f3f6fa; --bg-2:#e9eff6; --ink-rgb:12,40,76;
@@ -415,7 +427,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
-  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609', systemair: '#f3f6fa' };
+  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609', systemair: '#f3f6fa', robechic: '#f7f3ec' };
 
   var ICONS = {
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -1197,7 +1209,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       profession ? el('p', { class: 'role' }, profession) : null,
       company ? el('p', { class: 'company' + (p.companyLikeName ? ' like-name' : '') }, company) : null,
       description ? el('p', { class: 'desc', style: description.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, description) : null,
-      descriptionAr ? el('p', { class: 'desc-ar', lang: 'ar', dir: 'rtl' }, descriptionAr) : null));
+      descriptionAr ? el('p', { class: 'desc-ar', lang: 'ar', dir: 'rtl', style: descriptionAr.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, descriptionAr) : null));
 
     // Bouton principal : « Ajouter aux contacts » (par défaut) ou WhatsApp si primaryAction: "whatsapp"
     var waFirst = str(p.primaryAction) === 'whatsapp' && waHref(p);
