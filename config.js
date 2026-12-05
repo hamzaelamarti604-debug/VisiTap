@@ -436,6 +436,44 @@ const PROFILES = [
   },
 
   {
+    // KHALIL TAGHI — Khalil Marimar Beauty (produits de bain et soins), carte VisiTap standard « Ondes » — vraie carte client, ne pas supprimer
+    slug: "khalil-taghi",
+    firstName: "Khalil",
+    lastName: "Taghi",
+    profession: "Khalil Marimar Beauty",
+    company: "",
+    photo: "",
+    description: "Produits de bain et de hammam. Soin, propreté et beauté, avec la qualité et l'élégance dans chaque détail. Prenez soin de votre corps et profitez de la fraîcheur.",
+    descriptionAr: "منتجات الحمّام والاستحمام\nعناية ونظافة وجمال\nالجودة والأناقة في كل تفصيلة\nدلّل جسمك واستمتع بالانتعاش",
+
+    phone: "+212 6 61 39 95 93",
+    phone2: "",
+    email: "",
+    address: "",
+    mapsUrl: "https://maps.app.goo.gl/bHrDvypyL1hgAUzp9",
+    whatsapp: "0661399593",
+    whatsappMessage: "Bonjour, je vous contacte depuis votre carte Khalil Marimar Beauty.",
+    saveSubtitle: "Enregistrer Khalil Taghi dans votre téléphone",
+    website: "",
+
+    instagram: "khaliloffiiciel",
+    tiktok: "https://vt.tiktok.com/ZSsbKqQY5/",
+    facebook: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    galleryTitle: "Nos produits",
+    gallery: [
+      { src: "/photos/khalil-taghi/1.jpg", caption: "Coffrets et trousses de bain" },
+      { src: "/photos/khalil-taghi/2.jpg", caption: "Coffrets cadeaux" },
+      { src: "/photos/khalil-taghi/3.jpg", caption: "Trousses de toilette" },
+      { src: "/photos/khalil-taghi/4.jpg", caption: "Gants et éponges de bain" },
+      { src: "/photos/khalil-taghi/5.jpg", caption: "Fleurs de douche et accessoires" },
+      { src: "/photos/khalil-taghi/6.jpg", caption: "Gants et éponges naturels" },
+      { src: "/photos/khalil-taghi/7.jpg", caption: "Gants de bain pour enfants" }
+    ],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
