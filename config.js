@@ -329,6 +329,45 @@ const PROFILES = [
   },
 
   {
+    // ABDELILAH SAHRAOUI (Marrakech) — CEO · Entrepreneur, carte noir & or (Koutoubia) — vraie carte client, ne pas supprimer
+    slug: "abdelilah-sahraoui",
+    nameOneLine: true,
+    nameScale: 0.7,
+    firstName: "Abdelilah",
+    lastName: "SAHRAOUI",
+    profession: "CEO · Entrepreneur",
+    company: "Marrakech – Maroc",
+    photo: "/photos/abdelilah-sahraoui.jpg",
+    description: "Entrepreneur basé à Marrakech, actif dans le tourisme et les services de voyage, la technologie mobile, le développement web et le développement d'entreprise.",
+
+    phone: "+212 6 55 41 91 63",
+    phone2: "",
+    email: "",
+    address: "Marrakech, Maroc",
+    mapsUrl: "",
+    whatsapp: "+212655419163",
+    whatsappLabel: "Me contacter sur WhatsApp",
+    whatsappSubtitle: "+212 655 419 163",
+    whatsappMessage: "Bonjour M. Sahraoui,",
+    servicesTitle: "Contact",
+    actions: [],
+    saveSubtitle: "Enregistrer Abdelilah SAHRAOUI dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Domaines d'activité",
+    badges: [
+      { label: "Tourisme & voyages", sub: "Services de voyage", icon: "van" },
+      { label: "Technologie mobile", sub: "", icon: "mobile" },
+      { label: "Développement web", sub: "", icon: "code" },
+      { label: "Développement d'entreprise", sub: "", icon: "chart" }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // LUXE WHEELS EXCLUSIVE (Marrakech) — location de voitures premium, carte noir & or (NFC) — vraie carte client, ne pas supprimer
     slug: "luxe-wheels-exclusive",
     firstName: "Luxe Wheels",
