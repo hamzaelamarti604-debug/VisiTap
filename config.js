@@ -377,7 +377,7 @@ const PROFILES = [
     lastName: "OUARDI",
     profession: "Directeur Agence Étendard",
     company: "BANK OF AFRICA · Agence EL JADIDA 17001",
-    photo: "/photos/mohamed-ouardi.jpg",
+    photo: "/photos/mohamed-ouardi-bleu.jpg",
     description: "",
 
     phone: "+212 6 57 97 19 70",
@@ -398,7 +398,7 @@ const PROFILES = [
 
     instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
     otherSocials: [],
-    theme: "noir"
+    theme: "systemair"
   },
 
   {
