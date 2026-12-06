@@ -415,7 +415,7 @@ const PROFILES = [
     phone: "+212 5 37 80 97 00",
     email: "ezzaytouniavocat@gmail.com",
     address: "Avenue du 20 Août, Hay Salam, Bloc 23, N° 1185, Salé – Maroc",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ma%C3%AEtre%20avocat%20Ezzaytouni%20Sal%C3%A9",
+    mapsUrl: "https://maps.app.goo.gl/LcENXmwvqnPguDCP8",
     googleReviewsUrl: "https://myqrcode.mobi/ee123893",
 
     whatsapp: "",
@@ -502,7 +502,7 @@ const PROFILES = [
     phone2: "+212 5 37 80 97 00",
     email: "ezzaytouniavocat@gmail.com",
     address: "Avenue du 20 Août, Hay Salam, Bloc 23, N° 1185, Salé – Maroc",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ma%C3%AEtre%20avocat%20Ezzaytouni%20Sal%C3%A9",
+    mapsUrl: "https://maps.app.goo.gl/LcENXmwvqnPguDCP8",
     googleReviewsUrl: "https://myqrcode.mobi/ee123893",
 
     whatsapp: "+212661204946",
