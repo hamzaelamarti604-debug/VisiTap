@@ -406,8 +406,8 @@ const PROFILES = [
     slug: "robe-chic-casablanca",
     firstName: "Robe Chic",
     lastName: "",
-    profession: "Boutique de mode · Casablanca",
-    company: "",
+    profession: "Casablanca",
+    company: "Spécialisé en robes de soirée & mode",
     photo: "/photos/robe-chic-casablanca.jpg",
     description: "Boutique de prêt-à-porter féminin, spéciale robes : robes de cocktail et robes de soirée.\nOuvert 7j/7 de 10h à 20h · Livraison à domicile.",
 
