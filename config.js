@@ -1846,22 +1846,35 @@ const PROFILES = [
   },
 
   {
-    slug: "profil-02",                  // NE PAS MODIFIER : adresse et QR code imprimés
-    firstName: "Profil",
-    lastName: "02",
-    profession: "Carte VisiTap disponible",
-    company: "",
+    slug: "profil-02",                  // NE PAS MODIFIER : adresse et QR code imprimés — profil de DÉMONSTRATION (pub VisiTap, carte standard), identité fictive
+    firstName: "Salma",
+    lastName: "BENNANI",
+    profession: "Responsable Marketing",
+    company: "Meridia Finance · Casablanca",
     photo: "",
-    description: "Profil fictif en attente d'attribution. Informations à remplacer par celles du client.",
+    description: "Je pilote la stratégie de marque, les campagnes digitales et la communication de Meridia Finance. Échangeons sur vos projets de partenariat, d'événement ou de visibilité.",
 
-    phone: "", email: "", address: "", mapsUrl: "",
+    phone: "+212 6 00 00 00 00",
+    email: "s.bennani@meridia-finance.ma",
+    address: "Boulevard d'Anfa, Casablanca",
+    mapsUrl: "",
 
-    whatsapp: "", whatsappMessage: "",
+    whatsapp: "+212600000000",
+    whatsappMessage: "Bonjour Mme Bennani,",
+    saveSubtitle: "Enregistrer Salma BENNANI dans votre téléphone",
     website: "",
     appointmentUrl: "", appointmentLabel: "",
     googleReviewsUrl: "",
 
-    instagram: "", facebook: "", tiktok: "", linkedin: "",
+    badgesTitle: "Expertises",
+    badges: [
+      { label: "Stratégie de marque", sub: "Positionnement & image", icon: "sparkle" },
+      { label: "Marketing digital", sub: "Campagnes & réseaux sociaux", icon: "megaphone" },
+      { label: "Partenariats", sub: "Sponsoring & co-branding", icon: "users" },
+      { label: "Événementiel", sub: "Salons & lancements", icon: "trophy" }
+    ],
+
+    instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", tiktok: "", linkedin: "https://www.linkedin.com/",
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
@@ -1869,26 +1882,44 @@ const PROFILES = [
   },
 
   {
-    slug: "profil-03",                  // NE PAS MODIFIER : adresse et QR code imprimés
-    firstName: "Profil",
-    lastName: "03",
-    profession: "Carte VisiTap disponible",
-    company: "",
-    photo: "",
-    description: "Profil fictif en attente d'attribution. Informations à remplacer par celles du client.",
+    slug: "profil-03",                  // NE PAS MODIFIER : adresse et QR code imprimés — profil de DÉMONSTRATION (pub VisiTap, carte personnalisée), cabinet fictif
+    firstName: "Atelier",
+    lastName: "Sable",
+    profession: "Architecture & Intérieur",
+    company: "Kenza EL ALAOUI · Architecte fondatrice",
+    photo: "/photos/profil-03.jpg",
+    description: "Cabinet d'architecture basé à Marrakech : villas contemporaines, rénovation de riads et architecture intérieure. De l'esquisse à la remise des clés, nous concevons des lieux qui respirent la lumière et la matière.",
 
-    phone: "", email: "", address: "", mapsUrl: "",
+    phone: "+212 6 00 00 00 00",
+    email: "contact@atelier-sable.ma",
+    address: "Guéliz, Marrakech",
+    mapsUrl: "",
 
-    whatsapp: "", whatsappMessage: "",
+    whatsapp: "+212600000000",
+    whatsappMessage: "Bonjour Atelier Sable, j'aimerais parler d'un projet.",
+    saveSubtitle: "Enregistrer Atelier Sable dans votre téléphone",
     website: "",
     appointmentUrl: "", appointmentLabel: "",
     googleReviewsUrl: "",
 
-    instagram: "", facebook: "", tiktok: "", linkedin: "",
+    badgesTitle: "Nos savoir-faire",
+    badges: [
+      { label: "Villas & résidences", sub: "Conception sur mesure", icon: "city" },
+      { label: "Rénovation de riads", sub: "Patrimoine & modernité", icon: "key" },
+      { label: "Architecture intérieure", sub: "Mobilier & matières", icon: "sparkle" },
+      { label: "Suivi de chantier", sub: "Jusqu'à la remise des clés", icon: "helmet" }
+    ],
+
+    hours: [
+      { days: "Lundi – Vendredi", time: "9h – 18h" },
+      { days: "Samedi", time: "Sur rendez-vous" }
+    ],
+
+    instagram: "atelier.sable", facebook: "", tiktok: "", linkedin: "",
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
-    theme: "noir"
+    theme: "sable"
   },
 
   {
