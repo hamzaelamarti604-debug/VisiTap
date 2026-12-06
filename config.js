@@ -474,6 +474,36 @@ const PROFILES = [
   },
 
   {
+    // SOHAIB ZEFRI — X Rider Trail (créateur de contenu moto), carte VisiTap standard — vraie carte client, ne pas supprimer
+    slug: "sohaib-zefri",
+    firstName: "Sohaib",
+    lastName: "ZEFRI",
+    profession: "",
+    company: "",
+    photo: "",
+    description: "",
+
+    phone: "+212 6 63 26 62 20",
+    email: "sohaib.zefri@gmail.com",
+    address: "",
+    mapsUrl: "",
+    whatsapp: "+212663266220",
+    whatsappMessage: "Salut Sohaib,",
+    saveSubtitle: "Enregistrer Sohaib ZEFRI dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Instagram", sub: "@xrider_trail", url: "https://www.instagram.com/xrider_trail/", icon: "instagram" },
+      { label: "Snapchat", sub: "X Rider", url: "https://snapchat.com/t/SWPrzouW", icon: "snapchat" },
+      { label: "Facebook", sub: "X Rider Trail", url: "https://www.facebook.com/share/1NkJqejrqc/", icon: "facebook" }
+    ],
+
+    instagram: "xrider_trail", facebook: "https://www.facebook.com/share/1NkJqejrqc/", snapchat: "https://snapchat.com/t/SWPrzouW",
+    tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
