@@ -2199,7 +2199,7 @@ const PROFILES = [
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
-    theme: "sable"
+    theme: "emeraude"
   },
 
   {
