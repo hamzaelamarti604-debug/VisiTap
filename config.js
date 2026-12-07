@@ -402,6 +402,179 @@ const PROFILES = [
   },
 
   {
+    // CABINET MAÎTRE HAMID EZZAYTOUNI BEN SALH (Salé) — profil du cabinet, carte bordeaux, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "cabinet-ezzaytouni",
+    firstName: "Cabinet",
+    lastName: "Ezzaytouni",
+    nameAr: "مكتب الأستاذ حميد الزيتوني بن صالح",
+    profession: "Cabinet d'avocat · Conseil juridique",
+    company: "Maître Hamid Ezzaytouni Ben Salh · Avocat au Barreau de Rabat",
+    photo: "/photos/cabinet-ezzaytouni.jpg",
+    description: "Cabinet d'avocat à Salé. Maître Hamid Ezzaytouni Ben Salh, avocat au Barreau de Rabat et agréé près la Cour de cassation, vous accompagne en conseil, en assistance juridique et dans vos procédures à tous les degrés de juridiction. Droit · Justice · Engagement.",
+
+    phone: "+212 5 37 80 97 00",
+    email: "ezzaytouniavocat@gmail.com",
+    address: "Avenue du 20 Août, Hay Salam, Bloc 23, N° 1185, Salé – Maroc",
+    mapsUrl: "https://maps.app.goo.gl/LcENXmwvqnPguDCP8",
+    googleReviewsUrl: "https://myqrcode.mobi/ee123893",
+
+    whatsapp: "",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le cabinet dans votre téléphone",
+    website: "",
+
+    hours: [
+      { days: "Lundi – Jeudi", time: "8h30 – 17h30" },
+      { days: "Vendredi", time: "8h30 – 15h30" },
+      { days: "Samedi – Dimanche", time: "Fermé" }
+    ],
+
+    badgesTitle: "Le cabinet",
+    badges: [
+      { label: "Barreau de Rabat", sub: "avocat inscrit depuis 2010", icon: "scale" },
+      { label: "Cour de cassation", sub: "agréé pour y plaider", icon: "castle" },
+      { label: "4,9 ★ sur Google", sub: "plus de 120 avis clients", icon: "trophy" },
+      { label: "N° national", sub: "02/1068", icon: "card" }
+    ],
+    companiesTitle: "Domaines d'intervention",
+    companies: [
+      { name: "Conseil & assistance juridique", text: "Consultations, conseil et accompagnement juridique des particuliers et des entreprises." },
+      { name: "Contentieux", text: "Représentation et défense devant les tribunaux, à tous les degrés de juridiction, jusqu'à la Cour de cassation." },
+      { name: "Droit de la famille", text: "Accompagnement dans toutes les affaires familiales." },
+      { name: "Droit immobilier", text: "Litiges et dossiers immobiliers." },
+      { name: "Droit des assurances", text: "Litiges avec les compagnies d'assurance et indemnisation." },
+      { name: "Droit des affaires, pénal & civil", text: "Défense et conseil en droit des affaires, en droit pénal et en droit civil." }
+    ],
+
+    instagram: "maitreezzaytounihamid", facebook: "https://www.facebook.com/share/19dqiB4qSg/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "bordeaux",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "مكتب",
+        lastName: "الأستاذ الزيتوني",
+        nameAr: "Cabinet Maître Hamid Ezzaytouni Ben Salh",
+        profession: "مكتب محاماة · استشارات قانونية",
+        company: "الأستاذ حميد الزيتوني بن صالح · محام بهيئة الرباط",
+        description: "مكتب محاماة بمدينة سلا. الأستاذ حميد الزيتوني بن صالح، محام بهيئة الرباط ومقبول للترافع لدى محكمة النقض، يرافقكم في الاستشارة والمساعدة القانونية وفي التقاضي بمختلف درجاته. القانون · العدالة · الالتزام.",
+        address: "شارع 20 غشت، حي السلام، بلوك 23، رقم 1185، سلا – المغرب",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ المكتب في هاتفك",
+        hours: [
+          { days: "الاثنين – الخميس", time: "⁦8:30 – 17:30⁩" },
+          { days: "الجمعة", time: "⁦8:30 – 15:30⁩" },
+          { days: "السبت – الأحد", time: "مغلق" }
+        ],
+        badgesTitle: "المكتب",
+        badges: [
+          { label: "هيئة الرباط", sub: "محام مسجل منذ ⁦2010⁩", icon: "scale" },
+          { label: "محكمة النقض", sub: "مقبول للترافع لديها", icon: "castle" },
+          { label: "⁦4,9 ★⁩ على Google", sub: "أكثر من ⁦120⁩ رأي", icon: "trophy" },
+          { label: "الرقم الوطني", sub: "⁦02/1068⁩", icon: "card" }
+        ],
+        companiesTitle: "مجالات التدخل",
+        companies: [
+          { name: "الاستشارة والمساعدة القانونية", text: "استشارات ونصائح ومرافقة قانونية للأشخاص والشركات." },
+          { name: "التقاضي بمختلف درجاته", text: "التمثيل والدفاع أمام المحاكم بمختلف درجاتها، إلى غاية محكمة النقض." },
+          { name: "قانون الأسرة", text: "المرافقة في جميع القضايا الأسرية." },
+          { name: "القانون العقاري", text: "النزاعات والملفات العقارية." },
+          { name: "قانون التأمين", text: "النزاعات مع شركات التأمين والتعويض." },
+          { name: "قانون الأعمال والقانون الجنائي والمدني", text: "الدفاع والاستشارة في قانون الأعمال والقانون الجنائي والقانون المدني." }
+        ]
+      }
+    }
+  },
+
+  {
+    // MAÎTRE HAMID EZZAYTOUNI BEN SALH (Salé) — profil personnel, carte bleue, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "hamid-ezzaytouni",
+    firstName: "Maître Hamid",
+    lastName: "Ezzaytouni",
+    nameAr: "الأستاذ حميد الزيتوني بن صالح",
+    profession: "Avocat au Barreau de Rabat",
+    company: "Agréé près la Cour de cassation",
+    photo: "/photos/hamid-ezzaytouni.jpg",
+    description: "Avocat au Barreau de Rabat depuis 2010 et agréé près la Cour de cassation, Maître Hamid Ezzaytouni Ben Salh exerce à Salé. Conseil, assistance et défense : droit des affaires, pénal, civil, famille, immobilier et assurances.",
+
+    phone: "+212 6 61 20 49 46",
+    phone2: "+212 5 37 80 97 00",
+    email: "ezzaytouniavocat@gmail.com",
+    address: "Avenue du 20 Août, Hay Salam, Bloc 23, N° 1185, Salé – Maroc",
+    mapsUrl: "https://maps.app.goo.gl/LcENXmwvqnPguDCP8",
+    googleReviewsUrl: "https://myqrcode.mobi/ee123893",
+
+    whatsapp: "+212661204946",
+    whatsappLabel: "Écrire à Maître Ezzaytouni",
+    whatsappSubtitle: "Rendez-vous et questions · WhatsApp",
+    whatsappMessage: "Bonjour Maître, je souhaite vous consulter au sujet de : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Le cabinet", sub: "Fixe · 05 37 80 97 00", url: "tel:+212537809700", icon: "phone" }
+    ],
+    saveSubtitle: "Enregistrer Maître Ezzaytouni dans votre téléphone",
+    website: "",
+
+    hours: [
+      { days: "Lundi – Jeudi", time: "8h30 – 17h30" },
+      { days: "Vendredi", time: "8h30 – 15h30" },
+      { days: "Samedi – Dimanche", time: "Fermé" }
+    ],
+
+    badgesTitle: "En bref",
+    badges: [
+      { label: "Barreau de Rabat", sub: "avocat inscrit depuis 2010", icon: "scale" },
+      { label: "Cour de cassation", sub: "agréé pour y plaider", icon: "castle" },
+      { label: "4,9 ★ sur Google", sub: "plus de 120 avis clients", icon: "trophy" },
+      { label: "N° national", sub: "02/1068", icon: "card" }
+    ],
+    chipGroups: [
+      { title: "Domaines d'intervention", items: ["Conseil & assistance", "Contentieux", "Droit des affaires", "Droit pénal", "Droit civil", "Droit de la famille", "Droit immobilier", "Droit des assurances"] }
+    ],
+
+    instagram: "maitreezzaytounihamid", facebook: "https://www.facebook.com/share/19dqiB4qSg/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "الأستاذ حميد",
+        lastName: "الزيتوني بن صالح",
+        nameAr: "Maître Hamid Ezzaytouni Ben Salh",
+        profession: "محام بهيئة الرباط",
+        company: "مقبول للترافع لدى محكمة النقض",
+        description: "محام بهيئة الرباط منذ ⁦2010⁩ ومقبول للترافع لدى محكمة النقض، يمارس الأستاذ حميد الزيتوني بن صالح بمدينة سلا. استشارة ومساعدة ودفاع: قانون الأعمال، القانون الجنائي، القانون المدني، قانون الأسرة، القانون العقاري وقانون التأمين.",
+        address: "شارع 20 غشت، حي السلام، بلوك 23، رقم 1185، سلا – المغرب",
+        whatsappLabel: "راسل الأستاذ الزيتوني",
+        whatsappSubtitle: "المواعيد والاستفسارات · واتساب",
+        whatsappMessage: "السلام عليكم أستاذ، أود استشارتكم بخصوص: ",
+        servicesTitle: "تواصل معنا",
+        actions: [
+          { label: "المكتب", sub: "الهاتف الثابت · ⁦05 37 80 97 00⁩", url: "tel:+212537809700", icon: "phone" }
+        ],
+        saveSubtitle: "حفظ الأستاذ الزيتوني في هاتفك",
+        hours: [
+          { days: "الاثنين – الخميس", time: "⁦8:30 – 17:30⁩" },
+          { days: "الجمعة", time: "⁦8:30 – 15:30⁩" },
+          { days: "السبت – الأحد", time: "مغلق" }
+        ],
+        badgesTitle: "باختصار",
+        badges: [
+          { label: "هيئة الرباط", sub: "محام مسجل منذ ⁦2010⁩", icon: "scale" },
+          { label: "محكمة النقض", sub: "مقبول للترافع لديها", icon: "castle" },
+          { label: "⁦4,9 ★⁩ على Google", sub: "أكثر من ⁦120⁩ رأي", icon: "trophy" },
+          { label: "الرقم الوطني", sub: "⁦02/1068⁩", icon: "card" }
+        ],
+        chipGroups: [
+          { title: "مجالات التدخل", items: ["الاستشارة والمساعدة", "التقاضي", "قانون الأعمال", "القانون الجنائي", "القانون المدني", "قانون الأسرة", "القانون العقاري", "قانون التأمين"] }
+        ]
+      }
+    }
+  },
+
+  {
     // ROBE CHIC CASABLANCA — boutique de robes (Gautier), carte ivoire & bordeaux — vraie carte client, ne pas supprimer
     slug: "robe-chic-casablanca",
     firstName: "Robe Chic",
