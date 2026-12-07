@@ -2163,26 +2163,43 @@ const PROFILES = [
   },
 
   {
-    slug: "profil-04",                  // NE PAS MODIFIER : adresse et QR code imprimés
-    firstName: "Profil",
-    lastName: "04",
-    profession: "Carte VisiTap disponible",
-    company: "",
-    photo: "",
-    description: "Profil fictif en attente d'attribution. Informations à remplacer par celles du client.",
+    slug: "profil-04",                  // NE PAS MODIFIER : adresse et QR code imprimés — profil de DÉMONSTRATION (pub VisiTap, carte personnalisée), commerce fictif
+    firstName: "Maison",
+    lastName: "Kahwa",
+    profession: "Torréfaction artisanale",
+    company: "Coffee shop · Casablanca",
+    photo: "/photos/profil-04.jpg",
+    description: "Nous torréfions chaque semaine des cafés de spécialité sélectionnés auprès de petits producteurs. Venez les déguster au comptoir ou repartez avec votre café moulu à la demande.",
 
-    phone: "", email: "", address: "", mapsUrl: "",
+    phone: "+212 6 00 00 00 00",
+    email: "bonjour@maison-kahwa.ma",
+    address: "Maârif, Casablanca",
+    mapsUrl: "",
 
-    whatsapp: "", whatsappMessage: "",
+    whatsapp: "+212600000000",
+    whatsappMessage: "Bonjour Maison Kahwa,",
+    saveSubtitle: "Enregistrer Maison Kahwa dans votre téléphone",
     website: "",
     appointmentUrl: "", appointmentLabel: "",
     googleReviewsUrl: "",
 
-    instagram: "", facebook: "", tiktok: "", linkedin: "",
+    badgesTitle: "La maison",
+    badges: [
+      { label: "Cafés de spécialité", sub: "Origines sélectionnées", icon: "star" },
+      { label: "Torréfaction sur place", sub: "Chaque semaine", icon: "sparkle" },
+      { label: "Coffee shop & brunch", sub: "Au comptoir ou à emporter", icon: "users" },
+      { label: "Ateliers dégustation", sub: "Sur réservation", icon: "trophy" }
+    ],
+
+    hours: [
+      { days: "Tous les jours", time: "8h – 20h" }
+    ],
+
+    instagram: "https://www.instagram.com/", facebook: "", tiktok: "https://www.tiktok.com/", linkedin: "",
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
-    theme: "noir"
+    theme: "sable"
   },
 
   {
