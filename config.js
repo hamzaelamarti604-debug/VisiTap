@@ -2163,43 +2163,43 @@ const PROFILES = [
   },
 
   {
-    slug: "profil-04",                  // NE PAS MODIFIER : adresse et QR code imprimés — profil de DÉMONSTRATION (pub VisiTap, carte personnalisée), commerce fictif
-    firstName: "Maison",
-    lastName: "Kahwa",
-    profession: "Torréfaction artisanale",
-    company: "Coffee shop · Casablanca",
+    slug: "profil-04",                  // NE PAS MODIFIER : adresse et QR code imprimés — profil de DÉMONSTRATION (pub VisiTap, carte personnalisée), agence fictive
+    firstName: "Azur",
+    lastName: "Voyages",
+    profession: "Agence de voyages",
+    company: "Agdal · Rabat",
     photo: "/photos/profil-04.jpg",
-    description: "Nous torréfions chaque semaine des cafés de spécialité sélectionnés auprès de petits producteurs. Venez les déguster au comptoir ou repartez avec votre café moulu à la demande.",
+    description: "Billets d'avion, séjours, circuits et voyages de noces : nous organisons votre voyage de A à Z, au Maroc comme à l'étranger, avec un conseiller qui vous suit avant, pendant et après le départ.",
 
     phone: "+212 6 00 00 00 00",
-    email: "bonjour@maison-kahwa.ma",
-    address: "Maârif, Casablanca",
+    email: "contact@azur-voyages.ma",
+    address: "Agdal, Rabat",
     mapsUrl: "",
 
     whatsapp: "+212600000000",
-    whatsappMessage: "Bonjour Maison Kahwa,",
-    saveSubtitle: "Enregistrer Maison Kahwa dans votre téléphone",
+    whatsappMessage: "Bonjour Azur Voyages, je souhaite préparer un voyage.",
+    saveSubtitle: "Enregistrer Azur Voyages dans votre téléphone",
     website: "",
     appointmentUrl: "", appointmentLabel: "",
     googleReviewsUrl: "",
 
-    badgesTitle: "La maison",
+    badgesTitle: "Nos services",
     badges: [
-      { label: "Cafés de spécialité", sub: "Origines sélectionnées", icon: "star" },
-      { label: "Torréfaction sur place", sub: "Chaque semaine", icon: "sparkle" },
-      { label: "Coffee shop & brunch", sub: "Au comptoir ou à emporter", icon: "users" },
-      { label: "Ateliers dégustation", sub: "Sur réservation", icon: "trophy" }
+      { label: "Billetterie avion", sub: "Toutes compagnies", icon: "plane" },
+      { label: "Séjours & hôtels", sub: "Au Maroc et à l'étranger", icon: "key" },
+      { label: "Circuits organisés", sub: "En groupe ou en famille", icon: "users" },
+      { label: "Voyages de noces", sub: "Sur mesure", icon: "sparkle" }
     ],
 
     hours: [
-      { days: "Tous les jours", time: "8h – 20h" }
+      { days: "Lundi – Samedi", time: "9h – 19h" }
     ],
 
-    instagram: "https://www.instagram.com/", facebook: "", tiktok: "https://www.tiktok.com/", linkedin: "",
+    instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/", tiktok: "", linkedin: "",
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
-    theme: "emeraude"
+    theme: "nuit"
   },
 
   {
