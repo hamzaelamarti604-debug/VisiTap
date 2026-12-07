@@ -504,6 +504,43 @@ const PROFILES = [
   },
 
   {
+    // CLAIRE OPTOMETRY — Asmae El Bachrioui, opticienne optométriste & contactologue (Tanger) — vraie carte client, ne pas supprimer
+    slug: "claire-optometry",
+    firstName: "Asmae",
+    lastName: "EL BACHRIOUI",
+    nameOneLine: true, nameScale: .7,
+    profession: "Opticienne optométriste & contactologue",
+    company: "Claire Optometry · Tanger",
+    photo: "/photos/claire-optometry.jpg",
+    description: "Diplômée de l'Université de Grenade (Espagne).\nDepuis 2004, une attention personnalisée & humaine.",
+
+    phone: "+212 5 39 94 77 70",
+    phone2: "+212 7 88 89 67 35",
+    email: "asmae.claire@gmail.com",
+    address: "6, Rue Prince Héritier, Imm. N° 6, Local 8 (en face de la RAM), Tanger",
+    mapsUrl: "https://maps.app.goo.gl/hjy9EMoqJH8VsZ7B9",
+    whatsapp: "+212788896735",
+    whatsappMessage: "Bonjour, je vous contacte depuis votre carte Claire Optometry.",
+    saveSubtitle: "Enregistrer Claire Optometry dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Fixe", sub: "05 39 94 77 70", url: "tel:+212539947770", icon: "phone" },
+      { label: "Mobile", sub: "07 88 89 67 35", url: "tel:+212788896735", icon: "mobile" }
+    ],
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Examen de vue", sub: "Bilan visuel complet", icon: "sparkle" },
+      { label: "Lentilles de contact", sub: "Souples et rigides", icon: "star" }
+    ],
+
+    instagram: "claireoptometry2004", facebook: "", tiktok: "", linkedin: "",
+    youtube: "", x: "", snapchat: "", pinterest: "",
+    otherSocials: [],
+    theme: "claire"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
