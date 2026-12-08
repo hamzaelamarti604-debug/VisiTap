@@ -846,6 +846,65 @@ const PROFILES = [
     otherSocials: [],
     theme: "ivoire"
   },
+
+  {
+    // AMA LUXURY CAR (Marrakech) — location de voitures premium, carte noir & or (NFC) — vraie carte client, ne pas supprimer
+    slug: "ama-luxury-car",
+    firstName: "AMA",
+    lastName: "Luxury Car",
+    nameScale: 0.88,
+    profession: "Premium car rental",
+    company: "Marrakech · Maroc",
+    photo: "/photos/ama-luxury-car.jpg",
+    description: "AMA Luxury Car vous accompagne dans tous vos déplacements avec une sélection de véhicules soigneusement entretenus, de la citadine pratique au SUV d'exception. Nous vous remettons les clés là où vous en avez besoin\u00A0: aéroport, hôtel, riad ou villa, à Marrakech et partout au Maroc.",
+
+    phone: "+212 7 72 14 90 17",
+    phone2: "",
+    email: "",
+    address: "Marrakech, Maroc",
+    mapsUrl: "https://www.google.com/maps/place/31%C2%B040'23.1%22N+8%C2%B003'13.9%22W/@31.6750165,-8.0540257,15z/data=!4m4!3m3!8m2!3d31.673093!4d-8.053854",
+    whatsapp: "+212772149017",
+    whatsappLabel: "Réserver votre véhicule",
+    whatsappSubtitle: "Devis et disponibilité sur WhatsApp",
+    whatsappMessage: "Bonjour AMA Luxury Car, je souhaite réserver un véhicule.",
+    servicesTitle: "Contact",
+    actions: [],
+    saveSubtitle: "Enregistrer AMA Luxury Car dans votre téléphone",
+    website: "",
+
+    fleetGroupsTitle: "Notre collection",
+    fleetGroups: [
+      { title: "Citadines", items: [{ img: "/photos/infinity/clio-6.jpg", label: "Renault Clio 6" }], more: "Également disponible : Renault Clio 5" },
+      { title: "Berlines & compactes", items: [{ img: "/photos/infinity/golf-8-5-r-line.jpg", label: "Volkswagen Golf 8.5 R-Line" }, { img: "/photos/infinity/mercedes-cla-220.jpg", label: "Mercedes CLA 220" }, { img: "/photos/infinity/mercedes-classe-c.jpg", label: "Mercedes Classe C" }], more: "Également disponibles : Mercedes Classe A, Audi A3 Sportback" },
+      { title: "Sportives & cabriolet", items: [{ img: "/photos/infinity/audi-rs3.jpg", label: "Audi RS3" }, { img: "/photos/infinity/mercedes-cle-cabriolet.jpg", label: "Mercedes CLE Cabriolet" }, { img: "/photos/infinity/porsche-panamera-s.jpg", label: "Porsche Panamera S" }], more: "Également disponible : Porsche 911" },
+      { title: "SUV & 4x4", items: [{ img: "/photos/infinity/toyota-prado.jpg", label: "Toyota Prado" }, { img: "/photos/infinity/range-rover-sport.jpg", label: "Range Rover Sport" }, { img: "/photos/infinity/porsche-cayenne.jpg", label: "Porsche Cayenne" }, { img: "/photos/infinity/audi-q8.jpg", label: "Audi Q8" }, { img: "/photos/infinity/porsche-macan-s.jpg", label: "Porsche Macan S" }], more: "Également disponibles : Volkswagen Touareg, Volkswagen T-Roc, Audi Q3, Range Rover Evoque R-Dynamic, Porsche Macan" },
+      { title: "Prestige", items: [{ img: "/photos/infinity/rolls-royce-cullinan.jpg", label: "Rolls-Royce Cullinan" }, { img: "/photos/infinity/bentley-bentayga.jpg", label: "Bentley Bentayga" }, { img: "/photos/infinity/mercedes-g63.jpg", label: "Mercedes G63" }], more: "Également disponible : Range Rover Vogue" },
+      { title: "Minivan", items: [{ img: "/photos/infinity/mercedes-vito.jpg", label: "Mercedes Vito" }] }
+    ],
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "À la journée ou au mois", sub: "Tarifs adaptés à la durée", icon: "clock" },
+      { label: "Accueil à l'aéroport", sub: "Partout au Maroc", icon: "plane" },
+      { label: "Mariages & cérémonies", sub: "Des voitures pour vos grands jours", icon: "sparkle" },
+      { label: "Voyages d'affaires", sub: "Transferts et rendez-vous", icon: "briefcase" },
+      { label: "Longue durée", sub: "Offres sur demande", icon: "key" },
+      { label: "Conseil personnalisé", sub: "On vous aide à choisir", icon: "chat" }
+    ],
+
+    chipGroups: [
+      { title: "Où récupérer votre voiture", items: ["Aéroports", "Hôtels", "Riads", "Villas", "À domicile", "Lieu de votre choix"] },
+      { title: "Modes de paiement", items: ["Espèces", "Carte bancaire (TPE)", "Virement bancaire", "Paiement en ligne"] }
+    ],
+
+    instagram: "ama_rental_car",
+    facebook: "",
+    tiktok: "ama_rental_car",
+    linkedin: "", youtube: "", x: "", pinterest: "",
+    snapchat: "https://snapchat.com/t/gWEMuLRF",
+    otherSocials: [],
+    theme: "noir"
+  },
   {
     // INFINITY LUXURY RENTALS (Marrakech) — location de voitures, livraison aéroports & villes du Maroc, carte noir & or (NFC) — vraie carte client, ne pas supprimer
     slug: "infinity-luxury-rentals",
