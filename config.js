@@ -714,6 +714,51 @@ const PROFILES = [
   },
 
   {
+    // AYMAN DIAG SERVIS (ADS) — diagnostic & programmation moto, carte noir & rouge (visuel du client) — vraie carte client, ne pas supprimer
+    slug: "ayman-diag-servis",
+    firstName: "Ayman",
+    lastName: "Diag Servis",
+    profession: "Motorcycle service",
+    company: "Diagnostic & programmation · toutes motos",
+    photo: "/photos/ayman-diag-servis.jpg",
+    description: "Atelier spécialisé dans l'électronique moto : diagnostic, programmation de calculateurs et de clés, recherche de pannes sur tous les systèmes. Toutes marques, avec du matériel professionnel.",
+
+    phone: "+212 6 50 19 86 23",
+    email: "",
+    address: "",
+    mapsUrl: "https://maps.app.goo.gl/92oRQVJCG7ziJoYm9",
+    whatsapp: "+212650198623",
+    whatsappLabel: "Prendre rendez-vous",
+    whatsappSubtitle: "Diagnostic, devis, disponibilité",
+    whatsappMessage: "Bonjour Ayman Diag Servis, j'ai besoin d'un diagnostic pour ma moto.",
+    actions: [
+      { label: "Instagram", sub: "@ayman_diag_servise", url: "https://www.instagram.com/ayman_diag_servise/", icon: "instagram" }
+    ],
+    saveSubtitle: "Enregistrer Ayman Diag Servis dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Diagnostic & réparation ECU", sub: "Calculateur moteur", icon: "chart" },
+      { label: "Programmation ECU (Remap)", sub: "Optimisation moteur", icon: "tool" },
+      { label: "Lecture & écriture ECU", sub: "Sauvegarde et réécriture", icon: "check" },
+      { label: "Dépannage tous systèmes", sub: "Électrique & électronique", icon: "wrench" },
+      { label: "Solutions CAN Bus", sub: "Réseau et modules", icon: "link" },
+      { label: "Programmation de clés", sub: "Toutes motos", icon: "key" }
+    ],
+
+    hours: [
+      { days: "Samedi – Jeudi", time: "9h – 19h30" },
+      { days: "Vendredi", time: "Fermé" }
+    ],
+
+    instagram: "ayman_diag_servise", facebook: "", tiktok: "", linkedin: "",
+    youtube: "", x: "", snapchat: "", pinterest: "",
+    otherSocials: [],
+    theme: "racing"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
