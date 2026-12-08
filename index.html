@@ -567,7 +567,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
   var LANG = 'fr';
   var UI_EN = {
     'Ajouter aux contacts': 'Save contact', 'Enregistrer le numéro dans votre téléphone': 'Save the number to your phone',
-    'Écrire un message': 'Send a message', 'Site web': 'Website', 'Avis Google': 'Google reviews',
+    'Écrire un message': 'Send a message', 'Site web': 'Website', 'Avis Google': 'Google reviews', 'Laisser un avis Google': 'Leave a Google review',
     'Consulter ou laisser un avis': 'Read or leave a review', 'Services': 'Services', 'Galerie': 'Gallery',
     'Étapes': 'Steps', 'Comment commander': 'How to book', 'Nos garanties': 'Our guarantees', 'Infos': 'Info',
     'Horaires': 'Opening hours', 'Réseaux': 'Social media', 'Réseaux sociaux': 'Social media', 'Liens': 'Links',
@@ -583,7 +583,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
   };
   var UI_AR = {
     'Ajouter aux contacts': 'إضافة إلى جهات الاتصال', 'Enregistrer le numéro dans votre téléphone': 'حفظ الرقم في هاتفك',
-    'Écrire un message': 'أرسل رسالة', 'Site web': 'الموقع الإلكتروني', 'Avis Google': 'تقييمات Google',
+    'Écrire un message': 'أرسل رسالة', 'Site web': 'الموقع الإلكتروني', 'Avis Google': 'تقييمات Google', 'Laisser un avis Google': 'اترك تقييمك على Google',
     'Consulter ou laisser un avis': 'اطّلع على التقييمات أو أضف تقييمك', 'Services': 'الخدمات', 'Galerie': 'معرض الصور',
     'Étapes': 'المراحل', 'Comment commander': 'كيفية الطلب', 'Nos garanties': 'ضماناتنا', 'Infos': 'معلومات',
     'Horaires': 'أوقات العمل', 'Réseaux': 'الشبكات الاجتماعية', 'Réseaux sociaux': 'الشبكات الاجتماعية', 'Liens': 'روابط',
@@ -1248,8 +1248,12 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
     // Bouton principal : « Ajouter aux contacts » (par défaut) ou WhatsApp si primaryAction: "whatsapp"
     var waFirst = str(p.primaryAction) === 'whatsapp' && waHref(p);
+    // primaryAction: "review" -> le gros bouton mène à l'avis Google (googleReviewsUrl), « Ajouter aux contacts » passe dans les services
+    var revFirst = !waFirst && str(p.primaryAction) === 'review' && safeUrl(p.googleReviewsUrl);
     if (waFirst) {
       IN(link(waHref(p), { class: 'cta' }, icon('whatsapp'), el('span', null, str(p.whatsappLabel) || 'WhatsApp')));
+    } else if (revFirst) {
+      IN(link(revFirst, { class: 'cta' }, icon('star'), el('span', null, str(p.reviewLabel) || T('Laisser un avis Google'))));
     } else {
       var cta = el('button', { class: 'cta', type: 'button' }, icon('userPlus'), el('span', null, T('Ajouter aux contacts')));
       cta.addEventListener('click', function () { saveContact(p, slug, cta); });
@@ -1268,7 +1272,10 @@ html[dir="rtl"] .hours .ht{text-align:left}
       // Option : répéter WhatsApp en tête de la liste (waRow: true)
       if (p.waRow) rows.push([waHref(p), 'whatsapp', 'WhatsApp', str(p.waRowSubtitle) || str(p.phone)]);
       rows.push([function (ev) { saveContact(p, slug, ev.currentTarget); }, 'userPlus', T('Ajouter aux contacts'), str(p.saveSubtitle) || T('Enregistrer le numéro dans votre téléphone')]);
-    } else if (wa) rows.push([wa, 'whatsapp', str(p.whatsappLabel) || 'WhatsApp', str(p.whatsappSubtitle) || T('Écrire un message')]);
+    } else {
+      if (wa) rows.push([wa, 'whatsapp', str(p.whatsappLabel) || 'WhatsApp', str(p.whatsappSubtitle) || T('Écrire un message')]);
+      if (revFirst) rows.push([function (ev) { saveContact(p, slug, ev.currentTarget); }, 'userPlus', T('Ajouter aux contacts'), str(p.saveSubtitle) || T('Enregistrer le numéro dans votre téléphone')]);
+    }
     var team = (p.team && typeof p.team === 'object') ? p.team : null, members = teamMembers(team);
     if (members.length) rows.push([function () { openTeam(team, members); }, 'users', str(team.label) || 'Écrire à l’équipe', str(team.subtitle) || (members.length + ' contacts WhatsApp')]);
     // Boutons supplémentaires (facultatif) : actions: [{ label, sub, url, icon }]
@@ -1287,7 +1294,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     var web = safeUrl(p.website);
     if (web) rows.push([web, 'globe', T('Site web'), host(web)]);
     var rev = safeUrl(p.googleReviewsUrl);
-    if (rev) rows.push([rev, 'star', T('Avis Google'), T('Consulter ou laisser un avis')]);
+    if (rev && !revFirst) rows.push([rev, 'star', T('Avis Google'), T('Consulter ou laisser un avis')]);
     var svcT = str(p.servicesTitle) || T('Services');
     if (rows.length) IN(el('section', { 'aria-label': svcT }, stitle(svcT), rowsCard(rows)));
 

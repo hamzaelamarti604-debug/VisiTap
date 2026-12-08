@@ -759,6 +759,77 @@ const PROFILES = [
   },
 
   {
+    // ELEGANT TOURS MOROCCO (Casablanca) — Said Daanoune, agence de tours privés & excursions — vraie carte client, ne pas supprimer
+    slug: "elegant-tours-morocco",
+    firstName: "Elegant Tours",
+    lastName: "Morocco",
+    profession: "Tours privés & excursions",
+    company: "Said Daanoune · Casablanca",
+    photo: "/photos/elegant-tours-morocco.jpg",
+    description: "Agence de tourisme basée à Casablanca : tours privés et en groupe, transferts aéroport, circuits de plusieurs jours, excursions pour les croisiéristes et visites privées des villes du Maroc.",
+
+    primaryAction: "review",
+    googleReviewsUrl: "https://g.page/r/CWPPo1bqSL52EBE/review",
+    reviewLabel: "Laisser un avis Google",
+
+    phone: "+212 6 34 67 54 76",
+    phone2: "+212 6 68 77 75 22",
+    email: "eleganttoursmorocco@gmail.com",
+    address: "33 Rue Rguibate, Derb Tazi, Casablanca",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=33%20Rue%20Rguibate%20Derb%20Tazi%20Casablanca",
+
+    whatsapp: "+212634675476",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Écrivez-nous pour votre excursion",
+    whatsappMessage: "Bonjour Elegant Tours, je souhaite réserver une excursion : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Elegant Tours dans votre téléphone",
+    website: "https://www.eleganttoursmorocco.com",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Tours privés", sub: "Un guide et un véhicule rien que pour vous", icon: "key" },
+      { label: "Tours en groupe", sub: "Partagez l'aventure", icon: "users" },
+      { label: "Transferts aéroport", sub: "Accueil et dépose", icon: "plane" },
+      { label: "Circuits de plusieurs jours", sub: "À travers le Maroc", icon: "compass" },
+      { label: "Excursions croisière", sub: "Pour les passagers en escale", icon: "sparkle" },
+      { label: "Visites privées des villes", sub: "Casablanca, Marrakech, Fès…", icon: "city" }
+    ],
+    chipGroups: [
+      { title: "Excursions populaires", items: ["Casablanca Full Day", "Patrimoine juif de Casablanca", "Marrakech Full Day", "Fès Full Day", "Volubilis & Meknès", "Sahara : lever et coucher du soleil"] }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    i18n: {
+      en: {
+        profession: "Private tours & excursions",
+        description: "Casablanca-based tour agency: private and group tours, airport transfers, multi-day tours, cruise excursions and private city tours across Morocco.",
+        reviewLabel: "Leave a Google review",
+        address: "33 Rue Rguibate, Derb Tazi, Casablanca, Morocco",
+        whatsappLabel: "Book on WhatsApp",
+        whatsappSubtitle: "Message us about your tour",
+        whatsappMessage: "Hello Elegant Tours, I would like to book a tour: ",
+        servicesTitle: "Contact",
+        saveSubtitle: "Save Elegant Tours to your phone",
+        badgesTitle: "Our services",
+        badges: [
+          { label: "Private tours", sub: "A guide and a vehicle just for you", icon: "key" },
+          { label: "Group tours", sub: "Share the adventure", icon: "users" },
+          { label: "Airport transfers", sub: "Pick-up and drop-off", icon: "plane" },
+          { label: "Multi-day tours", sub: "Across Morocco", icon: "compass" },
+          { label: "Cruise excursions", sub: "For passengers in port", icon: "sparkle" },
+          { label: "Private city tours", sub: "Casablanca, Marrakech, Fez…", icon: "city" }
+        ],
+        chipGroups: [
+          { title: "Popular tours", items: ["Casablanca Full Day Highlights", "Casablanca Jewish Heritage Tour", "Marrakesh Full Day Adventure", "Fez Full Day Tour", "Volubilis Roman Ruins & Meknes", "Sahara Sunrise & Sunset Experience"] }
+        ]
+      }
+    },
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
