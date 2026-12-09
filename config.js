@@ -689,7 +689,7 @@ const PROFILES = [
 
     phone: "+212 5 39 94 77 70",
     phone2: "+212 7 88 89 67 35",
-    email: "asmae.claire@gmail.com",
+    email: "elbachriouiasmae3@gmail.com",
     address: "6, Rue Prince Héritier, Imm. N° 6, Local 8 (en face de la RAM), Tanger",
     mapsUrl: "https://maps.app.goo.gl/hjy9EMoqJH8VsZ7B9",
     whatsapp: "+212788896735",
