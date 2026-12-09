@@ -872,6 +872,46 @@ const PROFILES = [
   },
 
   {
+    // IBRAHIM MOUHIB (Safi) — livreur, carte VisiTap standard noir & or — vraie carte client, ne pas supprimer
+    slug: "ibrahim-mouhib",
+    firstName: "Ibrahim",
+    lastName: "MOUHIB",
+    profession: "Livreur",
+    company: "Livraison à Safi",
+    photo: "",
+    description: "Livreur à Safi : livraison rapide et soignée de vos colis, commandes et courses. Appelez ou écrivez sur WhatsApp, je m'occupe du reste.",
+
+    phone: "+212 6 56 49 63 37",
+    email: "brahim.mouhib@icloud.com",
+    address: "Safi, Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212656496337",
+    whatsappLabel: "Commander sur WhatsApp",
+    whatsappSubtitle: "Réponse rapide",
+    whatsappMessage: "Bonjour Ibrahim, j'ai besoin d'une livraison : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Ibrahim Mouhib dans votre téléphone",
+    website: "",
+
+    hours: [
+      { days: "Mercredi – Lundi", time: "9h – 00h" },
+      { days: "Mardi", time: "Fermé" }
+    ],
+    badgesTitle: "Mes services",
+    badges: [
+      { label: "Livraison express", sub: "Rapide, partout à Safi", icon: "bolt" },
+      { label: "Service fiable", sub: "Vos colis entre de bonnes mains", icon: "shield" },
+      { label: "Ponctualité", sub: "À l'heure, à chaque livraison", icon: "clock" },
+      { label: "Service soigné", sub: "Sérieux et à votre écoute", icon: "heart" }
+    ],
+
+    instagram: "mouhibibrahim04", facebook: "https://www.facebook.com/share/1Dd95ZDous/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // TAHA SHOP (Khémisset) — magasin enfants & bébé (vêtements, jouets, puériculture), carte crème/marine/corail — vraie carte client, ne pas supprimer
     slug: "taha-shop",
     firstName: "Taha",
@@ -999,7 +1039,6 @@ const PROFILES = [
     otherSocials: [],
     theme: "ivoire"
   },
-
   {
     // AMA LUXURY CAR (Marrakech) — location de voitures premium, carte noir & or (NFC) — vraie carte client, ne pas supprimer
     slug: "ama-luxury-car",
