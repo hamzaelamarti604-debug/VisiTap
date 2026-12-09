@@ -958,7 +958,7 @@ const PROFILES = [
     profession: "Opticien · Optométriste · Visagiste",
     company: "Fatih Optic · Hay Mohammadi, Casablanca",
     photo: "/photos/anas-fatih.jpg",
-    description: "Votre regard mérite le meilleur. De l'examen de vue au choix de la monture, Anas Fatih vous accompagne avec l'œil d'un visagiste pour trouver les lunettes qui vous ressemblent.",
+    description: "Votre regard mérite le meilleur.\nDe l'examen de vue au choix de la monture,\nAnas Fatih vous accompagne avec l'œil d'un visagiste pour trouver les lunettes qui vous ressemblent.",
 
     phone: "+212 6 71 13 91 30",
     phone2: "+212 6 26 59 35 36",
