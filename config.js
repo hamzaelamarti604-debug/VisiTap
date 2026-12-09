@@ -830,6 +830,48 @@ const PROFILES = [
   },
 
   {
+    // KHALIL BENSSASSI (Casablanca) — gérant de Traiteur Benssassi, carte personnelle bleu & blanc — vraie carte client, ne pas supprimer
+    slug: "khalil-benssassi",
+    firstName: "Khalil",
+    lastName: "BENSSASSI",
+    profession: "Gérant",
+    company: "Traiteur Benssassi",
+    photo: "/photos/khalil-benssassi.jpg",
+    description: "Traiteur Benssassi : mariages et événements d'exception à Casablanca et partout au Maroc. Plus de 20 ans d'expérience au service de vos réceptions.",
+
+    phone: "+212 6 61 83 23 03",
+    phone2: "+212 6 06 89 89 19",
+    email: "khalilbenssassi@gmail.com",
+    address: "Casablanca et partout au Maroc",
+    mapsUrl: "https://maps.app.goo.gl/2C2F1j6kc1WyLVXq6",
+
+    whatsapp: "+212606898919",
+    whatsappLabel: "WhatsApp",
+    whatsappSubtitle: "Demandez votre devis",
+    whatsappMessage: "Bonjour M. Benssassi, je souhaite un devis pour un événement : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Instagram", sub: "@traiteur_benssassi", url: "https://www.instagram.com/traiteur_benssassi", icon: "instagram" }
+    ],
+    saveSubtitle: "Enregistrer Khalil Benssassi dans votre téléphone",
+    website: "https://www.traiteurbenssassi.ma",
+
+    badgesTitle: "Nos prestations",
+    badges: [
+      { label: "Mariages", sub: "Votre grand jour, sublimé", icon: "heart" },
+      { label: "Fiançailles", sub: "Réceptions élégantes", icon: "sparkle" },
+      { label: "Cocktails & buffets", sub: "Saveurs raffinées", icon: "drop" },
+      { label: "Séminaires & conférences", sub: "Événements d'entreprise", icon: "briefcase" },
+      { label: "Galas & soirées", sub: "Des moments d'exception", icon: "star" },
+      { label: "Événements privés", sub: "Anniversaires, soirées privées", icon: "users" }
+    ],
+
+    instagram: "traiteur_benssassi", facebook: "https://www.facebook.com/share/1Er7UmnJW8/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "systemair"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
