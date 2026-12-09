@@ -872,6 +872,45 @@ const PROFILES = [
   },
 
   {
+    // TAHA SHOP (Khémisset) — magasin enfants & bébé (vêtements, jouets, puériculture), carte crème/marine/corail — vraie carte client, ne pas supprimer
+    slug: "taha-shop",
+    firstName: "Taha",
+    lastName: "Shop",
+    profession: "Kids & Baby Store",
+    company: "Rue Mohamed Zerktouni · Khémisset",
+    photo: "/photos/taha-shop.jpg",
+    description: "Tout pour vos enfants, de la naissance à l'adolescence : vêtements, jouets, poussettes, vélos, biberons et articles de puériculture. Les meilleures tendances, des prix imbattables et un service aux petits soins.",
+
+    phone: "+212 6 05 94 97 38",
+    email: "",
+    address: "Rue Mohamed Zerktouni, Khémisset",
+    mapsUrl: "https://maps.app.goo.gl/R8xZtQfSvC1h3QXr8",
+
+    whatsapp: "+212605949738",
+    whatsappLabel: "Commander sur WhatsApp",
+    whatsappSubtitle: "Disponibilité, prix, tailles",
+    whatsappMessage: "Bonjour Taha Shop, je voudrais des informations sur : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Taha Shop dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos rayons",
+    badges: [
+      { label: "Vêtements enfants", sub: "Bébé, enfant et ado", icon: "hanger" },
+      { label: "Jouets", sub: "Pour tous les âges", icon: "star" },
+      { label: "Poussettes & vélos", sub: "Sorties en toute sécurité", icon: "wheel" },
+      { label: "Puériculture", sub: "Biberons et accessoires bébé", icon: "baby" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi Taha Shop", items: ["Les meilleures tendances", "Prix imbattables", "Large choix", "Service aux petits soins", "Tout pour l'enfant au même endroit"] }
+    ],
+
+    instagram: "taha.shop2026", facebook: "https://www.facebook.com/share/1DqAuCKeP8/", tiktok: "taha.choop", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "taha"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
