@@ -951,6 +951,50 @@ const PROFILES = [
   },
 
   {
+    // ANAS FATIH (Casablanca, Hay Mohammadi) — Fatih Optic, opticien optométriste visagiste (carte offerte par une cliente) — vraie carte client, ne pas supprimer
+    slug: "anas-fatih",
+    firstName: "Anas",
+    lastName: "FATIH",
+    profession: "Opticien · Optométriste · Visagiste",
+    company: "Fatih Optic · Hay Mohammadi, Casablanca",
+    photo: "/photos/anas-fatih.jpg",
+    description: "Votre regard mérite le meilleur. De l'examen de vue au choix de la monture, Anas Fatih vous accompagne avec l'œil d'un visagiste pour trouver les lunettes qui vous ressemblent.",
+
+    phone: "+212 6 71 13 91 30",
+    phone2: "+212 6 26 59 35 36",
+    email: "anassfatih@gmail.com",
+    address: "Saada 02, Bd Grande Ceinture, N°345/A, Hay Mohammadi, Casablanca",
+    mapsUrl: "https://maps.app.goo.gl/oCdKy2uUjEqjF4ge9",
+    googleReviewsUrl: "https://www.google.com/searchviewer/10?client=ms-android-xiaomi-rvo3&sca_esv=1814fa2a4600643d&output=search&svid=CCYSGioYOhYweDA6MHg2MTVkNmQwMTc3NWQyNjBjGAo#sv=CAESzQEKuQEStgEKd0FERGJXZVpfb01rT1VzNlpOd2Z6cW5WWnpVbUd1NnZfVUVtTlpNaGFVNlFMYjlSODA5ZHpOVUhVeElzTFNhSVJvZnJaOHJhWWlJLTUxSlh1STgzMHVYVGRPNTBnNjMyWGhOV2xaYzdmN1k4YXFrQmpIcXZFcWVnEhdNcjRaYV9xdFBOSFk3TThQMmN1Xy1BbxoiQUhOMEU3RUlYZF9Ja1hvbllJWWxIVFBCZ1ZTRE90QTFZZxIEODA1MRoBMyoAMAA4AUAAGAAgtqL9ggY6AEoCEAE",
+
+    whatsapp: "+212671139130",
+    whatsappLabel: "Prendre rendez-vous",
+    whatsappSubtitle: "Examen de vue, essayage de montures",
+    whatsappMessage: "Bonjour, je souhaite prendre rendez-vous chez Fatih Optic : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Appeler la boutique", sub: "+212 6 26 59 35 36", url: "tel:+212626593536", icon: "phone" },
+      { label: "Instagram", sub: "@fatih_optic", url: "https://www.instagram.com/fatih_optic", icon: "instagram" }
+    ],
+    saveSubtitle: "Enregistrer Anas Fatih dans votre téléphone",
+    website: "https://fatihoptic.ma",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Examen de la vue", sub: "Bilan complet, mesure de la correction", icon: "eye" },
+      { label: "Lunettes de vue", sub: "Large choix de montures et verres correcteurs", icon: "glasses" },
+      { label: "Lunettes de soleil", sub: "Protection solaire, marques variées", icon: "sun" },
+      { label: "Lentilles de contact", sub: "Adaptation et suivi", icon: "check" },
+      { label: "Conseil visagisme", sub: "La monture qui correspond à votre visage", icon: "sparkle" },
+      { label: "Réparation & ajustement", sub: "Service après-vente sur toutes montures", icon: "tool" }
+    ],
+
+    instagram: "fatih_optic", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "claire"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
