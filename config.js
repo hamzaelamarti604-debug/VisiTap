@@ -995,6 +995,42 @@ const PROFILES = [
   },
 
   {
+    // YOUNESS DK (Casablanca) — chauffeur privé 24h/24 (InDrive, Uber…), carte VisiTap standard noir & or — vraie carte client, ne pas supprimer
+    slug: "youness-dk",
+    firstName: "Youness",
+    lastName: "DK",
+    profession: "Chauffeur privé",
+    company: "Casablanca · 24h/24",
+    photo: "",
+    description: "Chauffeur privé à Casablanca, disponible 24h/24 et 7j/7. Trajets en ville, aéroport et gares : un service ponctuel, sûr et confortable.",
+
+    phone: "+212 7 00 00 06 43",
+    email: "",
+    address: "Casablanca, Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212700000643",
+    whatsappLabel: "Réserver une course",
+    whatsappSubtitle: "Sur WhatsApp, 24h/24",
+    whatsappMessage: "Bonjour Youness, je voudrais réserver une course : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Youness dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Mes services",
+    badges: [
+      { label: "Disponible 24h/24", sub: "Jour et nuit, 7j/7", icon: "clock" },
+      { label: "Ponctuel", sub: "Toujours à l'heure", icon: "check" },
+      { label: "Confort & sécurité", sub: "Conduite souple et prudente", icon: "shield" },
+      { label: "Clients satisfaits", sub: "Un service sérieux et courtois", icon: "star" }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
