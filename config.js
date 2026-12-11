@@ -1031,6 +1031,48 @@ const PROFILES = [
   },
 
   {
+    // NOVA KITCHEN (Marrakech) — Mustapha Zahouan, cuisines, menuiserie & décoration, carte VisiTap standard noir & or — vraie carte client, ne pas supprimer
+    slug: "nova-kitchen",
+    firstName: "Nova",
+    lastName: "Kitchen",
+    profession: "Cuisines · Menuiserie · Décoration",
+    company: "Mustapha Zahouan · Marrakech",
+    photo: "/photos/nova-kitchen.jpg",
+    description: "Experts en conception et fabrication de cuisines et de menuiserie haut de gamme.\nNous transformons le bois en qualité, et vos idées en espaces pratiques et élégants.\nPrécision. Design. Savoir-faire.",
+
+    phone: "+212 6 55 12 67 59",
+    email: "",
+    address: "Marrakech, Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212655126759",
+    whatsappLabel: "Demander un devis",
+    whatsappSubtitle: "Parlez-nous de votre projet",
+    whatsappMessage: "Bonjour Nova Kitchen, j'ai un projet : ",
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Instagram", sub: "@nova_kutchen · nos réalisations", url: "https://www.instagram.com/nova_kutchen", icon: "instagram" }
+    ],
+    saveSubtitle: "Enregistrer Nova Kitchen dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Cuisines sur mesure", sub: "Conception et fabrication", icon: "home" },
+      { label: "Dressings & placards", sub: "Rangements pensés pour vous", icon: "hanger" },
+      { label: "Menuiserie", sub: "Bois travaillé avec précision", icon: "tool" },
+      { label: "Décoration intérieure", sub: "Des espaces élégants et pratiques", icon: "sparkle" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi Nova Kitchen", items: ["Travail sur mesure", "Finitions soignées", "Matériaux de qualité", "Design moderne", "Respect des délais"] }
+    ],
+
+    instagram: "nova_kutchen", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
