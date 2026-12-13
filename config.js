@@ -1073,6 +1073,50 @@ const PROFILES = [
   },
 
   {
+    // INSAR VAPE SHOP (Meknès, El Menzeh) — boutique de cigarettes électroniques — vraie carte client, ne pas supprimer
+    slug: "insar-vape-shop",
+    firstName: "Insar",
+    lastName: "Vape Shop",
+    profession: "Boutique de cigarettes électroniques",
+    company: "El Menzeh · Meknès",
+    photo: "/photos/insar-vape-shop.jpg",
+    description: "Votre boutique vape à Meknès : cigarettes électroniques, e-liquides, puffs jetables et préparation de résistances et pods.\nDes produits de qualité et des conseils sur mesure, dans un accueil chaleureux.",
+
+    phone: "+212 6 65 01 57 16",
+    email: "elbazhicham01@gmail.com",
+    address: "Rue Safi, Passage Nahid, El Menzeh, Meknès",
+    mapsUrl: "https://maps.app.goo.gl/X2uhcBXzVxQjUnwd6",
+
+    whatsapp: "+212665015716",
+    whatsappLabel: "Commander sur WhatsApp",
+    whatsappSubtitle: "Disponibilité, saveurs, prix",
+    whatsappMessage: "Bonjour Insar Vape Shop, je voudrais des informations sur : ",
+    actions: [
+      { label: "Instagram", sub: "@insar_vape_shop", url: "https://www.instagram.com/insar_vape_shop", icon: "instagram" }
+    ],
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer Insar Vape Shop dans votre téléphone",
+    website: "",
+
+    hours: [
+      { days: "Lundi – Dimanche (7j/7)", time: "10h30 – 22h30" }
+    ],
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Cigarettes électroniques", sub: "Appareils et kits pour tous", icon: "bag" },
+      { label: "Résistances & pods", sub: "Préparation sur place", icon: "tool" },
+      { label: "E-liquides", sub: "Large choix de saveurs", icon: "drop" },
+      { label: "Puffs jetables", sub: "Les modèles du moment", icon: "sparkle" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi Insar Vape", items: ["Clients satisfaits", "Produits de qualité", "Accueil chaleureux", "Conseils personnalisés", "Large choix de saveurs"] }
+    ],
+
+    instagram: "insar_vape_shop", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit"
+  },
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
