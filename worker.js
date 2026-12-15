@@ -10,16 +10,26 @@
    POST /api/save    {code, data} → enregistre les champs autorisés
    ===================================================================== */
 
-// Seuls ces champs peuvent être modifiés par le client (jamais slug, thème, photos, mise en page).
-const FIELDS = {
-  firstName: 80, lastName: 80, profession: 120, company: 120,
-  description: 1500,
-  phone: 40, phone2: 40, whatsapp: 40, email: 120,
-  address: 200, mapsUrl: 500, website: 300,
-  instagram: 200, facebook: 200, tiktok: 200, linkedin: 200,
-  youtube: 200, x: 200, snapchat: 200, pinterest: 200
+// Seuls ces champs peuvent être enregistrés (jamais slug, thème, photos, icônes, mise en page).
+// Les règles d'affichage (pas d'ajout ni de suppression d'éléments, texte principal jamais vide)
+// sont appliquées par le site lui-même : voir vtApply() dans index.html.
+const SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2',
+  'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl',
+  'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube',
+  'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+const LISTS = {
+  actions: ['label', 'sub', 'url', 'copy'],
+  badges: ['label', 'sub', 'url'],
+  hours: ['days', 'time', 'note'],
+  steps: ['title', 'text'],
+  companies: ['name', 'text', 'url', 'tags'],
+  otherSocials: ['url'],
+  chipGroups: ['title', 'items'],
+  badgeGroups: ['title', 'badges']
 };
-const URL_FIELDS = ['mapsUrl', 'website'];
+const SUB_KEYS = { tags: 'strings', items: 'strings', badges: ['label', 'sub', 'url'] };
+const URL_KEYS = ['url', 'mapsUrl', 'website', 'appointmentUrl', 'googleReviewsUrl'];
+const MAX_ITEMS = 40;
 const MAX_FAILURES = 5;          // codes faux autorisés…
 const WINDOW_SECONDS = 15 * 60;  // …par tranche de 15 minutes et par adresse IP
 
@@ -48,28 +58,58 @@ function parseData(text) {
   catch { return {}; }
 }
 
+class Invalid extends Error {}
+function text(v, key, max) {
+  if (v === null || v === undefined) return '';
+  if (typeof v !== 'string') throw new Invalid('Champ invalide : ' + key);
+  v = v.replace(/\r\n/g, '\n').trim();
+  if (v.length > max) throw new Invalid('Texte trop long (' + max + ' caractères maximum).');
+  if (v && URL_KEYS.includes(key) && !/^(https:\/\/|tel:|mailto:)/i.test(v)) throw new Invalid('Un lien doit commencer par https://');
+  if (v && key === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Invalid('Adresse e-mail invalide.');
+  return v;
+}
+function list(v, key) {
+  if (!Array.isArray(v)) throw new Invalid('Liste invalide : ' + key);
+  if (v.length > MAX_ITEMS) throw new Invalid('Liste trop longue : ' + key);
+  return v;
+}
+function obj(e, keys, where) {
+  if (typeof e === 'string') return text(e, where, 300);   // élément simple (étape, mot-clé)
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return {};
+  const out = {};
+  for (const k of keys) {
+    if (!(k in e)) continue;
+    const sub = SUB_KEYS[k];
+    if (sub === 'strings') out[k] = list(e[k], k).map(x => text(x, k, 120));
+    else if (Array.isArray(sub)) out[k] = list(e[k], k).map(x => obj(x, sub, k));
+    else out[k] = text(e[k], k, k === 'text' ? 600 : 300);
+  }
+  return out;
+}
+
 // Ne garde que les champs autorisés, en texte, à la bonne longueur.
 function clean(input) {
-  const out = {};
-  if (!input || typeof input !== 'object') return { error: 'Données invalides.' };
-  for (const [k, max] of Object.entries(FIELDS)) {
-    if (!(k in input)) continue;
-    let v = input[k];
-    if (v === null || v === undefined) v = '';
-    if (typeof v !== 'string') return { error: 'Champ invalide : ' + k };
-    v = v.replace(/\r\n/g, '\n').trim();
-    if (v.length > max) return { error: 'Texte trop long : ' + k + ' (' + max + ' caractères maximum).' };
-    if (v && URL_FIELDS.includes(k) && !/^https:\/\//i.test(v)) return { error: 'Le lien doit commencer par https:// (' + k + ').' };
-    if (v && k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return { error: 'Adresse e-mail invalide.' };
-    out[k] = v;
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return { error: 'Données invalides.' };
+  try {
+    const out = {};
+    for (const k of SIMPLE) if (k in input) out[k] = text(input[k], k, k === 'description' ? 1500 : 500);
+    for (const [k, keys] of Object.entries(LISTS)) if (k in input) out[k] = list(input[k], k).map(e => obj(e, keys, k));
+    if (input.team && typeof input.team === 'object') {
+      const t = obj(input.team, ['label', 'subtitle', 'message'], 'team');
+      if ('members' in input.team) t.members = list(input.team.members, 'members').map(m => obj(m, ['name', 'role', 'whatsapp'], 'members'));
+      out.team = t;
+    }
+    return { data: out };
+  } catch (e) {
+    if (e instanceof Invalid) return { error: e.message };
+    throw e;
   }
-  return { data: out };
 }
 
 async function readJson(request) {
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) return null;
   const text = await request.text();
-  if (text.length > 20000) return null;
+  if (text.length > 60000) return null;
   try { return JSON.parse(text); } catch { return null; }
 }
 
@@ -142,7 +182,7 @@ export default {
         const c = clean(body.data);
         if (c.error) return json({ ok: false, error: c.error }, 400);
         const old = await getProfileData(env.DB, r.slug);
-        const merged = { ...(old ? old.data : {}), ...c.data };
+        const merged = c.data;
         await env.DB.batch([
           env.DB.prepare('INSERT INTO history (slug, data) VALUES (?, ?)').bind(r.slug, JSON.stringify(old ? old.data : {})),
           env.DB.prepare(

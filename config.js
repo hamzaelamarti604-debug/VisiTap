@@ -72,6 +72,10 @@ const BRAND = {
   defaultCountryCode: "212",
 
   defaultTheme: "noir",
+
+  // Espace de modification des clients (/modifier). INTERRUPTEUR GÉNÉRAL :
+  // false = tous les profils réaffichent leur version d'origine de ce fichier.
+  editsEnabled: true,
   showQr: true,
 
   // Lien facultatif « Créer ma carte VisiTap » en bas de chaque carte.

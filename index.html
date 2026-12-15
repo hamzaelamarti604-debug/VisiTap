@@ -1507,25 +1507,88 @@ html[dir="rtl"] .hours .ht{text-align:left}
       return renderHome();
     }
     if (index[slug]) {
-      if (index[slug].editable === true) return loadEdits(index[slug], slug);
+      if (index[slug].editable === true && brand.editsEnabled !== false) return loadEdits(index[slug], slug);
       renderLocalized(index[slug], slug);
     }
     else renderNotFound();
   }
   /* Espace de modification : seuls les profils « editable: true » lisent les modifications
-     du client (base Cloudflare). En cas de problème ou de lenteur, config.js s'affiche. */
-  var EDIT_FIELDS = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'email', 'address', 'mapsUrl', 'website', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest'];
+     du client (base Cloudflare). En cas de problème ou de lenteur, config.js s'affiche.
+     Interrupteur général : BRAND.editsEnabled = false → tous les profils reprennent config.js. */
+  /* ===== Règles de l'espace de modification (identiques dans index.html et modifier.html) =====
+     Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
+     jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
+     vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_LISTS = {
+    actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
+    badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
+    hours: { keys: ['days', 'time', 'note'], req: ['days'] },
+    steps: { keys: ['title', 'text'], req: ['title'] },
+    companies: { keys: ['name', 'text', 'url'], req: ['name'], strings: ['tags'] },
+    otherSocials: { keys: ['url'], req: [] },
+    chipGroups: { keys: ['title'], req: [], strings: ['items'] },
+    badgeGroups: { keys: ['title'], req: [], sub: { badges: { keys: ['label', 'sub', 'url'], req: ['label'] } } }
+  };
+  var VT_URLS = ['url', 'mapsUrl', 'website', 'appointmentUrl', 'googleReviewsUrl'];
+  function vtUrlOk(v) { return /^(https:\/\/|tel:|mailto:)/i.test(v); }
+  function vtStr(v, max) { return typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, max || 600) : null; }
+  function vtVal(key, orig, v, req) {
+    if (v === null) return orig;
+    if (!v && req) return orig;                                    // texte principal vidé : on garde l'original
+    if (VT_URLS.indexOf(key) >= 0 && v) {
+      if (key === 'url' && orig && !vtUrlOk(String(orig))) return orig; // lien interne (catalogue PDF…) : non modifiable
+      if (!vtUrlOk(v)) return orig;
+    }
+    return v;
+  }
+  function vtItem(o, e, spec) {
+    if (typeof o === 'string') { var s = vtStr(e, 300); return s ? s : o; }
+    if (!o || typeof o !== 'object' || !e || typeof e !== 'object') return o;
+    var q = {};
+    Object.keys(o).forEach(function (k) { q[k] = o[k]; });
+    spec.keys.forEach(function (k) {
+      if (!(k in o)) return;                                       // on ne crée jamais de nouveau champ
+      q[k] = vtVal(k, o[k], vtStr(e[k], k === 'text' ? 600 : 300), spec.req.indexOf(k) >= 0);
+    });
+    (spec.strings || []).forEach(function (k) {
+      if (Array.isArray(o[k]) && Array.isArray(e[k])) q[k] = o[k].map(function (x, i) { var s = vtStr(e[k][i], 120); return s ? s : x; });
+    });
+    Object.keys(spec.sub || {}).forEach(function (k) {
+      if (Array.isArray(o[k]) && Array.isArray(e[k])) q[k] = o[k].map(function (x, i) { return vtItem(x, e[k][i], spec.sub[k]); });
+    });
+    return q;
+  }
+  function vtApply(p, d) {
+    if (!d || typeof d !== 'object') return p;
+    var q = {};
+    Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+    VT_SIMPLE.forEach(function (k) {
+      var v = vtStr(d[k], k === 'description' ? 1500 : 500);
+      if (v === null) return;
+      if ((k === 'firstName' || k === 'company') && !v && p[k]) return; // le nom ne peut pas être vidé
+      q[k] = vtVal(k, p[k], v, false);
+    });
+    Object.keys(VT_LISTS).forEach(function (k) {
+      if (Array.isArray(p[k]) && Array.isArray(d[k])) q[k] = p[k].map(function (o, i) { return vtItem(o, d[k][i], VT_LISTS[k]); });
+    });
+    if (p.team && typeof p.team === 'object' && d.team && typeof d.team === 'object') {
+      var t = {}; Object.keys(p.team).forEach(function (k) { t[k] = p.team[k]; });
+      ['label', 'subtitle', 'message'].forEach(function (k) { if (k in p.team) t[k] = vtVal(k, p.team[k], vtStr(d.team[k], 300), k === 'label'); });
+      if (Array.isArray(p.team.members) && Array.isArray(d.team.members)) t.members = p.team.members.map(function (m, i) {
+        return vtItem(m, d.team.members[i], { keys: ['name', 'role', 'whatsapp'], req: ['name', 'whatsapp'] });
+      });
+      q.team = t;
+    }
+    return q;
+  }
   function loadEdits(p, slug) {
     var done = false;
     function show(data) {
       if (done) return; done = true;
       var q = p;
-      if (data && typeof data === 'object') {
-        q = {};
-        Object.keys(p).forEach(function (k) { q[k] = p[k]; });
-        EDIT_FIELDS.forEach(function (k) { if (typeof data[k] === 'string') q[k] = data[k]; });
-      }
-      try { renderLocalized(q, slug); } catch (e) { console.error('[VisiTap]', e); renderError(); }
+      try { q = vtApply(p, data); } catch (e) { console.error('[VisiTap] modifications ignorées', e); q = p; }
+      try { renderLocalized(q, slug); } catch (e2) { console.error('[VisiTap]', e2); renderLocalized(p, slug); }
     }
     if (location.protocol === 'file:' || !window.fetch) return show(null);
     setTimeout(function () { show(null); }, 2500);

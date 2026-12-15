@@ -44,6 +44,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .who a{color:var(--gold);text-decoration:none;font-weight:600}
 .bar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .hidden{display:none}
+.item{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+.item h3{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:14px 0 0;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin:-6px 0 6px;line-height:1.5}
 .foot{text-align:center;color:var(--faint);font-size:12px;margin-top:24px;line-height:1.6}
 </style>
 </head>
@@ -63,40 +66,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     </form>
   </section>
 
-  <!-- Étape 2 : formulaire -->
+  <!-- Étape 2 : formulaire (construit selon les sections que la carte contient déjà) -->
   <section id="step-edit" class="hidden">
     <div class="card who"><span id="who"></span><a id="view" href="#" target="_blank" rel="noopener">Voir ma carte ↗</a></div>
-    <form id="f-edit" autocomplete="off">
-      <div class="card">
-        <h2>Identité</h2>
-        <label for="firstName">Prénom</label><input id="firstName" maxlength="80">
-        <label for="lastName">Nom</label><input id="lastName" maxlength="80">
-        <label for="profession">Métier / fonction</label><input id="profession" maxlength="120">
-        <label for="company">Entreprise</label><input id="company" maxlength="120">
-        <label for="description">Description</label><textarea id="description" maxlength="1500"></textarea>
-      </div>
-      <div class="card">
-        <h2>Coordonnées</h2>
-        <label for="phone">Téléphone</label><input id="phone" type="tel" maxlength="40" placeholder="+212 6 XX XX XX XX">
-        <label for="phone2">Deuxième téléphone</label><input id="phone2" type="tel" maxlength="40">
-        <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" maxlength="40" placeholder="+212 6 XX XX XX XX">
-        <label for="email">E-mail</label><input id="email" type="email" maxlength="120">
-        <label for="address">Adresse</label><input id="address" maxlength="200">
-        <label for="mapsUrl">Lien Google Maps</label><input id="mapsUrl" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/…">
-        <label for="website">Site web</label><input id="website" type="url" maxlength="300" placeholder="https://…">
-      </div>
-      <div class="card">
-        <h2>Réseaux sociaux</h2>
-        <div class="hint">Lien complet ou simple identifiant (ex. @moncompte). Laissez vide pour ne pas l'afficher.</div>
-        <label for="instagram">Instagram</label><input id="instagram" maxlength="200">
-        <label for="facebook">Facebook</label><input id="facebook" maxlength="200">
-        <label for="tiktok">TikTok</label><input id="tiktok" maxlength="200">
-        <label for="linkedin">LinkedIn</label><input id="linkedin" maxlength="200">
-        <label for="youtube">YouTube</label><input id="youtube" maxlength="200">
-        <label for="snapchat">Snapchat</label><input id="snapchat" maxlength="200">
-        <label for="x">X (Twitter)</label><input id="x" maxlength="200">
-        <label for="pinterest">Pinterest</label><input id="pinterest" maxlength="200">
-      </div>
+    <form id="f-edit" autocomplete="off" novalidate>
+      <div id="sections"></div>
       <div class="bar">
         <button class="btn" id="b-save" type="submit">Enregistrer</button>
         <div class="msg" id="m-save" role="status"></div>
@@ -105,22 +79,88 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     </form>
   </section>
 
-  <p class="foot">Les couleurs, la photo et la mise en page de votre carte<br>sont gérées par VisiTap sur WhatsApp.</p>
+  <p class="foot">Les photos, les couleurs, les icônes, et l’ajout ou le retrait<br>de boutons et de services se font avec VisiTap sur WhatsApp.</p>
 </main>
 
 <script>
 (function () {
   'use strict';
-  var FIELDS = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'email', 'address', 'mapsUrl', 'website', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'snapchat', 'x', 'pinterest'];
+  /* ===== Règles de l'espace de modification (identiques dans index.html et modifier.html) =====
+     Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
+     jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
+     vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_LISTS = {
+    actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
+    badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
+    hours: { keys: ['days', 'time', 'note'], req: ['days'] },
+    steps: { keys: ['title', 'text'], req: ['title'] },
+    companies: { keys: ['name', 'text', 'url'], req: ['name'], strings: ['tags'] },
+    otherSocials: { keys: ['url'], req: [] },
+    chipGroups: { keys: ['title'], req: [], strings: ['items'] },
+    badgeGroups: { keys: ['title'], req: [], sub: { badges: { keys: ['label', 'sub', 'url'], req: ['label'] } } }
+  };
+  var VT_URLS = ['url', 'mapsUrl', 'website', 'appointmentUrl', 'googleReviewsUrl'];
+  function vtUrlOk(v) { return /^(https:\/\/|tel:|mailto:)/i.test(v); }
+  function vtStr(v, max) { return typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, max || 600) : null; }
+  function vtVal(key, orig, v, req) {
+    if (v === null) return orig;
+    if (!v && req) return orig;                                    // texte principal vidé : on garde l'original
+    if (VT_URLS.indexOf(key) >= 0 && v) {
+      if (key === 'url' && orig && !vtUrlOk(String(orig))) return orig; // lien interne (catalogue PDF…) : non modifiable
+      if (!vtUrlOk(v)) return orig;
+    }
+    return v;
+  }
+  function vtItem(o, e, spec) {
+    if (typeof o === 'string') { var s = vtStr(e, 300); return s ? s : o; }
+    if (!o || typeof o !== 'object' || !e || typeof e !== 'object') return o;
+    var q = {};
+    Object.keys(o).forEach(function (k) { q[k] = o[k]; });
+    spec.keys.forEach(function (k) {
+      if (!(k in o)) return;                                       // on ne crée jamais de nouveau champ
+      q[k] = vtVal(k, o[k], vtStr(e[k], k === 'text' ? 600 : 300), spec.req.indexOf(k) >= 0);
+    });
+    (spec.strings || []).forEach(function (k) {
+      if (Array.isArray(o[k]) && Array.isArray(e[k])) q[k] = o[k].map(function (x, i) { var s = vtStr(e[k][i], 120); return s ? s : x; });
+    });
+    Object.keys(spec.sub || {}).forEach(function (k) {
+      if (Array.isArray(o[k]) && Array.isArray(e[k])) q[k] = o[k].map(function (x, i) { return vtItem(x, e[k][i], spec.sub[k]); });
+    });
+    return q;
+  }
+  function vtApply(p, d) {
+    if (!d || typeof d !== 'object') return p;
+    var q = {};
+    Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+    VT_SIMPLE.forEach(function (k) {
+      var v = vtStr(d[k], k === 'description' ? 1500 : 500);
+      if (v === null) return;
+      if ((k === 'firstName' || k === 'company') && !v && p[k]) return; // le nom ne peut pas être vidé
+      q[k] = vtVal(k, p[k], v, false);
+    });
+    Object.keys(VT_LISTS).forEach(function (k) {
+      if (Array.isArray(p[k]) && Array.isArray(d[k])) q[k] = p[k].map(function (o, i) { return vtItem(o, d[k][i], VT_LISTS[k]); });
+    });
+    if (p.team && typeof p.team === 'object' && d.team && typeof d.team === 'object') {
+      var t = {}; Object.keys(p.team).forEach(function (k) { t[k] = p.team[k]; });
+      ['label', 'subtitle', 'message'].forEach(function (k) { if (k in p.team) t[k] = vtVal(k, p.team[k], vtStr(d.team[k], 300), k === 'label'); });
+      if (Array.isArray(p.team.members) && Array.isArray(d.team.members)) t.members = p.team.members.map(function (m, i) {
+        return vtItem(m, d.team.members[i], { keys: ['name', 'role', 'whatsapp'], req: ['name', 'whatsapp'] });
+      });
+      q.team = t;
+    }
+    return q;
+  }
+
   var $ = function (id) { return document.getElementById(id); };
-  var code = '', slug = '';
+  var code = '', slug = '', base = null, cur = null;
 
   function msg(id, text, kind) { var m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
   function post(path, body) {
     return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Erreur du serveur. Réessayez.' }; }); });
   }
-  // Valeurs actuelles = config.js (profil d'origine) + modifications déjà enregistrées.
   function loadConfig() {
     return new Promise(function (resolve) {
       if (typeof PROFILES !== 'undefined') return resolve();
@@ -130,16 +170,119 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       document.head.appendChild(s);
     });
   }
-  function fill(data) {
-    var base = {};
-    if (typeof PROFILES !== 'undefined') PROFILES.forEach(function (p) { if (p && String(p.slug).toLowerCase() === slug) base = p; });
-    FIELDS.forEach(function (k) {
-      var v = (data && typeof data[k] === 'string') ? data[k] : base[k];
-      $(k).value = (v === undefined || v === null) ? '' : String(v);
+  function S(v) { return (v === undefined || v === null) ? '' : String(v); }
+  function has(v) { return Array.isArray(v) ? v.length > 0 : S(v).trim() !== ''; }
+
+  /* ---------- Construction du formulaire (seulement ce que la carte contient déjà) ---------- */
+  var LABELS = { label: 'Texte', sub: 'Sous-titre', url: 'Lien', copy: 'Texte copié', days: 'Jours', time: 'Heures', note: 'Remarque',
+    title: 'Titre', text: 'Texte', name: 'Nom', role: 'Fonction', whatsapp: 'WhatsApp', subtitle: 'Sous-titre', message: 'Message WhatsApp pré-rempli' };
+  var LONG = { description: 1, text: 1, message: 1, whatsappMessage: 1 };
+  function field(container, path, label, value, opts) {
+    opts = opts || {};
+    var id = 'f_' + path.replace(/[^a-z0-9]/gi, '_');
+    var l = document.createElement('label'); l.htmlFor = id; l.textContent = label;
+    var key = path.split('.').pop();
+    var inp = document.createElement(LONG[key] ? 'textarea' : 'input');
+    inp.id = id; inp.value = S(value); inp.setAttribute('data-path', path); inp.setAttribute('data-label', label);
+    inp.maxLength = key === 'description' ? 1500 : (LONG[key] ? 600 : (opts.max || 300));
+    var isInput = inp.tagName === 'INPUT';
+    if (VT_URLS.indexOf(key) >= 0) { if (isInput) inp.type = 'url'; inp.placeholder = 'https://…'; inp.setAttribute('data-url', '1'); }
+    if (isInput && /^(phone2?|whatsapp)$/.test(key)) inp.type = 'tel';
+    if (isInput && key === 'email') inp.type = 'email';
+    if (opts.req) inp.setAttribute('data-req', '1');
+    container.appendChild(l); container.appendChild(inp);
+  }
+  function card(title, note) {
+    var c = document.createElement('div'); c.className = 'card';
+    var h = document.createElement('h2'); h.textContent = title; c.appendChild(h);
+    if (note) { var n = document.createElement('p'); n.className = 'note'; n.textContent = note; c.appendChild(n); }
+    $('sections').appendChild(c); return c;
+  }
+  function item(c, title) {
+    var d = document.createElement('div'); d.className = 'item';
+    var h = document.createElement('h3'); h.textContent = title; d.appendChild(h);
+    c.appendChild(d); return d;
+  }
+  function urlEditable(v) { return !has(v) || vtUrlOk(S(v)); }
+  function listItem(box, path, o, c, spec, title) {
+    var d = item(box, title);
+    if (typeof o === 'string') { field(d, path, 'Texte', c, { req: 1 }); return; }
+    if (!o || typeof o !== 'object') return;
+    spec.keys.forEach(function (k) {
+      if (!(k in o)) return;
+      if (k === 'url' && !urlEditable(o[k])) return;           // lien interne (catalogue PDF…) : non modifiable
+      field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 });
     });
-    var name = [$('firstName').value, $('lastName').value].filter(Boolean).join(' ') || $('company').value || slug;
-    $('who').textContent = name;
+    (spec.strings || []).forEach(function (k) {
+      if (!Array.isArray(o[k])) return;
+      o[k].forEach(function (x, i) { field(d, path + '.' + k + '.' + i, (k === 'tags' ? 'Mot-clé ' : 'Élément ') + (i + 1), c && c[k] ? c[k][i] : x, { req: 1, max: 120 }); });
+    });
+    Object.keys(spec.sub || {}).forEach(function (k) {
+      if (!Array.isArray(o[k])) return;
+      o[k].forEach(function (x, i) { listItem(d, path + '.' + k + '.' + i, x, c && c[k] ? c[k][i] : x, spec.sub[k], S(x && x.label) || ('Élément ' + (i + 1))); });
+    });
+  }
+  function listCard(k, title, titleKey) {
+    var arr = base[k];
+    if (!Array.isArray(arr) || !arr.length) return;
+    var c = card(title, 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer, écrivez à VisiTap.');
+    if (titleKey && has(base[titleKey])) field(c, titleKey, 'Titre de la section', cur[titleKey], { req: 1 });
+    arr.forEach(function (o, i) {
+      var t = typeof o === 'string' ? o : S(o && (o.label || o.title || o.name || o.days));
+      listItem(c, k + '.' + i, o, cur[k][i], VT_LISTS[k], (i + 1) + '. ' + t);
+    });
+  }
+  function build(data) {
+    cur = vtApply(base, data);
+    $('sections').innerHTML = '';
+    var c = card('Identité');
+    field(c, 'firstName', 'Prénom', cur.firstName); field(c, 'lastName', 'Nom', cur.lastName);
+    field(c, 'profession', 'Métier / fonction', cur.profession); field(c, 'company', 'Entreprise', cur.company);
+    field(c, 'description', 'Description', cur.description);
+    c = card('Coordonnées');
+    field(c, 'phone', 'Téléphone', cur.phone); field(c, 'phone2', 'Deuxième téléphone', cur.phone2);
+    field(c, 'whatsapp', 'WhatsApp', cur.whatsapp);
+    if (has(base.whatsappMessage)) field(c, 'whatsappMessage', 'Message WhatsApp pré-rempli', cur.whatsappMessage);
+    field(c, 'email', 'E-mail', cur.email); field(c, 'address', 'Adresse', cur.address);
+    field(c, 'mapsUrl', 'Lien Google Maps', cur.mapsUrl); field(c, 'website', 'Site web', cur.website);
+    if (has(base.appointmentUrl)) { field(c, 'appointmentUrl', 'Lien de prise de rendez-vous', cur.appointmentUrl); if ('appointmentLabel' in base) field(c, 'appointmentLabel', 'Texte du bouton rendez-vous', cur.appointmentLabel); }
+    if (has(base.googleReviewsUrl)) field(c, 'googleReviewsUrl', 'Lien des avis Google', cur.googleReviewsUrl);
+    if (base.team && Array.isArray(base.team.members) && base.team.members.length) {
+      c = card('Équipe (contacts WhatsApp)', 'Modifiez les noms, fonctions et numéros. Pour ajouter ou retirer une personne, écrivez à VisiTap.');
+      ['label', 'subtitle', 'message'].forEach(function (k) { if (k in base.team) field(c, 'team.' + k, LABELS[k], cur.team[k], { req: k === 'label' }); });
+      base.team.members.forEach(function (m, i) { listItem(c, 'team.members.' + i, m, cur.team.members[i], { keys: ['name', 'role', 'whatsapp'], req: ['name', 'whatsapp'] }, (i + 1) + '. ' + S(m && m.name)); });
+    }
+    listCard('actions', 'Boutons et liens', 'servicesTitle');
+    listCard('badges', 'Services', 'badgesTitle');
+    listCard('badgeGroups', 'Services (par catégorie)');
+    listCard('chipGroups', 'Spécialités');
+    listCard('hours', 'Horaires');
+    listCard('steps', 'Étapes', 'stepsTitle');
+    listCard('companies', 'Entreprises', 'companiesTitle');
+    c = card('Réseaux sociaux', 'Lien complet ou simple identifiant (ex. @moncompte). Laissez vide pour ne pas l’afficher.');
+    [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['snapchat', 'Snapchat'], ['x', 'X (Twitter)'], ['pinterest', 'Pinterest']]
+      .forEach(function (s) { field(c, s[0], s[1], cur[s[0]], { max: 200 }); });
+    listCard('otherSocials', 'Autres liens');
+    if (base.i18n || base.nameAr || base.descriptionAr) card('Autres langues', 'Votre carte existe aussi en anglais ou en arabe : ces versions sont mises à jour par VisiTap. Envoyez-nous vos changements sur WhatsApp.');
+    $('who').textContent = [cur.firstName, cur.lastName].filter(has).join(' ') || S(cur.company) || slug;
     $('view').href = '/' + encodeURIComponent(slug);
+  }
+  // Rassemble les valeurs avec la même structure que la carte (mêmes positions dans les listes).
+  function collect() {
+    var data = {}, bad = '';
+    Array.prototype.forEach.call($('sections').querySelectorAll('[data-path]'), function (inp) {
+      var v = inp.value.trim(), lab = inp.getAttribute('data-label');
+      if (inp.getAttribute('data-req') && !v && !bad) bad = 'Ce texte ne peut pas être vide : « ' + lab + ' ».';
+      if (inp.getAttribute('data-url') && v && !vtUrlOk(v) && !bad) bad = 'Le lien « ' + lab + ' » doit commencer par https://';
+      var parts = inp.getAttribute('data-path').split('.'), o = data;
+      for (var i = 0; i < parts.length - 1; i++) {
+        var k = parts[i];
+        if (o[k] === undefined || o[k] === null) o[k] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+        o = o[k];
+      }
+      o[parts[parts.length - 1]] = v;
+    });
+    return { data: data, error: bad };
   }
 
   $('f-code').addEventListener('submit', function (e) {
@@ -152,7 +295,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       if (!r.ok) return msg('m-code', r.error || 'Code incorrect.', 'err');
       code = c; slug = r.slug;
       return loadConfig().then(function () {
-        fill(r.data);
+        base = null;
+        if (typeof PROFILES !== 'undefined') PROFILES.forEach(function (p) { if (p && String(p.slug).toLowerCase() === slug) base = p; });
+        if (!base) return msg('m-code', 'Carte introuvable. Contactez VisiTap.', 'err');
+        build(r.data);
         msg('m-code', '');
         $('step-code').classList.add('hidden');
         $('step-edit').classList.remove('hidden');
@@ -163,10 +309,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 
   $('f-edit').addEventListener('submit', function (e) {
     e.preventDefault();
-    var data = {};
-    FIELDS.forEach(function (k) { data[k] = $(k).value; });
+    var c = collect();
+    if (c.error) return msg('m-save', c.error, 'err');
     $('b-save').disabled = true; msg('m-save', 'Enregistrement…');
-    post('/api/save', { code: code, data: data }).then(function (r) {
+    post('/api/save', { code: code, data: c.data }).then(function (r) {
       $('b-save').disabled = false;
       if (!r.ok) return msg('m-save', r.error || 'Erreur. Réessayez.', 'err');
       msg('m-save', 'Enregistré ✓ Votre carte est à jour.', 'ok');
@@ -174,8 +320,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   });
 
   $('b-out').addEventListener('click', function () {
-    code = ''; slug = '';
-    FIELDS.forEach(function (k) { $(k).value = ''; });
+    code = ''; slug = ''; base = null; cur = null;
+    $('sections').innerHTML = '';
     $('code').value = '';
     msg('m-save', '');
     $('step-edit').classList.add('hidden');
