@@ -2,9 +2,21 @@
   // Configuration Cloudflare (remplace vercel.json sur Cloudflare)
   "name": "visitap",
   "compatibility_date": "2026-11-01",
+  // Petit Worker pour l'espace de modification : il ne répond qu'aux adresses /api/*
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     // Toute adresse /nom-du-profil qui n'est pas un fichier renvoie index.html
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Seules les adresses /api/* passent par le Worker ; tout le reste est servi comme avant
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "visitap-profils",
+      "database_id": "fdc9fad8-768b-41ff-8388-fb20be470f04"
+    }
+  ]
 }

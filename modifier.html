@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modifier ma carte · VisiTap</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08080a">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#08080a; --card:#111114; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --text:#f4eee4; --muted:#a39d93; --faint:#6f6a63;
+  --gold:#c9a96e; --gold-grad:linear-gradient(135deg,#efdcb0 0%,#c9a96e 48%,#a2803f 100%);
+  --ok:#7fc49a; --err:#e58b7d;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,rgba(201,169,110,.14),transparent 60%),var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:36px 20px 60px}
+.brand{text-align:center;margin-bottom:26px}
+.brand b{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.5px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 14px;color:var(--text)}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0b0b0d;border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.hint{font-size:12px;color:var(--faint);margin-top:5px}
+.code{text-transform:uppercase;letter-spacing:2px;text-align:center;font-size:20px;font-weight:700}
+.btn{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:16px;color:#17120a;background:var(--gold-grad);cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line-2);font-weight:600}
+.msg{margin-top:12px;font-size:14px;text-align:center;min-height:20px}
+.msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.who a{color:var(--gold);text-decoration:none;font-weight:600}
+.bar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--faint);font-size:12px;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><b>VisiTap</b><p>Modifier ma carte de visite numérique</p></div>
+
+  <!-- Étape 1 : code -->
+  <section id="step-code" class="card">
+    <h2>Entrez votre code</h2>
+    <form id="f-code" autocomplete="off">
+      <label for="code">Code personnel</label>
+      <input id="code" class="code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="VT-XXXX-XXXX" maxlength="20" required>
+      <div class="hint">Code reçu de VisiTap par WhatsApp. Ne le partagez avec personne.</div>
+      <button class="btn" id="b-code" type="submit">Ouvrir ma carte</button>
+      <div class="msg" id="m-code" role="status"></div>
+    </form>
+  </section>
+
+  <!-- Étape 2 : formulaire -->
+  <section id="step-edit" class="hidden">
+    <div class="card who"><span id="who"></span><a id="view" href="#" target="_blank" rel="noopener">Voir ma carte ↗</a></div>
+    <form id="f-edit" autocomplete="off">
+      <div class="card">
+        <h2>Identité</h2>
+        <label for="firstName">Prénom</label><input id="firstName" maxlength="80">
+        <label for="lastName">Nom</label><input id="lastName" maxlength="80">
+        <label for="profession">Métier / fonction</label><input id="profession" maxlength="120">
+        <label for="company">Entreprise</label><input id="company" maxlength="120">
+        <label for="description">Description</label><textarea id="description" maxlength="1500"></textarea>
+      </div>
+      <div class="card">
+        <h2>Coordonnées</h2>
+        <label for="phone">Téléphone</label><input id="phone" type="tel" maxlength="40" placeholder="+212 6 XX XX XX XX">
+        <label for="phone2">Deuxième téléphone</label><input id="phone2" type="tel" maxlength="40">
+        <label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" maxlength="40" placeholder="+212 6 XX XX XX XX">
+        <label for="email">E-mail</label><input id="email" type="email" maxlength="120">
+        <label for="address">Adresse</label><input id="address" maxlength="200">
+        <label for="mapsUrl">Lien Google Maps</label><input id="mapsUrl" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/…">
+        <label for="website">Site web</label><input id="website" type="url" maxlength="300" placeholder="https://…">
+      </div>
+      <div class="card">
+        <h2>Réseaux sociaux</h2>
+        <div class="hint">Lien complet ou simple identifiant (ex. @moncompte). Laissez vide pour ne pas l'afficher.</div>
+        <label for="instagram">Instagram</label><input id="instagram" maxlength="200">
+        <label for="facebook">Facebook</label><input id="facebook" maxlength="200">
+        <label for="tiktok">TikTok</label><input id="tiktok" maxlength="200">
+        <label for="linkedin">LinkedIn</label><input id="linkedin" maxlength="200">
+        <label for="youtube">YouTube</label><input id="youtube" maxlength="200">
+        <label for="snapchat">Snapchat</label><input id="snapchat" maxlength="200">
+        <label for="x">X (Twitter)</label><input id="x" maxlength="200">
+        <label for="pinterest">Pinterest</label><input id="pinterest" maxlength="200">
+      </div>
+      <div class="bar">
+        <button class="btn" id="b-save" type="submit">Enregistrer</button>
+        <div class="msg" id="m-save" role="status"></div>
+        <button class="btn ghost" id="b-out" type="button">Quitter</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="foot">Les couleurs, la photo et la mise en page de votre carte<br>sont gérées par VisiTap sur WhatsApp.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var FIELDS = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'email', 'address', 'mapsUrl', 'website', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'snapchat', 'x', 'pinterest'];
+  var $ = function (id) { return document.getElementById(id); };
+  var code = '', slug = '';
+
+  function msg(id, text, kind) { var m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function post(path, body) {
+    return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Erreur du serveur. Réessayez.' }; }); });
+  }
+  // Valeurs actuelles = config.js (profil d'origine) + modifications déjà enregistrées.
+  function loadConfig() {
+    return new Promise(function (resolve) {
+      if (typeof PROFILES !== 'undefined') return resolve();
+      var s = document.createElement('script');
+      s.src = '/config.js?t=' + Date.now();
+      s.onload = s.onerror = function () { resolve(); };
+      document.head.appendChild(s);
+    });
+  }
+  function fill(data) {
+    var base = {};
+    if (typeof PROFILES !== 'undefined') PROFILES.forEach(function (p) { if (p && String(p.slug).toLowerCase() === slug) base = p; });
+    FIELDS.forEach(function (k) {
+      var v = (data && typeof data[k] === 'string') ? data[k] : base[k];
+      $(k).value = (v === undefined || v === null) ? '' : String(v);
+    });
+    var name = [$('firstName').value, $('lastName').value].filter(Boolean).join(' ') || $('company').value || slug;
+    $('who').textContent = name;
+    $('view').href = '/' + encodeURIComponent(slug);
+  }
+
+  $('f-code').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = $('code').value.trim();
+    if (!c) return;
+    $('b-code').disabled = true; msg('m-code', 'Vérification…');
+    post('/api/login', { code: c }).then(function (r) {
+      $('b-code').disabled = false;
+      if (!r.ok) return msg('m-code', r.error || 'Code incorrect.', 'err');
+      code = c; slug = r.slug;
+      return loadConfig().then(function () {
+        fill(r.data);
+        msg('m-code', '');
+        $('step-code').classList.add('hidden');
+        $('step-edit').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      });
+    }, function () { $('b-code').disabled = false; msg('m-code', 'Pas de connexion. Réessayez.', 'err'); });
+  });
+
+  $('f-edit').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    FIELDS.forEach(function (k) { data[k] = $(k).value; });
+    $('b-save').disabled = true; msg('m-save', 'Enregistrement…');
+    post('/api/save', { code: code, data: data }).then(function (r) {
+      $('b-save').disabled = false;
+      if (!r.ok) return msg('m-save', r.error || 'Erreur. Réessayez.', 'err');
+      msg('m-save', 'Enregistré ✓ Votre carte est à jour.', 'ok');
+    }, function () { $('b-save').disabled = false; msg('m-save', 'Pas de connexion. Réessayez.', 'err'); });
+  });
+
+  $('b-out').addEventListener('click', function () {
+    code = ''; slug = '';
+    FIELDS.forEach(function (k) { $(k).value = ''; });
+    $('code').value = '';
+    msg('m-save', '');
+    $('step-edit').classList.add('hidden');
+    $('step-code').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>

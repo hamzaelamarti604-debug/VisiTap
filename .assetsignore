@@ -6,3 +6,5 @@ README.md
 LISEZMOI.txt
 node_modules
 .assetsignore
+worker.js
+schema.sql

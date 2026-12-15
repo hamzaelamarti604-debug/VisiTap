@@ -1506,8 +1506,32 @@ html[dir="rtl"] .hours .ht{text-align:left}
       if (hs && index[hs]) return renderLocalized(index[hs], hs);
       return renderHome();
     }
-    if (index[slug]) renderLocalized(index[slug], slug);
+    if (index[slug]) {
+      if (index[slug].editable === true) return loadEdits(index[slug], slug);
+      renderLocalized(index[slug], slug);
+    }
     else renderNotFound();
+  }
+  /* Espace de modification : seuls les profils « editable: true » lisent les modifications
+     du client (base Cloudflare). En cas de problème ou de lenteur, config.js s'affiche. */
+  var EDIT_FIELDS = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'email', 'address', 'mapsUrl', 'website', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest'];
+  function loadEdits(p, slug) {
+    var done = false;
+    function show(data) {
+      if (done) return; done = true;
+      var q = p;
+      if (data && typeof data === 'object') {
+        q = {};
+        Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+        EDIT_FIELDS.forEach(function (k) { if (typeof data[k] === 'string') q[k] = data[k]; });
+      }
+      try { renderLocalized(q, slug); } catch (e) { console.error('[VisiTap]', e); renderError(); }
+    }
+    if (location.protocol === 'file:' || !window.fetch) return show(null);
+    setTimeout(function () { show(null); }, 2500);
+    fetch('/api/profile/' + encodeURIComponent(slug), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { show(j && j.ok ? j.data : null); }, function () { show(null); });
   }
   function start() {
     try { init(); } catch (e) { console.error('[VisiTap]', e); renderError(); }

@@ -126,6 +126,7 @@ const PROFILES = [
     pinterest: "atelierbenalidemo",
     otherSocials: [],
 
+    editable: true,                     // espace de modification (/modifier) — test
     theme: "noir"
   },
 
@@ -3825,6 +3826,7 @@ const PROFILES = [
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
+    editable: true,                     // espace de modification (/modifier) — test
     theme: "noir"
   },
 
@@ -3848,6 +3850,7 @@ const PROFILES = [
     youtube: "", x: "", snapchat: "", pinterest: "",
     otherSocials: [],
 
+    editable: true,                     // espace de modification (/modifier) — test
     theme: "noir"
   }
 ];
