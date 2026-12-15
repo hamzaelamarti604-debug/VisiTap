@@ -1202,6 +1202,50 @@ const PROFILES = [
   },
 
   {
+    // SVRMX — 3D artist & game developer, carte photo + lignes ondulées cuivre (design fourni par le client) — vraie carte client, ne pas supprimer
+    slug: "svrmx",
+    firstName: "SvrMx",
+    lastName: "",
+    profession: "3D Artist • Game Developer",
+    company: "Create • Build • Imagine",
+    photo: "/photos/svrmx.jpg",
+    description: "Artiste 3D et développeur de jeux vidéo passionné, je donne vie à vos idées avec des créations 3D soignées et des jeux immersifs.\nUn travail professionnel, créatif et livré dans les délais.\nDécouvrez mon portfolio sur 3DSvrMx.com.",
+
+    phone: "+212 6 73 45 58 88",
+    email: "",
+    address: "",
+    website: "",
+
+    whatsapp: "+212673455888",
+    whatsappLabel: "Me contacter sur WhatsApp",
+    whatsappSubtitle: "Projets, collaborations, devis",
+    whatsappMessage: "Bonjour SvrMx, je viens de votre carte et je voudrais vous parler d'un projet : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer SvrMx dans votre téléphone",
+
+    actions: [
+      { label: "Voir mon portfolio", sub: "3DSvrMx.com", url: "https://3dsvrmx.com/", icon: "globe" }
+    ],
+
+    badgesTitle: "Ce que je fais",
+    badges: [
+      { label: "Artiste 3D", sub: "modélisation & rendu", icon: "camera" },
+      { label: "Game Developer", sub: "création de jeux vidéo", icon: "code" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi travailler avec SvrMx", items: ["Travail professionnel", "Clients satisfaits", "Rendus de haute qualité", "Créativité & sens du détail", "Respect des délais", "À l'écoute de vos idées"] }
+    ],
+
+    instagram: "", facebook: "https://www.facebook.com/share/1Zv8DNRb3R/", tiktok: "hichamsvr", linkedin: "", youtube: "https://youtube.com/@svrmx", x: "", pinterest: "https://pin.it/6Y9xsCBu9", snapchat: "",
+    otherSocials: [
+      { label: "ArtStation", url: "https://www.artstation.com/hichamsvr", icon: "camera" },
+      { label: "Sketchfab", url: "https://sketchfab.com/HichamSvr/models", icon: "globe" },
+      { label: "Fab", url: "https://www.fab.com/sellers/SvrMx", icon: "bag" }
+    ],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
