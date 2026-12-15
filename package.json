@@ -1,0 +1,8 @@
+{
+  "name": "visitap",
+  "private": true,
+  "description": "VisiTap — cartes de visite numériques (site statique + petit Worker pour l'espace de modification)",
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}
