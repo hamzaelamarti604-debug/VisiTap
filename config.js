@@ -1117,6 +1117,91 @@ const PROFILES = [
     theme: "nuit"
   },
   {
+    // EL ALAMI (Fès) — meubles neufs et d'occasion, carte verte émeraude, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "el-alami",
+    firstName: "El Alami",
+    lastName: "",
+    nameAr: "العلمي",
+    profession: "Achat & vente de meubles · Fès",
+    company: "Meubles de maison neufs et d'occasion",
+    photo: "/photos/el-alami.jpg",
+    description: "Achat et vente de tous types de meubles de maison, neufs et d'occasion : salons, chambres, salles à manger, buffets, lits et matelas.\nVenez nous voir à Souk Nakhil, Fès.",
+
+    phone: "+212 6 90 68 01 63",
+    email: "",
+    address: "Souk Nakhil, Hafat Moulay Idriss, Zenka 12 – Fès",
+    mapsUrl: "https://maps.app.goo.gl/RHs9PW5aERvVWbrv6",
+
+    whatsapp: "+212690680163",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappSubtitle: "Prix, disponibilité, photos",
+    whatsappMessage: "Bonjour, je voudrais des informations sur vos meubles : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Vente de meubles", sub: "neufs et d'occasion", icon: "bag" },
+      { label: "Achat de meubles", sub: "nous rachetons vos meubles", icon: "cash" },
+      { label: "Salons & chambres", sub: "tous les styles", icon: "bed" },
+      { label: "Salles à manger", sub: "tables, chaises, buffets", icon: "box" }
+    ],
+
+    galleryTitle: "Nos meubles",
+    gallery: [
+      { src: "/photos/el-alami/1.jpg", caption: "Salon moderne en velours" },
+      { src: "/photos/el-alami/2.jpg", caption: "Lit design capitonné" },
+      { src: "/photos/el-alami/3.jpg", caption: "Chambre en bois et doré" },
+      { src: "/photos/el-alami/4.jpg", caption: "Salon d'angle" },
+      { src: "/photos/el-alami/5.jpg", caption: "Table et chaises" },
+      { src: "/photos/el-alami/6.jpg", caption: "Buffet laqué" },
+      { src: "/photos/el-alami/7.jpg", caption: "Salon marocain de luxe" },
+      { src: "/photos/el-alami/8.jpg", caption: "Lits et matelas" }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "emeraude",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "العلمي",
+        lastName: "",
+        nameAr: "El Alami",
+        profession: "بيع وشراء الأثاث · فاس",
+        company: "الأثاث المنزلي الجديد والمستعمل",
+        description: "بيع وشراء جميع أنواع الأثاث المنزلية المستعملة والجديدة: صالونات، غرف النوم، غرف الأكل، بوفيهات، أسرّة وأفرشة.\nمرحبا بكم في سوق النخيل، فاس.",
+        address: "فاس، سوق النخيل، حافة مولاي ادريس، الزنقة ⁦12⁩",
+        whatsappLabel: "راسلنا على واتساب",
+        whatsappSubtitle: "الأثمنة، التوفر، الصور",
+        whatsappMessage: "السلام عليكم، أريد معلومات عن الأثاث: ",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        badgesTitle: "خدماتنا",
+        badges: [
+          { label: "بيع الأثاث", sub: "جديد ومستعمل", icon: "bag" },
+          { label: "شراء الأثاث", sub: "نشتري أثاثكم", icon: "cash" },
+          { label: "صالونات وغرف نوم", sub: "جميع الأنماط", icon: "bed" },
+          { label: "غرف الأكل", sub: "طاولات، كراسي، بوفيهات", icon: "box" }
+        ],
+        galleryTitle: "أثاثنا",
+        gallery: [
+          { src: "/photos/el-alami/1.jpg", caption: "صالون عصري من القطيفة" },
+          { src: "/photos/el-alami/2.jpg", caption: "سرير عصري مبطن" },
+          { src: "/photos/el-alami/3.jpg", caption: "غرفة نوم من الخشب والذهبي" },
+          { src: "/photos/el-alami/4.jpg", caption: "صالون زاوية" },
+          { src: "/photos/el-alami/5.jpg", caption: "طاولة وكراسي" },
+          { src: "/photos/el-alami/6.jpg", caption: "بوفيه" },
+          { src: "/photos/el-alami/7.jpg", caption: "صالون مغربي فاخر" },
+          { src: "/photos/el-alami/8.jpg", caption: "أسرّة وأفرشة" }
+        ]
+      }
+    }
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
