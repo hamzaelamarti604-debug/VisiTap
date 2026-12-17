@@ -1251,6 +1251,102 @@ const PROFILES = [
   },
 
   {
+    // TRAITEUR EL MABROUKI (Fès) — أفراح المبروكي, Chez Youssef — bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "traiteur-el-mabrouki",
+    firstName: "Traiteur El Mabrouki",
+    lastName: "",
+    nameAr: "أفراح المبروكي",
+    profession: "Organisation · Réception · Événement",
+    company: "Chez Youssef · Fès et partout au Maroc",
+    photo: "/photos/traiteur-el-mabrouki.jpg",
+    description: "Organisation et préparation de vos fêtes de luxe : mariages, réceptions et tous vos événements.\nSalles mobiles et location de tout le matériel pour vos fêtes.\nÀ Fès et partout au Maroc.",
+
+    phone: "+212 6 44 20 51 70",
+    phone2: "+212 6 64 47 03 26",
+    email: "",
+    address: "Avenue Hay Drissi, Al Morabitin – Fès",
+    mapsUrl: "https://maps.app.goo.gl/5YpjLHEfZDcFYibD9",
+
+    whatsapp: "+212644205170",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Devis, disponibilités, menus",
+    whatsappMessage: "Bonjour Traiteur El Mabrouki, je voudrais un devis pour un événement : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Instagram", sub: "@yossef_el_mabrouki", url: "https://www.instagram.com/yossef_el_mabrouki", icon: "instagram" }
+    ],
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Mariages", sub: "organisation complète", icon: "star" },
+      { label: "Réceptions & fêtes", sub: "tous vos événements", icon: "calendar" },
+      { label: "Salles mobiles", sub: "installées chez vous", icon: "home" },
+      { label: "Location de matériel", sub: "tout pour vos fêtes", icon: "box" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi El Mabrouki", items: ["Service de luxe", "Cuisine raffinée", "Équipe professionnelle", "Fès et partout au Maroc", "Clients satisfaits"] }
+    ],
+
+    galleryAtEnd: true,
+    galleryTitle: "Nos réalisations",
+    gallery: [
+      { src: "/photos/traiteur-el-mabrouki/1.jpg", caption: "Mariage de luxe" },
+      { src: "/photos/traiteur-el-mabrouki/2.jpg", caption: "Service du thé" },
+      { src: "/photos/traiteur-el-mabrouki/3.jpg", caption: "Accueil de vos invités" },
+      { src: "/photos/traiteur-el-mabrouki/4.jpg", caption: "Avec notre équipe" },
+      { src: "/photos/traiteur-el-mabrouki/5.jpg", caption: "Notre équipe" },
+      { src: "/photos/traiteur-el-mabrouki/6.jpg", caption: "Notre enseigne" },
+      { src: "/photos/traiteur-el-mabrouki/7.jpg", caption: "Dans nos salles" },
+      { src: "/photos/traiteur-el-mabrouki/8.jpg", caption: "Le service traditionnel du thé" }
+    ],
+
+    instagram: "yossef_el_mabrouki", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "أفراح المبروكي",
+        lastName: "",
+        nameAr: "Traiteur El Mabrouki",
+        profession: "تنظيم · استقبال · مناسبات",
+        company: "عند يوسف · فاس وجميع أنحاء المغرب",
+        description: "تنظيم وتجهيز حفلاتكم الفاخرة: الأعراس، الحفلات وجميع المناسبات.\nقاعات متنقلة وكراء جميع لوازم الأفراح والمناسبات.\nفي فاس وفي جميع أنحاء المغرب.",
+        address: "فاس، شارع حي الدريسي، المرابطين",
+        whatsappLabel: "احجز عبر واتساب",
+        whatsappSubtitle: "عرض الأثمنة، المواعيد، القوائم",
+        whatsappMessage: "السلام عليكم، أريد عرض ثمن لمناسبة: ",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        badgesTitle: "خدماتنا",
+        badges: [
+          { label: "الأعراس", sub: "تنظيم شامل", icon: "star" },
+          { label: "الحفلات والمناسبات", sub: "جميع مناسباتكم", icon: "calendar" },
+          { label: "قاعات متنقلة", sub: "تُنصب عندكم", icon: "home" },
+          { label: "كراء اللوازم", sub: "كل ما تحتاجه حفلتكم", icon: "box" }
+        ],
+        chipGroups: [
+          { title: "لماذا المبروكي", items: ["خدمة فاخرة", "طبخ راقٍ", "فريق محترف", "فاس وجميع أنحاء المغرب", "زبناء راضون"] }
+        ],
+        galleryTitle: "أعمالنا",
+        gallery: [
+          { src: "/photos/traiteur-el-mabrouki/1.jpg", caption: "عرس فاخر" },
+          { src: "/photos/traiteur-el-mabrouki/2.jpg", caption: "تقديم الشاي" },
+          { src: "/photos/traiteur-el-mabrouki/3.jpg", caption: "استقبال الضيوف" },
+          { src: "/photos/traiteur-el-mabrouki/4.jpg", caption: "مع فريقنا" },
+          { src: "/photos/traiteur-el-mabrouki/5.jpg", caption: "فريقنا" },
+          { src: "/photos/traiteur-el-mabrouki/6.jpg", caption: "شعارنا" },
+          { src: "/photos/traiteur-el-mabrouki/7.jpg", caption: "في قاعاتنا" },
+          { src: "/photos/traiteur-el-mabrouki/8.jpg", caption: "الخدمة التقليدية للشاي" }
+        ]
+      }
+    }
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
