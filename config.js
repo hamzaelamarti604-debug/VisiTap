@@ -1347,6 +1347,101 @@ const PROFILES = [
   },
 
   {
+    // NEGAFA MAISON IBDESIGN (Casablanca, Sidi Bernoussi) — negafa & nekacha, carte émeraude « caftan » — vraie carte client, ne pas supprimer
+    slug: "negafa-maison-ibdesign",
+    firstName: "Negafa Maison Ibdesign",
+    lastName: "",
+    profession: "Negafa · Nekacha",
+    company: "For every event",
+    photo: "/photos/negafa-maison-ibdesign.jpg",
+    description: "Habillage de la mariée, henné et créations sur mesure pour vos plus beaux jours : henna day, mariage, fiançailles, Tyafer prestige…\nAccessoires, tableaux personnalisés, verres et bougies de mariage.\nÀ Casablanca, Sidi Bernoussi.",
+
+    phone: "+212 7 62 29 73 28",
+    email: "",
+    address: "Quartier El Maâgiz, près du terminus du tram – Sidi Bernoussi, Casablanca",
+    mapsUrl: "https://maps.app.goo.gl/vq9wDtFYEYS4hX4g6",
+
+    whatsapp: "+212762297328",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Disponibilités, tenues, prestations",
+    whatsappMessage: "Bonjour Negafa Maison Ibdesign, je voudrais des informations pour mon événement : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Instagram", sub: "@negafa_ibdesign", url: "https://www.instagram.com/negafa_ibdesign", icon: "instagram" }
+    ],
+
+    badgesTitle: "Nos prestations",
+    badges: [
+      { label: "Negafa", sub: "habillage de la mariée", icon: "star" },
+      { label: "Nekacha", sub: "henné traditionnel", icon: "heart" },
+      { label: "Accessoires", sub: "henna day, mariage, fiançailles", icon: "bag" },
+      { label: "Tyafer prestige", sub: "présentations de cadeaux", icon: "box" },
+      { label: "Tableaux personnalisés", sub: "créations sur mesure", icon: "camera" },
+      { label: "Verres & bougies", sub: "personnalisés pour le mariage", icon: "calendar" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi Maison Ibdesign", items: ["Mariées sublimées", "Tenues de prestige", "Créations sur mesure", "Équipe professionnelle", "Clientes satisfaites"] }
+    ],
+
+    galleryAtEnd: true,
+    galleryTitle: "Nos réalisations",
+    gallery: [
+      { src: "/photos/negafa-maison-ibdesign/1.jpg", caption: "Mariée en caftan vert & perles" },
+      { src: "/photos/negafa-maison-ibdesign/2.jpg", caption: "Caftan bordeaux brodé or" },
+      { src: "/photos/negafa-maison-ibdesign/3.jpg", caption: "Bijoux & tenue traditionnelle" },
+      { src: "/photos/negafa-maison-ibdesign/4.jpg", caption: "Henné · Nekacha" },
+      { src: "/photos/negafa-maison-ibdesign/5.jpg", caption: "Décoration henna day" },
+      { src: "/photos/negafa-maison-ibdesign/6.jpg", caption: "Bougies & verres personnalisés" },
+      { src: "/photos/negafa-maison-ibdesign/7.jpg", caption: "Décoration en velours vert" }
+    ],
+
+    instagram: "negafa_ibdesign", facebook: "https://www.facebook.com/share/1BkLVRJL9g/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "emeraude"
+  },
+
+  {
+    // YASSINE DIAGNOSTIC (Casablanca) — diagnostic auto & programmation de clés, carte bleu nuit avec mécanicien — vraie carte client, ne pas supprimer
+    slug: "yassine-diagnostic",
+    firstName: "Yassine",
+    lastName: "",
+    profession: "Diagnostic auto · Clés & programmation",
+    company: "Électronique automobile · Casablanca",
+    photo: "/photos/yassine-diagnostic.jpg",
+    description: "Diagnostic automobile, programmation de clés et télécommandes, électronique moteur.\nUn travail rapide, précis et soigné, toutes marques.\nÀ Casablanca.",
+
+    phone: "+212 6 22 57 73 53",
+    email: "",
+    address: "Casablanca",
+    mapsUrl: "https://maps.app.goo.gl/3X4JvAxJPsLRKYmw5",
+
+    whatsapp: "+212699178526",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappSubtitle: "Diagnostic, clés, rendez-vous",
+    whatsappMessage: "Bonjour Yassine, je voudrais un renseignement pour ma voiture : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Diagnostic automobile", sub: "toutes marques", icon: "car" },
+      { label: "Programmation clés auto", sub: "clés & télécommandes", icon: "key" },
+      { label: "Immo off · calculateur", sub: "électronique moteur", icon: "tool" },
+      { label: "FAP / EGR · TPMS", sub: "valves de pneus", icon: "wrench" }
+    ],
+    chipGroups: [
+      { title: "Pourquoi Yassine", items: ["Travail précis", "Matériel professionnel", "Toutes marques", "Rapide & fiable", "Clients satisfaits"] }
+    ],
+
+    instagram: "", facebook: "https://www.facebook.com/share/1FY6KfebCx/", tiktok: "user7987429413803", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "nuit"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
