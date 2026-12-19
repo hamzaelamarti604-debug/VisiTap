@@ -1415,7 +1415,7 @@ const PROFILES = [
     phone: "+212 6 22 57 73 53",
     email: "",
     address: "Casablanca",
-    mapsUrl: "https://maps.app.goo.gl/3X4JvAxJPsLRKYmw5",
+    mapsUrl: "https://maps.app.goo.gl/YzQUCCuq2gvbDma66",
 
     whatsapp: "+212699178526",
     whatsappLabel: "Écrire sur WhatsApp",
