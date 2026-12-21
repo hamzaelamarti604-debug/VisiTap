@@ -1467,7 +1467,7 @@ const PROFILES = [
 
     galleryTitle: "Our creations",
     gallery: [
-      { src: "/photos/ylham-elegant/1.jpg", caption: "Sage silk caftan, hand-braided sfifa & gold brooch" },
+      { src: "/photos/ylham-elegant/1.jpg", caption: "Sage silk caftan, hand-braided Sfifa, Zouak Lamaalem & gold brooch" },
       { src: "/photos/ylham-elegant/2.jpg", caption: "Burgundy velvet caftan, gold embroidery" }
     ],
 
