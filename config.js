@@ -1442,6 +1442,52 @@ const PROFILES = [
   },
 
   {
+    // YLHAM ELEGANT (Abu Dhabi, EAU) — haute couture marocaine, caftans & gandouras, carte ivoire « Boutique » — vraie carte client, ne pas supprimer
+    slug: "ylham-elegant",
+    lang: "en",
+    i18n: { en: {} },
+    firstName: "Ylham Elegant",
+    lastName: "",
+    profession: "Moroccan Haute Couture",
+    company: "Atelier Ylham Elegant · Abu Dhabi",
+    photo: "/photos/ylham-elegant.jpg",
+    description: "Caftans & gandouras, designed and handcrafted in Morocco by Atelier Ylham Elegant.\nVelvet, silk and fine embroidery: each piece is made by hand with the art of Moroccan couture.\nBased in Abu Dhabi, delivered all across the UAE.",
+
+    phone: "",
+    email: "",
+    address: "",
+    mapsUrl: "",
+
+    whatsapp: "",
+    servicesTitle: "Contact",
+    website: "",
+    actions: [
+      { label: "Order on Instagram", sub: "@ylham_elegant · send us a message", url: "https://www.instagram.com/ylham_elegant", icon: "instagram" }
+    ],
+
+    galleryTitle: "Our creations",
+    gallery: [
+      { src: "/photos/ylham-elegant/1.jpg", caption: "Sage silk caftan, hand-braided sfifa & gold brooch" },
+      { src: "/photos/ylham-elegant/2.jpg", caption: "Burgundy velvet caftan, gold embroidery" }
+    ],
+
+    badgesTitle: "Our craft",
+    badges: [
+      { label: "Caftans", sub: "Moroccan haute couture", icon: "star" },
+      { label: "Gandouras", sub: "elegant everyday wear", icon: "heart" },
+      { label: "Handcrafted in Morocco", sub: "sfifa, aakad & embroidery", icon: "tool" },
+      { label: "UAE delivery", sub: "all across the Emirates", icon: "box" }
+    ],
+    chipGroups: [
+      { title: "Why Ylham Elegant", items: ["Handmade artistry", "Noble fabrics", "Fine embroidery", "Made in Morocco", "Delivered to all Emirates"] }
+    ],
+
+    instagram: "ylham_elegant", facebook: "", tiktok: "ylhamelegant7", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "ivoire"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
