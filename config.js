@@ -1631,6 +1631,7 @@ const PROFILES = [
     otherSocials: [],
     theme: "ivoire",
 
+    editable: true,                     // espace de modification (/modifier) — ouvert le 22 déc. 2026
     lang: "fr",
     i18n: {
       ar: {
