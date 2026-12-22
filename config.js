@@ -1670,6 +1670,52 @@ const PROFILES = [
   },
 
   {
+    // SIMOHAMMED EL FOUNTI (Tanger) — saxophoniste & trompettiste, tous événements partout au Maroc — vraie carte client, ne pas supprimer
+    slug: "simohammed-el-founti",
+    firstName: "Simohammed",
+    lastName: "El Founti",
+    profession: "Saxophoniste · Trompettiste",
+    company: "Founti Sax · Tanger, Maroc",
+    photo: "/photos/simohammed-el-founti.jpg",
+    description: "Saxophone et trompette en live pour sublimer vos événements.\nMariages, réceptions, ouvertures, soirées, galas… partout au Maroc.\nRéservations par WhatsApp ou par e-mail.",
+
+    phone: "+212 6 25 33 19 08",
+    email: "simohammedelfounti@gmail.com",
+    address: "Tanger · disponible partout au Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212625331908",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Date, lieu et type d'événement",
+    whatsappMessage: "Bonjour Simohammed, je souhaite vous réserver pour un événement : ",
+    servicesTitle: "Réservations",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Écouter sur YouTube", sub: "Hallelujah (sax cover) et plus encore", url: "https://www.youtube.com/@simohammedelfounti", icon: "youtube" },
+      { label: "Instagram", sub: "simohammedelfounti · vidéos de mes prestations", url: "https://www.instagram.com/simohammedelfounti", icon: "instagram" }
+    ],
+
+    featureImage: "/photos/simohammed-el-founti/scene.jpg",
+    featureAlt: "Saxophone sur scène",
+
+    badgesTitle: "Ce que je propose",
+    badges: [
+      { label: "Saxophone", sub: "en live, tous styles", icon: "star" },
+      { label: "Trompette", sub: "pour vos moments forts", icon: "sparkle" },
+      { label: "Tous événements", sub: "privés et professionnels", icon: "calendar" },
+      { label: "Partout au Maroc", sub: "basé à Tanger", icon: "car" }
+    ],
+    chipGroups: [
+      { title: "Tous vos événements", items: ["Mariages", "Réceptions", "Ouvertures", "Soirées", "Galas"] }
+    ],
+
+    instagram: "simohammedelfounti", facebook: "", tiktok: "simohammedelfount", linkedin: "", youtube: "https://www.youtube.com/@simohammedelfounti", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
