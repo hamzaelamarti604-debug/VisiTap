@@ -27,6 +27,10 @@ const LISTS = {
   chipGroups: ['title', 'items'],
   badgeGroups: ['title', 'badges']
 };
+// Versions traduites (i18n) : textes seulement, jamais les liens ni les numéros.
+const TR_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'address',
+  'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+const TR_LANGS = ['fr', 'ar', 'en'];
 const SUB_KEYS = { tags: 'strings', items: 'strings', badges: ['label', 'sub', 'url'] };
 const URL_KEYS = ['url', 'mapsUrl', 'website', 'appointmentUrl', 'googleReviewsUrl'];
 const MAX_ITEMS = 40;
@@ -98,6 +102,19 @@ function clean(input) {
       const t = obj(input.team, ['label', 'subtitle', 'message'], 'team');
       if ('members' in input.team) t.members = list(input.team.members, 'members').map(m => obj(m, ['name', 'role', 'whatsapp'], 'members'));
       out.team = t;
+    }
+    if (input.i18n && typeof input.i18n === 'object' && !Array.isArray(input.i18n)) {
+      out.i18n = {};
+      for (const l of TR_LANGS) {
+        const e = input.i18n[l];
+        if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+        const t = {};
+        for (const k of TR_SIMPLE) if (k in e) t[k] = text(e[k], k, k === 'description' ? 1500 : 500);
+        for (const [k, keys] of Object.entries(LISTS)) {
+          if (k in e) t[k] = list(e[k], k).map(x => obj(x, keys.filter(n => n !== 'url' && n !== 'copy'), k));
+        }
+        out.i18n[l] = t;
+      }
     }
     return { data: out };
   } catch (e) {

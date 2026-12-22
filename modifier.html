@@ -44,6 +44,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .who a{color:var(--gold);text-decoration:none;font-weight:600}
 .bar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .hidden{display:none}
+.tabs{display:flex;gap:6px;padding:5px;margin-bottom:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--card)}
+.tabs button{flex:1;border:0;border-radius:10px;padding:12px 8px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);background:transparent;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--gold-grad);color:#17120a}
+[dir="rtl"]{text-align:right}
 .item{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
 .item h3{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:14px 0 0;font-weight:700}
 .note{font-size:12.5px;color:var(--muted);margin:-6px 0 6px;line-height:1.5}
@@ -70,6 +74,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   <section id="step-edit" class="hidden">
     <div class="card who"><span id="who"></span><a id="view" href="#" target="_blank" rel="noopener">Voir ma carte ↗</a></div>
     <form id="f-edit" autocomplete="off" novalidate>
+      <div id="tabs" class="tabs hidden"></div>
       <div id="sections"></div>
       <div class="bar">
         <button class="btn" id="b-save" type="submit">Enregistrer</button>
@@ -129,6 +134,60 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     });
     return q;
   }
+  /* --- Versions traduites (i18n : arabe, anglais) : mêmes règles, textes seulement ---
+     Téléphones, WhatsApp, e-mail, localisation, réseaux et liens sont communs à toutes les langues. */
+  var VT_TR = ['firstName', 'lastName', 'profession', 'company', 'description', 'address', 'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  function vtNoBidi(v) { return String(v).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ''); }
+  // En arabe, isole les numéros, heures et @identifiants pour qu'ils ne s'affichent jamais à l'envers.
+  function vtBidi(v) {
+    return vtNoBidi(v).replace(/@[\w.]+|\+?\(?\d(?:[\d\s.,:\/()hH–-]*\d)?(?:\s?[★%])?/g, function (m) { return '\u2066' + m + '\u2069'; });
+  }
+  // Copie d'un texte traduit : s'il n'a pas changé, on garde exactement l'original.
+  function vtTrDeep(o, q, ar) {
+    if (typeof q === 'string') {
+      if (typeof o === 'string' && vtNoBidi(q) === vtNoBidi(o)) return o;
+      return ar ? vtBidi(q) : q;
+    }
+    if (Array.isArray(q)) return q.map(function (x, i) { return vtTrDeep(o && o[i], x, ar); });
+    if (q && typeof q === 'object') { var r = {}; Object.keys(q).forEach(function (k) { r[k] = vtTrDeep(o && o[k], q[k], ar); }); return r; }
+    return q;
+  }
+  function vtLangs(p) {
+    var tr = p && p.i18n && typeof p.i18n === 'object' ? p.i18n : {};
+    return Object.keys(tr).filter(function (l) { return l !== (p.lang || 'fr') && tr[l] && Object.keys(tr[l]).length; });
+  }
+  function vtName(o) { return [o && o.firstName, o && o.lastName].filter(Boolean).join(' '); }
+  function vtApplyLangs(p, q, d) {
+    var langs = vtLangs(p);
+    if (!langs.length) return;
+    var all = {}; Object.keys(p.i18n).forEach(function (l) { all[l] = p.i18n[l]; });
+    langs.forEach(function (l) {
+      var o = p.i18n[l], e = d.i18n && typeof d.i18n === 'object' && d.i18n[l] && typeof d.i18n[l] === 'object' ? d.i18n[l] : {}, t = {};
+      Object.keys(o).forEach(function (k) { t[k] = o[k]; });
+      VT_TR.forEach(function (k) {
+        if (!(k in o)) return;
+        var v = vtStr(e[k], k === 'description' ? 1500 : 500);
+        if (v === null || (!v && o[k] && k !== 'lastName' && k !== 'address' && k !== 'whatsappMessage')) return;
+        t[k] = vtTrDeep(o[k], v, l === 'ar' && k !== 'whatsappMessage');
+      });
+      Object.keys(VT_LISTS).forEach(function (k) {
+        if (!Array.isArray(o[k])) return;
+        t[k] = o[k].map(function (x, i) {
+          var ex = Array.isArray(e[k]) ? e[k][i] : null;
+          if (ex && typeof ex === 'object') { var c = {}; Object.keys(ex).forEach(function (n) { if (n !== 'url' && n !== 'copy') c[n] = ex[n]; }); ex = c; }
+          var r = vtTrDeep(x, vtItem(x, ex, VT_LISTS[k]), l === 'ar');
+          // Même lien que dans la langue principale : il suit la modification du client.
+          var po = p[k] && p[k][i], qo = q[k] && q[k][i];
+          if (x && typeof x === 'object' && po && qo) ['url', 'copy'].forEach(function (n) { if (x[n] && x[n] === po[n]) r[n] = qo[n]; });
+          return r;
+        });
+      });
+      if (o.nameAr && o.nameAr === vtName(p)) t.nameAr = vtName(q);            // nom latin sous le nom arabe
+      if (l === 'ar' && p.nameAr && p.nameAr === vtName(o)) q.nameAr = vtName(t); // nom arabe sous le nom latin
+      all[l] = t;
+    });
+    q.i18n = all;
+  }
   function vtApply(p, d) {
     if (!d || typeof d !== 'object') return p;
     var q = {};
@@ -150,11 +209,16 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       });
       q.team = t;
     }
+    if (q.nameParts && vtName(q) !== vtName(p)) delete q.nameParts;   // nom changé : affichage simple
+    vtApplyLangs(p, q, d);
     return q;
   }
 
   var $ = function (id) { return document.getElementById(id); };
   var code = '', slug = '', base = null, cur = null;
+  // Section en cours de construction : langue ('' = principale), préfixe des champs et conteneur.
+  var ctx = { lang: '', pre: '', box: null };
+  var LANG_NAMES = { fr: 'Français', ar: 'العربية', en: 'English' }, LANG_FR = { ar: 'en arabe', en: 'en anglais', fr: 'en français' };
 
   function msg(id, text, kind) { var m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
   function post(path, body) {
@@ -179,11 +243,14 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   var LONG = { description: 1, text: 1, message: 1, whatsappMessage: 1 };
   function field(container, path, label, value, opts) {
     opts = opts || {};
+    path = ctx.pre + path;
+    if (ctx.lang) value = vtNoBidi(S(value));
     var id = 'f_' + path.replace(/[^a-z0-9]/gi, '_');
     var l = document.createElement('label'); l.htmlFor = id; l.textContent = label;
     var key = path.split('.').pop();
     var inp = document.createElement(LONG[key] ? 'textarea' : 'input');
-    inp.id = id; inp.value = S(value); inp.setAttribute('data-path', path); inp.setAttribute('data-label', label);
+    inp.id = id; inp.value = S(value); inp.setAttribute('data-path', path); inp.setAttribute('data-label', label + (ctx.lang ? ' (' + (LANG_FR[ctx.lang] || ctx.lang) + ')' : ''));
+    if (ctx.lang === 'ar') { inp.dir = 'rtl'; inp.lang = 'ar'; }
     inp.maxLength = key === 'description' ? 1500 : (LONG[key] ? 600 : (opts.max || 300));
     var isInput = inp.tagName === 'INPUT';
     if (VT_URLS.indexOf(key) >= 0) { if (isInput) inp.type = 'url'; inp.placeholder = 'https://…'; inp.setAttribute('data-url', '1'); }
@@ -196,7 +263,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var c = document.createElement('div'); c.className = 'card';
     var h = document.createElement('h2'); h.textContent = title; c.appendChild(h);
     if (note) { var n = document.createElement('p'); n.className = 'note'; n.textContent = note; c.appendChild(n); }
-    $('sections').appendChild(c); return c;
+    ctx.box.appendChild(c); return c;
   }
   function item(c, title) {
     var d = document.createElement('div'); d.className = 'item';
@@ -210,6 +277,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     if (!o || typeof o !== 'object') return;
     spec.keys.forEach(function (k) {
       if (!(k in o)) return;
+      if (ctx.lang && (k === 'url' || k === 'copy')) return;   // liens : communs à toutes les langues
       if (k === 'url' && !urlEditable(o[k])) return;           // lien interne (catalogue PDF…) : non modifiable
       field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 });
     });
@@ -222,19 +290,48 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       o[k].forEach(function (x, i) { listItem(d, path + '.' + k + '.' + i, x, c && c[k] ? c[k][i] : x, spec.sub[k], S(x && x.label) || ('Élément ' + (i + 1))); });
     });
   }
-  function listCard(k, title, titleKey) {
-    var arr = base[k];
+  function listCard(k, title, titleKey, src, val) {
+    src = src || base; val = val || cur;
+    var arr = src[k];
     if (!Array.isArray(arr) || !arr.length) return;
+    if (ctx.lang && k === 'otherSocials') return;
     var c = card(title, 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer, écrivez à VisiTap.');
-    if (titleKey && has(base[titleKey])) field(c, titleKey, 'Titre de la section', cur[titleKey], { req: 1 });
+    if (titleKey && has(src[titleKey])) field(c, titleKey, 'Titre de la section', val[titleKey], { req: 1 });
     arr.forEach(function (o, i) {
       var t = typeof o === 'string' ? o : S(o && (o.label || o.title || o.name || o.days));
-      listItem(c, k + '.' + i, o, cur[k][i], VT_LISTS[k], (i + 1) + '. ' + t);
+      listItem(c, k + '.' + i, o, val[k][i], VT_LISTS[k], (i + 1) + '. ' + vtNoBidi(t));
     });
+  }
+  function panel(lang) {
+    var d = document.createElement('div'); d.setAttribute('data-panel', lang);
+    $('sections').appendChild(d);
+    ctx = { lang: lang, pre: lang ? 'i18n.' + lang + '.' : '', box: d };
+  }
+  function showPanel(lang) {
+    Array.prototype.forEach.call($('sections').children, function (d) { d.classList.toggle('hidden', d.getAttribute('data-panel') !== lang); });
+    Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+  }
+  // Version traduite : seulement les textes qui existent déjà dans cette langue.
+  function buildLang(lang) {
+    var o = base.i18n[lang], v = cur.i18n[lang];
+    panel(lang);
+    var c = card('Textes ' + (LANG_FR[lang] || lang), 'Les numéros, la localisation, les réseaux sociaux et les liens sont communs à toutes les langues : modifiez-les dans « ' + (LANG_NAMES[base.lang || 'fr'] || 'Français') + ' ».');
+    [['firstName', 'Prénom'], ['lastName', 'Nom'], ['profession', 'Métier / fonction'], ['company', 'Entreprise'], ['description', 'Description'], ['address', 'Adresse'], ['whatsappMessage', 'Message WhatsApp pré-rempli']]
+      .forEach(function (f) { if (has(o[f[0]])) field(c, f[0], f[1], v[f[0]], { req: /^(firstName|profession|company|description)$/.test(f[0]) }); });
+    listCard('actions', 'Boutons', 'servicesTitle', o, v);
+    listCard('badges', 'Services', 'badgesTitle', o, v);
+    listCard('badgeGroups', 'Services (par catégorie)', '', o, v);
+    listCard('chipGroups', 'Spécialités', '', o, v);
+    listCard('hours', 'Horaires', '', o, v);
+    listCard('steps', 'Étapes', 'stepsTitle', o, v);
+    listCard('companies', 'Entreprises', 'companiesTitle', o, v);
   }
   function build(data) {
     cur = vtApply(base, data);
-    $('sections').innerHTML = '';
+    $('sections').innerHTML = ''; $('tabs').innerHTML = '';
+    var langs = vtLangs(base);
+    panel('');
+    if (langs.length) card('Textes ' + (LANG_FR[base.lang || 'fr'] || ''), 'Votre carte existe en plusieurs langues. Si vous changez un texte ici, pensez à le changer aussi dans l’autre langue.');
     var c = card('Identité');
     field(c, 'firstName', 'Prénom', cur.firstName); field(c, 'lastName', 'Nom', cur.lastName);
     field(c, 'profession', 'Métier / fonction', cur.profession); field(c, 'company', 'Entreprise', cur.company);
@@ -263,17 +360,26 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'], ['snapchat', 'Snapchat'], ['x', 'X (Twitter)'], ['pinterest', 'Pinterest']]
       .forEach(function (s) { field(c, s[0], s[1], cur[s[0]], { max: 200 }); });
     listCard('otherSocials', 'Autres liens');
-    if (base.i18n || base.nameAr || base.descriptionAr) card('Autres langues', 'Votre carte existe aussi en anglais ou en arabe : ces versions sont mises à jour par VisiTap. Envoyez-nous vos changements sur WhatsApp.');
+    langs.forEach(buildLang);
+    ctx = { lang: '', pre: '', box: null };
+    $('tabs').classList.toggle('hidden', !langs.length);
+    [''].concat(langs).forEach(function (l) {
+      var b = document.createElement('button'), n = l || base.lang || 'fr';
+      b.type = 'button'; b.setAttribute('data-lang', l); b.lang = n; b.textContent = LANG_NAMES[n] || n.toUpperCase();
+      b.addEventListener('click', function () { showPanel(l); window.scrollTo(0, 0); });
+      $('tabs').appendChild(b);
+    });
+    showPanel('');
     $('who').textContent = [cur.firstName, cur.lastName].filter(has).join(' ') || S(cur.company) || slug;
     $('view').href = '/' + encodeURIComponent(slug);
   }
   // Rassemble les valeurs avec la même structure que la carte (mêmes positions dans les listes).
   function collect() {
-    var data = {}, bad = '';
+    var data = {}, bad = '', badInp = null;
     Array.prototype.forEach.call($('sections').querySelectorAll('[data-path]'), function (inp) {
       var v = inp.value.trim(), lab = inp.getAttribute('data-label');
-      if (inp.getAttribute('data-req') && !v && !bad) bad = 'Ce texte ne peut pas être vide : « ' + lab + ' ».';
-      if (inp.getAttribute('data-url') && v && !vtUrlOk(v) && !bad) bad = 'Le lien « ' + lab + ' » doit commencer par https://';
+      if (inp.getAttribute('data-req') && !v && !bad) { bad = 'Ce texte ne peut pas être vide : « ' + lab + ' ».'; badInp = inp; }
+      if (inp.getAttribute('data-url') && v && !vtUrlOk(v) && !bad) { bad = 'Le lien « ' + lab + ' » doit commencer par https://'; badInp = inp; }
       var parts = inp.getAttribute('data-path').split('.'), o = data;
       for (var i = 0; i < parts.length - 1; i++) {
         var k = parts[i];
@@ -282,7 +388,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       }
       o[parts[parts.length - 1]] = v;
     });
-    return { data: data, error: bad };
+    return { data: data, error: bad, input: badInp };
   }
 
   $('f-code').addEventListener('submit', function (e) {
@@ -310,7 +416,12 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   $('f-edit').addEventListener('submit', function (e) {
     e.preventDefault();
     var c = collect();
-    if (c.error) return msg('m-save', c.error, 'err');
+    if (c.error) {
+      var pn = c.input; while (pn && !pn.hasAttribute('data-panel')) pn = pn.parentNode;
+      if (pn) showPanel(pn.getAttribute('data-panel'));
+      c.input.scrollIntoView({ block: 'center' });
+      return msg('m-save', c.error, 'err');
+    }
     $('b-save').disabled = true; msg('m-save', 'Enregistrement…');
     post('/api/save', { code: code, data: c.data }).then(function (r) {
       $('b-save').disabled = false;
