@@ -1580,6 +1580,95 @@ const PROFILES = [
   },
 
   {
+    // BIJOUTERIE SBAAI (Kénitra, Kissariat El Mellah) — achat, vente, réparation or & argent, bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "bijouterie-sbaai",
+    firstName: "Bijouterie Sbaai",
+    lastName: "",
+    nameAr: "مجوهرات السباعي",
+    profession: "Bijouterie · Or & argent",
+    company: "Kissariat El Mellah · Kénitra",
+    photo: "/photos/bijouterie-sbaai.jpg",
+    description: "Achat, vente et réparation de l'or et de l'argent.\nPerçage d'oreilles et façonnage de l'agate.\nBienvenue à Kissariat El Mellah, Kénitra.",
+
+    phone: "+212 6 61 22 73 07",
+    email: "",
+    address: "Kissariat El Mellah, Kénitra",
+    mapsUrl: "https://maps.app.goo.gl/KaA11H47d6ciJ7Tp7",
+
+    whatsapp: "+212661227307",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappSubtitle: "Prix, modèles, réparation",
+    whatsappMessage: "Bonjour Bijouterie Sbaai, je voudrais des informations : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Instagram", sub: "@bijouteriesbaai · nos bijoux", url: "https://www.instagram.com/bijouteriesbaai", icon: "instagram" }
+    ],
+
+    featureImage: "/photos/bijouterie-sbaai/affiche.jpg",
+    featureAlt: "Bijouterie Sbaai — مجوهرات السباعي",
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Vente", sub: "bijoux en or et en argent", icon: "sparkle" },
+      { label: "Achat", sub: "or et argent", icon: "cash" },
+      { label: "Réparation", sub: "tous types de bijoux", icon: "tool" },
+      { label: "Perçage d'oreilles", sub: "et façonnage de l'agate", icon: "star" }
+    ],
+
+    galleryAtEnd: true,
+    galleryTitle: "Notre savoir-faire",
+    gallery: [
+      { src: "/photos/bijouterie-sbaai/5.jpg", caption: "Notre boutique à Kissariat El Mellah" },
+      { src: "/photos/bijouterie-sbaai/3.jpg", caption: "Réparation d'une gourmette en or" },
+      { src: "/photos/bijouterie-sbaai/2.jpg", caption: "Soudure d'une bague" },
+      { src: "/photos/bijouterie-sbaai/4.jpg", caption: "Réparation d'une chaîne" },
+      { src: "/photos/bijouterie-sbaai/1.jpg", caption: "Travail à l'atelier" }
+    ],
+
+    instagram: "bijouteriesbaai", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "ivoire",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "مجوهرات السباعي",
+        lastName: "",
+        nameAr: "Bijouterie Sbaai",
+        profession: "مجوهرات · ذهب وفضة",
+        company: "قيسارية الملاح · القنيطرة",
+        description: "بيع، شراء، وإصلاح الذهب والفضة.\nثقب الأذنين وتشكيل العقيق.\nمرحبا بكم في قيسارية الملاح، القنيطرة.",
+        address: "قيسارية الملاح، القنيطرة",
+        whatsappLabel: "راسلنا على واتساب",
+        whatsappSubtitle: "الأثمنة، الموديلات، الإصلاح",
+        whatsappMessage: "السلام عليكم، أريد معلومات: ",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        actions: [
+          { label: "إنستغرام", sub: "@bijouteriesbaai · مجوهراتنا", url: "https://www.instagram.com/bijouteriesbaai", icon: "instagram" }
+        ],
+        badgesTitle: "خدماتنا",
+        badges: [
+          { label: "بيع", sub: "مجوهرات الذهب والفضة", icon: "sparkle" },
+          { label: "شراء", sub: "الذهب والفضة", icon: "cash" },
+          { label: "إصلاح", sub: "جميع أنواع المجوهرات", icon: "tool" },
+          { label: "ثقب الأذنين", sub: "وتشكيل العقيق", icon: "star" }
+        ],
+        galleryTitle: "حرفتنا",
+        gallery: [
+          { src: "/photos/bijouterie-sbaai/5.jpg", caption: "محلنا في قيسارية الملاح" },
+          { src: "/photos/bijouterie-sbaai/3.jpg", caption: "إصلاح سلسلة ذهبية" },
+          { src: "/photos/bijouterie-sbaai/2.jpg", caption: "لحام خاتم" },
+          { src: "/photos/bijouterie-sbaai/4.jpg", caption: "إصلاح سلسلة" },
+          { src: "/photos/bijouterie-sbaai/1.jpg", caption: "العمل في الورشة" }
+        ]
+      }
+    }
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
