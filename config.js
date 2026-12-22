@@ -1716,6 +1716,56 @@ const PROFILES = [
   },
 
   {
+    // SAMIR CARS (Lahcen Samir) — location de voitures & transport touristique, aéroport Mohammed V, Casablanca — vraie carte client, ne pas supprimer
+    slug: "samir-cars",
+    firstName: "Samir",
+    lastName: "Cars",
+    profession: "Transport touristique · Location de voitures",
+    company: "Aéroport Mohammed V · Casablanca",
+    photo: "/photos/samir-cars.jpg",
+    description: "Transport touristique et location de voitures à Casablanca, au départ de l'aéroport Mohammed V.\nRéservation simple et rapide sur WhatsApp.",
+
+    phone: "+212 6 88 80 53 28",
+    email: "samirlahcen92@gmail.com",
+    address: "Aéroport Mohammed V, Casablanca",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=A%C3%A9roport+Mohammed+V+Casablanca",
+
+    whatsapp: "+212688805328",
+    whatsappLabel: "Réserver sur WhatsApp",
+    whatsappSubtitle: "Voiture, transfert ou excursion",
+    whatsappMessage: "Bonjour Samir Cars, je souhaite réserver : ",
+    servicesTitle: "Réservations",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+
+    // Ordre : 1) Transport touristique (texte + véhicules) 2) Location de voitures (texte + points forts)
+    companiesTitle: "Transport touristique",
+    companies: [
+      { name: "Transferts, excursions et visites", text: "Voyagez à Casablanca en tout confort, avec un chauffeur à votre écoute : transferts entre l'aéroport Mohammed V et la ville, trajets d'une ville à l'autre, excursions et sorties à Casablanca, visites des monuments et des lieux phares de la ville.", tags: ["Transferts aéroport", "Entre villes", "Excursions", "Visites de Casablanca"] }
+    ],
+
+    galleryTitle: "Nos véhicules",
+    gallery: [
+      { src: "/photos/samir-cars/2.jpg", caption: "SUV familial 7 places" },
+      { src: "/photos/samir-cars/1.jpg", caption: "Berline confort" },
+      { src: "/photos/samir-cars/3.jpg", caption: "Van pour groupes et transferts" }
+    ],
+
+    badgesTitle: "Location de voitures",
+    badgesIntro: "Location de voitures à Casablanca : plusieurs modèles disponibles, des véhicules garantis et bien entretenus, un personnel sérieux et accueillant. Nos clients sont satisfaits, et c'est notre fierté.",
+    badges: [
+      { label: "Plusieurs voitures", sub: "au choix selon vos besoins", icon: "car" },
+      { label: "Véhicules garantis", sub: "qualité et entretien", icon: "shield" },
+      { label: "Personnel sérieux", sub: "accueil professionnel", icon: "heart" },
+      { label: "Clients satisfaits", sub: "un service de confiance", icon: "star" }
+    ],
+
+    instagram: "lahcen1091", facebook: "https://www.facebook.com/share/1FKSKE3agJ/", tiktok: "lahcensamir1", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "samirlehcen18",
+    otherSocials: [],
+    theme: "nuit"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,

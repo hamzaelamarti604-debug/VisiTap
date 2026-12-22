@@ -449,6 +449,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
 .veh{flex:0 0 78%;scroll-snap-align:start;margin:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--ink-rgb),.045),rgba(var(--ink-rgb),.018))}
 .veh img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
 .feat{margin:0;overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.bintro{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--muted);text-align:center}
 .feat img{display:block;width:100%;height:auto}
 .veh figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
 .veh b{font-size:13.5px;font-weight:700;color:var(--text)}
@@ -1369,7 +1370,8 @@ html[dir="rtl"] .hours .ht{text-align:left}
     var sc = stepsCard(p.steps);
     if (sc) IN(el('section', { 'aria-label': T('Étapes') }, stitle(str(p.stepsTitle) || T('Comment commander')), sc));
     var bg = badgesGrid(p.badges);
-    if (bg) IN(el('section', { 'aria-label': T('Nos garanties') }, stitle(str(p.badgesTitle) || T('Nos garanties')), bg));
+    // badgesIntro (facultatif) : petit texte affiché sous le titre des pastilles
+    if (bg) IN(el('section', { 'aria-label': T('Nos garanties') }, stitle(str(p.badgesTitle) || T('Nos garanties')), str(p.badgesIntro) ? el('p', { class: 'bintro' }, str(p.badgesIntro)) : null, bg));
     // Flotte avec photos (facultatif) : fleet: [{ img, label, sub }]
     var fl = el('div', { class: 'fleet' }), nfl = 0;
     (Array.isArray(p.fleet) ? p.fleet : []).forEach(function (v) {
