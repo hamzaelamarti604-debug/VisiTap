@@ -1760,9 +1760,99 @@ const PROFILES = [
       { label: "Clients satisfaits", sub: "un service de confiance", icon: "star" }
     ],
 
+    fleetTitle: "Nos voitures de location",
+    fleet: [
+      { img: "/photos/samir-cars/clio.jpg", label: "Renault Clio", sub: "citadine économique" },
+      { img: "/photos/samir-cars/tucson.jpg", label: "Hyundai Tucson", sub: "SUV confortable" },
+      { img: "/photos/samir-cars/troc.jpg", label: "Volkswagen T-Roc", sub: "SUV compact" },
+      { img: "/photos/samir-cars/tiguan.jpg", label: "Volkswagen Tiguan", sub: "SUV familial" },
+      { img: "/photos/samir-cars/touareg.jpg", label: "Volkswagen Touareg", sub: "SUV haut de gamme" }
+    ],
+
     instagram: "lahcen1091", facebook: "https://www.facebook.com/share/1FKSKE3agJ/", tiktok: "lahcensamir1", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "samirlehcen18",
     otherSocials: [],
-    theme: "nuit"
+    theme: "nuit",
+
+    lang: "fr",
+    i18n: {
+      en: {
+        profession: "Tourist transport · Car rental",
+        company: "Mohammed V Airport · Casablanca",
+        description: "Tourist transport and car rental in Casablanca, from Mohammed V Airport.\nQuick and easy booking on WhatsApp.",
+        address: "Mohammed V Airport, Casablanca",
+        whatsappLabel: "Book on WhatsApp",
+        whatsappSubtitle: "Car, transfer or excursion",
+        whatsappMessage: "Hello Samir Cars, I would like to book: ",
+        servicesTitle: "Bookings",
+        saveSubtitle: "Save the number to your phone",
+        companiesTitle: "Tourist transport",
+        companies: [
+          { name: "Transfers, excursions and tours", text: "Travel around Casablanca in comfort, with an attentive driver: transfers between Mohammed V Airport and the city, trips from one city to another, excursions and outings in Casablanca, visits to the city's monuments and landmarks.", tags: ["Airport transfers", "City to city", "Excursions", "Casablanca tours"] }
+        ],
+        galleryTitle: "Our vehicles",
+        gallery: [
+          { src: "/photos/samir-cars/2.jpg", caption: "7-seat family SUV" },
+          { src: "/photos/samir-cars/1.jpg", caption: "Comfort sedan" },
+          { src: "/photos/samir-cars/3.jpg", caption: "Van for groups and transfers" }
+        ],
+        badgesTitle: "Car rental",
+        badgesIntro: "Car rental in Casablanca: several models available, guaranteed and well-maintained vehicles, serious and friendly staff. Our customers are satisfied, and that is our pride.",
+        badges: [
+          { label: "Several cars", sub: "to suit your needs", icon: "car" },
+          { label: "Guaranteed vehicles", sub: "quality and maintenance", icon: "shield" },
+          { label: "Serious staff", sub: "professional welcome", icon: "heart" },
+          { label: "Satisfied customers", sub: "a service you can trust", icon: "star" }
+        ],
+        fleetTitle: "Our rental cars",
+        fleet: [
+          { img: "/photos/samir-cars/clio.jpg", label: "Renault Clio", sub: "economy city car" },
+          { img: "/photos/samir-cars/tucson.jpg", label: "Hyundai Tucson", sub: "comfortable SUV" },
+          { img: "/photos/samir-cars/troc.jpg", label: "Volkswagen T-Roc", sub: "compact SUV" },
+          { img: "/photos/samir-cars/tiguan.jpg", label: "Volkswagen Tiguan", sub: "family SUV" },
+          { img: "/photos/samir-cars/touareg.jpg", label: "Volkswagen Touareg", sub: "premium SUV" }
+        ]
+      },
+      ar: {
+        firstName: "سمير",
+        lastName: "كارز",
+        nameAr: "Samir Cars",
+        profession: "النقل السياحي · كراء السيارات",
+        company: "مطار محمد الخامس · الدار البيضاء",
+        description: "النقل السياحي وكراء السيارات بالدار البيضاء، انطلاقا من مطار محمد الخامس.\nحجز سهل وسريع عبر واتساب.",
+        address: "مطار محمد الخامس، الدار البيضاء",
+        whatsappLabel: "احجز عبر واتساب",
+        whatsappSubtitle: "سيارة، نقل أو جولة",
+        whatsappMessage: "السلام عليكم، أريد الحجز: ",
+        servicesTitle: "الحجز",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        companiesTitle: "النقل السياحي",
+        companies: [
+          { name: "النقل، الرحلات والجولات", text: "تنقلوا في الدار البيضاء براحة تامة مع سائق في خدمتكم: النقل بين مطار محمد الخامس والمدينة، التنقل بين المدن، رحلات وخرجات في الدار البيضاء، وزيارة معالم المدينة وأبرز أماكنها.", tags: ["النقل من وإلى المطار", "بين المدن", "رحلات", "جولات في الدار البيضاء"] }
+        ],
+        galleryTitle: "سياراتنا",
+        gallery: [
+          { src: "/photos/samir-cars/2.jpg", caption: "سيارة عائلية 7 مقاعد" },
+          { src: "/photos/samir-cars/1.jpg", caption: "سيارة مريحة" },
+          { src: "/photos/samir-cars/3.jpg", caption: "حافلة صغيرة للمجموعات والنقل" }
+        ],
+        badgesTitle: "كراء السيارات",
+        badgesIntro: "كراء السيارات بالدار البيضاء: عدة موديلات متوفرة، سيارات مضمونة ومعتنى بها، وطاقم جاد ومرحب. زبناؤنا راضون، وهذا فخرنا.",
+        badges: [
+          { label: "سيارات متعددة", sub: "حسب احتياجاتكم", icon: "car" },
+          { label: "سيارات مضمونة", sub: "جودة وصيانة", icon: "shield" },
+          { label: "طاقم جاد", sub: "استقبال مهني", icon: "heart" },
+          { label: "زبناء راضون", sub: "خدمة موثوقة", icon: "star" }
+        ],
+        fleetTitle: "سيارات الكراء",
+        fleet: [
+          { img: "/photos/samir-cars/clio.jpg", label: "رونو كليو", sub: "سيارة اقتصادية" },
+          { img: "/photos/samir-cars/tucson.jpg", label: "هيونداي توسان", sub: "سيارة رياضية مريحة" },
+          { img: "/photos/samir-cars/troc.jpg", label: "فولكسفاغن تي-روك", sub: "سيارة رياضية صغيرة" },
+          { img: "/photos/samir-cars/tiguan.jpg", label: "فولكسفاغن تيغوان", sub: "سيارة عائلية" },
+          { img: "/photos/samir-cars/touareg.jpg", label: "فولكسفاغن طوارق", sub: "سيارة فاخرة" }
+        ]
+      }
+    }
   },
 
   {
