@@ -1711,6 +1711,7 @@ const PROFILES = [
 
     instagram: "simohammedelfounti", facebook: "", tiktok: "simohammedelfount", linkedin: "", youtube: "https://www.youtube.com/@simohammedelfounti", x: "", pinterest: "", snapchat: "",
     otherSocials: [],
+    editable: true,                     // espace de modification (/modifier) — ouvert le 22 déc. 2026
     theme: "noir"
   },
 

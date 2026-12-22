@@ -43,7 +43,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .who a{color:var(--gold);text-decoration:none;font-weight:600}
 .bar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
-.hidden{display:none}
+.hidden{display:none!important}
 .tabs{display:flex;gap:6px;padding:5px;margin-bottom:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--card)}
 .tabs button{flex:1;border:0;border-radius:10px;padding:12px 8px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);background:transparent;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--gold-grad);color:#17120a}
@@ -270,6 +270,19 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var h = document.createElement('h3'); h.textContent = title; d.appendChild(h);
     c.appendChild(d); return d;
   }
+  /* Bouton WhatsApp (lien wa.me) : le client change seulement le numéro, le message pré-rempli est gardé. */
+  var WA = /^https:\/\/wa\.me\/(\d+)/;
+  function waDigits(v) {
+    var d = S(v).replace(/\D/g, '').replace(/^00/, '');
+    return /^0\d{9}$/.test(d) ? '212' + d.slice(1) : d;
+  }
+  function waField(container, path, url) {
+    field(container, path, 'Numéro WhatsApp', '+' + url.match(WA)[1]);
+    var inp = container.lastChild;
+    inp.type = 'tel'; inp.placeholder = '+212 6 XX XX XX XX'; inp.maxLength = 25;
+    inp.removeAttribute('data-url'); inp.setAttribute('data-wa', url);
+  }
+  function hasWaButton() { return (base.actions || []).some(function (a) { return a && WA.test(S(a.url)); }); }
   function urlEditable(v) { return !has(v) || vtUrlOk(S(v)); }
   function listItem(box, path, o, c, spec, title) {
     var d = item(box, title);
@@ -279,6 +292,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       if (!(k in o)) return;
       if (ctx.lang && (k === 'url' || k === 'copy')) return;   // liens : communs à toutes les langues
       if (k === 'url' && !urlEditable(o[k])) return;           // lien interne (catalogue PDF…) : non modifiable
+      if (k === 'url' && WA.test(S(c ? c[k] : o[k]))) { waField(d, path + '.url', S(c ? c[k] : o[k])); return; }
       field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 });
     });
     (spec.strings || []).forEach(function (k) {
@@ -338,7 +352,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     field(c, 'description', 'Description', cur.description);
     c = card('Coordonnées');
     field(c, 'phone', 'Téléphone', cur.phone); field(c, 'phone2', 'Deuxième téléphone', cur.phone2);
-    field(c, 'whatsapp', 'WhatsApp', cur.whatsapp);
+    // WhatsApp déjà présent en bouton : pas de deuxième champ, le numéro se change dans « Boutons et liens ».
+    if (has(base.whatsapp) || !hasWaButton()) field(c, 'whatsapp', 'WhatsApp', cur.whatsapp);
     if (has(base.whatsappMessage)) field(c, 'whatsappMessage', 'Message WhatsApp pré-rempli', cur.whatsappMessage);
     field(c, 'email', 'E-mail', cur.email); field(c, 'address', 'Adresse', cur.address);
     field(c, 'mapsUrl', 'Lien Google Maps', cur.mapsUrl); field(c, 'website', 'Site web', cur.website);
@@ -380,6 +395,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       var v = inp.value.trim(), lab = inp.getAttribute('data-label');
       if (inp.getAttribute('data-req') && !v && !bad) { bad = 'Ce texte ne peut pas être vide : « ' + lab + ' ».'; badInp = inp; }
       if (inp.getAttribute('data-url') && v && !vtUrlOk(v) && !bad) { bad = 'Le lien « ' + lab + ' » doit commencer par https://'; badInp = inp; }
+      if (inp.hasAttribute('data-wa')) {
+        var num = waDigits(v);
+        if ((num.length < 10 || num.length > 15) && !bad) { bad = 'Le numéro WhatsApp n’est pas correct (ex. +212 6 12 34 56 78).'; badInp = inp; }
+        v = inp.getAttribute('data-wa').replace(WA, 'https://wa.me/' + num);
+      }
       var parts = inp.getAttribute('data-path').split('.'), o = data;
       for (var i = 0; i < parts.length - 1; i++) {
         var k = parts[i];
