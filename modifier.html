@@ -94,7 +94,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
      Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
      jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
      vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
-  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
   var VT_LISTS = {
     actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
     badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
@@ -102,6 +102,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     steps: { keys: ['title', 'text'], req: ['title'] },
     companies: { keys: ['name', 'text', 'url'], req: ['name'], strings: ['tags'] },
     otherSocials: { keys: ['url'], req: [] },
+    fleet: { keys: ['label', 'sub'], req: ['label'] },          // textes seulement, la photo ne change pas
     chipGroups: { keys: ['title'], req: [], strings: ['items'] },
     badgeGroups: { keys: ['title'], req: [], sub: { badges: { keys: ['label', 'sub', 'url'], req: ['label'] } } }
   };
@@ -136,7 +137,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   }
   /* --- Versions traduites (i18n : arabe, anglais) : mêmes règles, textes seulement ---
      Téléphones, WhatsApp, e-mail, localisation, réseaux et liens sont communs à toutes les langues. */
-  var VT_TR = ['firstName', 'lastName', 'profession', 'company', 'description', 'address', 'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_TR = ['firstName', 'lastName', 'profession', 'company', 'description', 'address', 'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
   function vtNoBidi(v) { return String(v).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ''); }
   // En arabe, isole les numéros, heures et @identifiants pour qu'ils ne s'affichent jamais à l'envers.
   function vtBidi(v) {
@@ -167,7 +168,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       VT_TR.forEach(function (k) {
         if (!(k in o)) return;
         var v = vtStr(e[k], k === 'description' ? 1500 : 500);
-        if (v === null || (!v && o[k] && k !== 'lastName' && k !== 'address' && k !== 'whatsappMessage')) return;
+        if (v === null || (!v && o[k] && k !== 'lastName' && k !== 'address' && k !== 'whatsappMessage' && k !== 'badgesIntro')) return;
         t[k] = vtTrDeep(o[k], v, l === 'ar' && k !== 'whatsappMessage');
       });
       Object.keys(VT_LISTS).forEach(function (k) {
@@ -240,7 +241,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   /* ---------- Construction du formulaire (seulement ce que la carte contient déjà) ---------- */
   var LABELS = { label: 'Texte', sub: 'Sous-titre', url: 'Lien', copy: 'Texte copié', days: 'Jours', time: 'Heures', note: 'Remarque',
     title: 'Titre', text: 'Texte', name: 'Nom', role: 'Fonction', whatsapp: 'WhatsApp', subtitle: 'Sous-titre', message: 'Message WhatsApp pré-rempli' };
-  var LONG = { description: 1, text: 1, message: 1, whatsappMessage: 1 };
+  var LONG = { description: 1, text: 1, message: 1, whatsappMessage: 1, badgesIntro: 1 };
   function field(container, path, label, value, opts) {
     opts = opts || {};
     path = ctx.pre + path;
@@ -251,7 +252,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var inp = document.createElement(LONG[key] ? 'textarea' : 'input');
     inp.id = id; inp.value = S(value); inp.setAttribute('data-path', path); inp.setAttribute('data-label', label + (ctx.lang ? ' (' + (LANG_FR[ctx.lang] || ctx.lang) + ')' : ''));
     if (ctx.lang === 'ar') { inp.dir = 'rtl'; inp.lang = 'ar'; }
-    inp.maxLength = key === 'description' ? 1500 : (LONG[key] ? 600 : (opts.max || 300));
+    inp.maxLength = key === 'description' ? 1500 : (LONG[key] ? (key === 'text' ? 600 : key === 'message' ? 300 : 500) : (opts.max || 300));
     var isInput = inp.tagName === 'INPUT';
     if (VT_URLS.indexOf(key) >= 0) { if (isInput) inp.type = 'url'; inp.placeholder = 'https://…'; inp.setAttribute('data-url', '1'); }
     if (isInput && /^(phone2?|whatsapp)$/.test(key)) inp.type = 'tel';
@@ -309,8 +310,9 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var arr = src[k];
     if (!Array.isArray(arr) || !arr.length) return;
     if (ctx.lang && k === 'otherSocials') return;
-    var c = card(title, 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer, écrivez à VisiTap.');
+    var c = card(title, 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer' + (k === 'fleet' ? ', ou changer une photo' : '') + ', écrivez à VisiTap.');
     if (titleKey && has(src[titleKey])) field(c, titleKey, 'Titre de la section', val[titleKey], { req: 1 });
+    if (k === 'badges' && has(src.badgesIntro)) field(c, 'badgesIntro', 'Texte de présentation', val.badgesIntro);
     arr.forEach(function (o, i) {
       var t = typeof o === 'string' ? o : S(o && (o.label || o.title || o.name || o.days));
       listItem(c, k + '.' + i, o, val[k][i], VT_LISTS[k], (i + 1) + '. ' + vtNoBidi(t));
@@ -330,10 +332,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var o = base.i18n[lang], v = cur.i18n[lang];
     panel(lang);
     var c = card('Textes ' + (LANG_FR[lang] || lang), 'Les numéros, la localisation, les réseaux sociaux et les liens sont communs à toutes les langues : modifiez-les dans « ' + (LANG_NAMES[base.lang || 'fr'] || 'Français') + ' ».');
-    [['firstName', 'Prénom'], ['lastName', 'Nom'], ['profession', 'Métier / fonction'], ['company', 'Entreprise'], ['description', 'Description'], ['address', 'Adresse'], ['whatsappMessage', 'Message WhatsApp pré-rempli']]
+    [['firstName', 'Prénom'], ['lastName', 'Nom'], ['profession', 'Métier / fonction'], ['company', 'Entreprise'], ['description', 'Description'], ['address', 'Adresse'], ['whatsappLabel', 'Texte du bouton WhatsApp'], ['whatsappSubtitle', 'Sous-titre du bouton WhatsApp'], ['whatsappMessage', 'Message WhatsApp pré-rempli']]
       .forEach(function (f) { if (has(o[f[0]])) field(c, f[0], f[1], v[f[0]], { req: /^(firstName|profession|company|description)$/.test(f[0]) }); });
     listCard('actions', 'Boutons', 'servicesTitle', o, v);
     listCard('badges', 'Services', 'badgesTitle', o, v);
+    listCard('fleet', 'Véhicules', 'fleetTitle', o, v);
     listCard('badgeGroups', 'Services (par catégorie)', '', o, v);
     listCard('chipGroups', 'Spécialités', '', o, v);
     listCard('hours', 'Horaires', '', o, v);
@@ -354,6 +357,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     field(c, 'phone', 'Téléphone', cur.phone); field(c, 'phone2', 'Deuxième téléphone', cur.phone2);
     // WhatsApp déjà présent en bouton : pas de deuxième champ, le numéro se change dans « Boutons et liens ».
     if (has(base.whatsapp) || !hasWaButton()) field(c, 'whatsapp', 'WhatsApp', cur.whatsapp);
+    if (has(base.whatsappLabel)) field(c, 'whatsappLabel', 'Texte du bouton WhatsApp', cur.whatsappLabel);
+    if (has(base.whatsappSubtitle)) field(c, 'whatsappSubtitle', 'Sous-titre du bouton WhatsApp', cur.whatsappSubtitle);
     if (has(base.whatsappMessage)) field(c, 'whatsappMessage', 'Message WhatsApp pré-rempli', cur.whatsappMessage);
     field(c, 'email', 'E-mail', cur.email); field(c, 'address', 'Adresse', cur.address);
     field(c, 'mapsUrl', 'Lien Google Maps', cur.mapsUrl); field(c, 'website', 'Site web', cur.website);
@@ -366,6 +371,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     }
     listCard('actions', 'Boutons et liens', 'servicesTitle');
     listCard('badges', 'Services', 'badgesTitle');
+    listCard('fleet', 'Véhicules', 'fleetTitle');
     listCard('badgeGroups', 'Services (par catégorie)');
     listCard('chipGroups', 'Spécialités');
     listCard('hours', 'Horaires');

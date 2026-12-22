@@ -1527,7 +1527,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
      Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
      jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
      vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
-  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
   var VT_LISTS = {
     actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
     badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
@@ -1535,6 +1535,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     steps: { keys: ['title', 'text'], req: ['title'] },
     companies: { keys: ['name', 'text', 'url'], req: ['name'], strings: ['tags'] },
     otherSocials: { keys: ['url'], req: [] },
+    fleet: { keys: ['label', 'sub'], req: ['label'] },          // textes seulement, la photo ne change pas
     chipGroups: { keys: ['title'], req: [], strings: ['items'] },
     badgeGroups: { keys: ['title'], req: [], sub: { badges: { keys: ['label', 'sub', 'url'], req: ['label'] } } }
   };
@@ -1569,7 +1570,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
   }
   /* --- Versions traduites (i18n : arabe, anglais) : mêmes règles, textes seulement ---
      Téléphones, WhatsApp, e-mail, localisation, réseaux et liens sont communs à toutes les langues. */
-  var VT_TR = ['firstName', 'lastName', 'profession', 'company', 'description', 'address', 'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  var VT_TR = ['firstName', 'lastName', 'profession', 'company', 'description', 'address', 'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
   function vtNoBidi(v) { return String(v).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ''); }
   // En arabe, isole les numéros, heures et @identifiants pour qu'ils ne s'affichent jamais à l'envers.
   function vtBidi(v) {
@@ -1600,7 +1601,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       VT_TR.forEach(function (k) {
         if (!(k in o)) return;
         var v = vtStr(e[k], k === 'description' ? 1500 : 500);
-        if (v === null || (!v && o[k] && k !== 'lastName' && k !== 'address' && k !== 'whatsappMessage')) return;
+        if (v === null || (!v && o[k] && k !== 'lastName' && k !== 'address' && k !== 'whatsappMessage' && k !== 'badgesIntro')) return;
         t[k] = vtTrDeep(o[k], v, l === 'ar' && k !== 'whatsappMessage');
       });
       Object.keys(VT_LISTS).forEach(function (k) {

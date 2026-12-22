@@ -1773,6 +1773,7 @@ const PROFILES = [
     otherSocials: [],
     theme: "nuit",
 
+    editable: true,                     // espace de modification (/modifier) — ouvert le 22 déc. 2026
     lang: "fr",
     i18n: {
       en: {

@@ -16,7 +16,8 @@
 const SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2',
   'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl',
   'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube',
-  'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle',
+  'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
 const LISTS = {
   actions: ['label', 'sub', 'url', 'copy'],
   badges: ['label', 'sub', 'url'],
@@ -24,12 +25,14 @@ const LISTS = {
   steps: ['title', 'text'],
   companies: ['name', 'text', 'url', 'tags'],
   otherSocials: ['url'],
+  fleet: ['label', 'sub'],
   chipGroups: ['title', 'items'],
   badgeGroups: ['title', 'badges']
 };
 // Versions traduites (i18n) : textes seulement, jamais les liens ni les numéros.
 const TR_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'address',
-  'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle'];
+  'whatsappMessage', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle',
+  'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
 const TR_LANGS = ['fr', 'ar', 'en'];
 const SUB_KEYS = { tags: 'strings', items: 'strings', badges: ['label', 'sub', 'url'] };
 const URL_KEYS = ['url', 'mapsUrl', 'website', 'appointmentUrl', 'googleReviewsUrl'];
