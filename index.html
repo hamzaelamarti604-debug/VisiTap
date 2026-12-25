@@ -685,6 +685,25 @@ html[dir="rtl"] .hours .ht{text-align:left}
     var msg = str(p.whatsappMessage);
     return 'https://wa.me/' + d + (msg ? '?text=' + encodeURIComponent(msg) : '');
   }
+  /* « Quand on touche la carte » (tapTarget) : la carte (NFC et QR) peut ouvrir directement
+     Instagram, l'avis Google, WhatsApp… au lieu du profil. « profile » ou vide = le profil.
+     Pour voir quand même le profil : ajouter ?profil à l'adresse. */
+  var TAP_TARGETS = ['profile', 'instagram', 'tiktok', 'facebook', 'youtube', 'googleReviews', 'whatsapp', 'website'];
+  function tapUrl(p) {
+    var k = str(p.tapTarget);
+    if (!k || k === 'profile' || TAP_TARGETS.indexOf(k) < 0) return '';
+    try { if (new URLSearchParams(location.search).has('profil')) return ''; } catch (e) { return ''; }
+    if (k === 'googleReviews') return /^https:/i.test(safeUrl(p.googleReviewsUrl)) ? safeUrl(p.googleReviewsUrl) : '';
+    if (k === 'whatsapp') return waHref(p);
+    if (k === 'website') return /^https?:/i.test(safeUrl(p.website)) ? safeUrl(p.website) : '';
+    for (var i = 0; i < SOCIALS.length; i++) if (SOCIALS[i][0] === k) return socialUrl(p[k], SOCIALS[i][2]);
+    return '';
+  }
+  function tapGo(p) {
+    var u = tapUrl(p);
+    if (!u) return false;
+    try { location.replace(u); return true; } catch (e) { return false; }
+  }
   function mapHref(p) {
     return safeUrl(p.mapsUrl) || (str(p.address) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(str(p.address)) : '');
   }
@@ -1516,6 +1535,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     }
     if (index[slug]) {
       if (index[slug].editable === true && brand.editsEnabled !== false) return loadEdits(index[slug], slug);
+      tapGo(index[slug]);
       renderLocalized(index[slug], slug);
     }
     else renderNotFound();
@@ -1527,7 +1547,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
      Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
      jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
      vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
-  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle', 'tapTarget'];
   var VT_LISTS = {
     actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
     badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
@@ -1630,6 +1650,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       var v = vtStr(d[k], k === 'description' ? 1500 : 500);
       if (v === null) return;
       if ((k === 'firstName' || k === 'company') && !v && p[k]) return; // le nom ne peut pas être vidé
+      if (k === 'tapTarget' && ['', 'profile', 'instagram', 'tiktok', 'facebook', 'youtube', 'googleReviews', 'whatsapp', 'website'].indexOf(v) < 0) return;
       q[k] = vtVal(k, p[k], v, false);
     });
     Object.keys(VT_LISTS).forEach(function (k) {
@@ -1653,6 +1674,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       if (done) return; done = true;
       var q = p;
       try { q = vtApply(p, data); } catch (e) { console.error('[VisiTap] modifications ignorées', e); q = p; }
+      try { tapGo(q); } catch (e3) { /* on affiche le profil */ }
       try { renderLocalized(q, slug); } catch (e2) { console.error('[VisiTap]', e2); renderLocalized(p, slug); }
     }
     if (location.protocol === 'file:' || !window.fetch) return show(null);

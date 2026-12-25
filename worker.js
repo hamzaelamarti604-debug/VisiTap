@@ -17,7 +17,7 @@ const SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description',
   'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl',
   'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube',
   'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle',
-  'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
+  'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle', 'tapTarget'];
 const LISTS = {
   actions: ['label', 'sub', 'url', 'copy'],
   badges: ['label', 'sub', 'url'],
@@ -72,6 +72,7 @@ function text(v, key, max) {
   v = v.replace(/\r\n/g, '\n').trim();
   if (v.length > max) throw new Invalid('Texte trop long (' + max + ' caractères maximum).');
   if (v && URL_KEYS.includes(key) && !/^(https:\/\/|tel:|mailto:)/i.test(v)) throw new Invalid('Un lien doit commencer par https://');
+  if (key === 'tapTarget' && !['', 'profile', 'instagram', 'tiktok', 'facebook', 'youtube', 'googleReviews', 'whatsapp', 'website'].includes(v)) throw new Invalid('Choix invalide.');
   if (v && key === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Invalid('Adresse e-mail invalide.');
   return v;
 }

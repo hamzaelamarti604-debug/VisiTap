@@ -30,8 +30,8 @@ body{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,rgba(201,1
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-bottom:16px}
 h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 14px;color:var(--text)}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
-input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0b0b0d;border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;outline:none}
-input:focus,textarea:focus{border-color:var(--gold)}
+select,input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0b0b0d;border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
 textarea{min-height:120px;resize:vertical;line-height:1.45}
 .hint{font-size:12px;color:var(--faint);margin-top:5px}
 .code{text-transform:uppercase;letter-spacing:2px;text-align:center;font-size:20px;font-weight:700}
@@ -94,7 +94,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
      Le client ne modifie que ce qui existe déjà : jamais d'ajout ni de suppression d'éléments,
      jamais de photo, d'icône, de thème, de slug ni de mise en forme du nom. Un texte principal
      vidé garde sa valeur d'origine. Un lien n'est modifiable que s'il est déjà https/tel/mailto. */
-  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle'];
+  var VT_SIMPLE = ['firstName', 'lastName', 'profession', 'company', 'description', 'phone', 'phone2', 'whatsapp', 'whatsappMessage', 'email', 'address', 'mapsUrl', 'website', 'appointmentUrl', 'appointmentLabel', 'googleReviewsUrl', 'instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'x', 'snapchat', 'pinterest', 'servicesTitle', 'badgesTitle', 'stepsTitle', 'companiesTitle', 'whatsappLabel', 'whatsappSubtitle', 'badgesIntro', 'fleetTitle', 'tapTarget'];
   var VT_LISTS = {
     actions: { keys: ['label', 'sub', 'url', 'copy'], req: ['label'] },
     badges: { keys: ['label', 'sub', 'url'], req: ['label'] },
@@ -197,6 +197,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       var v = vtStr(d[k], k === 'description' ? 1500 : 500);
       if (v === null) return;
       if ((k === 'firstName' || k === 'company') && !v && p[k]) return; // le nom ne peut pas être vidé
+      if (k === 'tapTarget' && ['', 'profile', 'instagram', 'tiktok', 'facebook', 'youtube', 'googleReviews', 'whatsapp', 'website'].indexOf(v) < 0) return;
       q[k] = vtVal(k, p[k], v, false);
     });
     Object.keys(VT_LISTS).forEach(function (k) {
@@ -343,12 +344,34 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     listCard('steps', 'Étapes', 'stepsTitle', o, v);
     listCard('companies', 'Entreprises', 'companiesTitle', o, v);
   }
+  /* « Quand on touche votre carte » : seulement les choix qui existent déjà sur la carte. */
+  function tapCard() {
+    var ch = [['profile', 'Mon profil VisiTap (conseillé)']];
+    function add(k, label, ok) { if (ok) ch.push([k, label]); }
+    add('instagram', 'Mon Instagram', has(cur.instagram));
+    add('tiktok', 'Mon TikTok', has(cur.tiktok));
+    add('facebook', 'Ma page Facebook', has(cur.facebook));
+    add('youtube', 'Ma chaîne YouTube', has(cur.youtube));
+    add('googleReviews', 'Ma page d’avis Google', /^https:/i.test(S(cur.googleReviewsUrl)));
+    add('whatsapp', 'Mon WhatsApp', has(cur.whatsapp));
+    add('website', 'Mon site web', /^https:/i.test(S(cur.website)));
+    var now = S(cur.tapTarget) || 'profile';
+    if (ch.length < 2 && now === 'profile') return;
+    var c = card('Quand on touche votre carte', 'Choisissez ce qui s’ouvre quand quelqu’un touche votre carte ou scanne son QR code. Vous pouvez changer à tout moment : la carte elle-même ne change pas.');
+    var l = document.createElement('label'); l.htmlFor = 'f_tapTarget'; l.textContent = 'La carte ouvre :';
+    var s = document.createElement('select'); s.id = 'f_tapTarget'; s.setAttribute('data-path', 'tapTarget'); s.setAttribute('data-label', 'Quand on touche votre carte');
+    if (!ch.some(function (o) { return o[0] === now; })) ch.push([now, 'Choix actuel']);
+    ch.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === now) op.selected = true; s.appendChild(op); });
+    var n = document.createElement('p'); n.className = 'note'; n.style.marginTop = '10px'; n.textContent = 'Pour voir votre profil même quand un autre choix est actif : ajoutez ?profil à la fin de son adresse.';
+    c.appendChild(l); c.appendChild(s); c.appendChild(n);
+  }
   function build(data) {
     cur = vtApply(base, data);
     $('sections').innerHTML = ''; $('tabs').innerHTML = '';
     var langs = vtLangs(base);
     panel('');
     if (langs.length) card('Textes ' + (LANG_FR[base.lang || 'fr'] || ''), 'Votre carte existe en plusieurs langues. Si vous changez un texte ici, pensez à le changer aussi dans l’autre langue.');
+    tapCard();
     var c = card('Identité');
     field(c, 'firstName', 'Prénom', cur.firstName); field(c, 'lastName', 'Nom', cur.lastName);
     field(c, 'profession', 'Métier / fonction', cur.profession); field(c, 'company', 'Entreprise', cur.company);
