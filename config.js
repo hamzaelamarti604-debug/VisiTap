@@ -913,6 +913,7 @@ const PROFILES = [
 
     instagram: "mouhibibrahim04", facebook: "https://www.facebook.com/share/1Dd95ZDous/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
     otherSocials: [],
+    editable: true,                     // espace de modification (/modifier) — ouvert le 25 déc. 2026
     theme: "noir"
   },
 
