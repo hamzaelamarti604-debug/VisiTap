@@ -1901,6 +1901,45 @@ const PROFILES = [
   },
 
   {
+    // MAZOUZE DÉCOR — aluminium, verre & miroir, MDF & bois — vraie carte client, ne pas supprimer
+    slug: "mazouze-decor",
+    firstName: "Mazouze Décor",
+    lastName: "",
+    profession: "Aluminium · Verre · Bois",
+    company: "L'esthétique et la durabilité pour votre intérieur",
+    photo: "/photos/mazouze-decor.jpg",
+    description: "Mazouze Décor réalise vos travaux d'aménagement intérieur : menuiserie aluminium, verre et miroirs, MDF et bois. Qualité et élégance, partout au Maroc.",
+
+    phone: "+212 6 75 57 36 60",
+    email: "",
+    address: "Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212675573660",
+    whatsappLabel: "Demander un devis sur WhatsApp",
+    whatsappSubtitle: "Envoyez-nous votre projet et vos mesures",
+    whatsappMessage: "Bonjour Mazouze Décor, je voudrais un devis pour : ",
+    servicesTitle: "Votre projet",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+
+    badgesTitle: "Nos métiers",
+    badges: [
+      { label: "Aluminium sur mesure", sub: "portes, fenêtres, cloisons", icon: "home" },
+      { label: "Verre & Miroir", sub: "miroirs, parois, vitrages", icon: "sparkle" },
+      { label: "MDF & Bois", sub: "placards, cuisines, habillages", icon: "star" }
+    ],
+    chipGroups: [
+      { title: "Partout au Maroc", items: ["El Jadida", "Casablanca", "Rabat", "Zemamra", "Rahma"] },
+      { title: "Pourquoi nous choisir", items: ["Travail sur mesure", "Finitions soignées", "Matériaux durables", "Devis sur demande"] }
+    ],
+
+    instagram: "mazouze_decor", facebook: "https://www.facebook.com/share/19zJPnrF2m/", tiktok: "rodewan_el", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
