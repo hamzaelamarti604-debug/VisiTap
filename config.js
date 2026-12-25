@@ -2545,10 +2545,6 @@ const PROFILES = [
     saveSubtitle: "Enregistrer Maître Rmidi dans votre téléphone",
     website: "",
 
-    stepsTitle: "Domaines d'intervention",
-    stepsStyle: "dash",
-    steps: ["Rédaction des plaintes", "Médiation sociale", "Consultation juridique"],
-
     badgesTitle: "En bref",
     badges: [
       { label: "Diplôme universitaire", sub: "technicien spécialisé", icon: "grad" },
@@ -2557,7 +2553,7 @@ const PROFILES = [
       { label: "Confidentialité", sub: "secret professionnel", icon: "shield" }
     ],
     chipGroups: [
-      { title: "Domaines", items: ["Droit de la famille", "Droit administratif", "Marchés publics", "Civil & commercial", "Sociétés", "Immobilier", "Pénal", "Délits"] }
+      { title: "Domaines", items: ["Rédaction des plaintes", "Médiation sociale", "Consultation juridique", "Droit de la famille", "Droit administratif", "Marchés publics", "Civil & commercial", "Sociétés", "Immobilier", "Pénal", "Délits"] }
     ],
 
     instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
@@ -2579,8 +2575,6 @@ const PROFILES = [
         whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخالف بخصوص: ",
         servicesTitle: "تواصل",
         saveSubtitle: "حفظ الأستاذ الرميدي في هاتفك",
-        stepsTitle: "مجالات التدخل",
-        steps: ["تحرير الشكايات", "الوساطة الاجتماعية", "الاستشارة القانونية"],
         badgesTitle: "باختصار",
         badges: [
           { label: "شهادة جامعية", sub: "تقني متخصص", icon: "grad" },
@@ -2589,7 +2583,7 @@ const PROFILES = [
           { label: "السرية", sub: "السر المهني", icon: "shield" }
         ],
         chipGroups: [
-          { title: "المجالات", items: ["قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
+          { title: "مجالات التدخل", items: ["تحرير الشكايات", "الوساطة الاجتماعية", "الاستشارة القانونية", "قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
         ]
       }
     }
