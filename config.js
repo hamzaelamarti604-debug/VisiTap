@@ -2524,13 +2524,13 @@ const PROFILES = [
   {
     // DR. JALAL ACHRAF BOUKHALF (Rabat) — profil personnel, bilingue FR / AR — vraie carte client, ne pas supprimer
     slug: "jalal-achraf-boukhalf",
-    firstName: "Bureau Dr. Jalal Achraf",
-    lastName: "Boukhalf",
+    firstName: "Rachid",
+    lastName: "Rmidi",
     nameAr: "رشيد الرميدي",
-    profession: "Avocat · Docteur en droit",
-    company: "Avocat au Barreau de Rabat",
+    profession: "",
+    company: "",
     photo: "/photos/jalal-achraf-boukhalf.jpg",
-    description: "Avocat au Barreau de Rabat et docteur en droit, Maître Jalal Achraf Boukhalf exerce depuis plus de 16 ans. Il conseille et défend particuliers, entreprises et administrations devant toutes les juridictions du Maroc.",
+    description: "Maître Rachid Rmidi est titulaire d'un diplôme d'infirmier auxiliaire et membre du Croissant-Rouge marocain, comité de la préfecture de Salé. Il a exercé plusieurs métiers, notamment celui de journaliste professionnel, et travaille aujourd'hui comme clerc chargé des procédures.",
 
     phone: "+212 6 61 07 76 71",
     email: "rachidlhaj092@gmail.com",
@@ -2542,21 +2542,18 @@ const PROFILES = [
     whatsappSubtitle: "Via le secrétariat du cabinet",
     whatsappMessage: "Bonjour, je souhaite prendre rendez-vous avec Maître Boukhalf au sujet de : ",
     servicesTitle: "Contact",
-    actions: [
-      { label: "Le cabinet", sub: "Domaines d'intervention et contacts", url: "/cabinet-boukhalf", icon: "briefcase" }
-    ],
-    saveSubtitle: "Enregistrer Maître Boukhalf dans votre téléphone",
+    saveSubtitle: "Enregistrer Maître Rmidi dans votre téléphone",
     website: "",
 
     badgesTitle: "En bref",
     badges: [
-      { label: "Docteur en droit", sub: "titre universitaire", icon: "grad" },
-      { label: "Barreau de Rabat", sub: "avocat inscrit", icon: "scale" },
-      { label: "+16 ans", sub: "de pratique du droit", icon: "trophy" },
+      { label: "Diplôme universitaire", sub: "technicien spécialisé", icon: "grad" },
+      { label: "Croissant-Rouge", sub: "membre inscrit", icon: "heart" },
+      { label: "+18 ans", sub: "d'expérience sur le terrain", icon: "trophy" },
       { label: "Confidentialité", sub: "secret professionnel", icon: "shield" }
     ],
     chipGroups: [
-      { title: "Domaines", items: ["Droit de la famille", "Droit administratif", "Marchés publics", "Civil & commercial", "Sociétés", "Immobilier", "Pénal", "Délits"] }
+      { title: "Domaines", items: ["Rédaction des plaintes", "Médiation sociale", "Consultation juridique", "Droit de la famille", "Droit administratif", "Marchés publics", "Civil & commercial", "Sociétés", "Immobilier", "Pénal", "Délits"] }
     ],
 
     instagram: "", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
@@ -2568,28 +2565,25 @@ const PROFILES = [
       ar: {
         firstName: "رشيد",
         lastName: "الرميدي",
-        nameAr: "Bureau Dr. Jalal Achraf Boukhalf",
-        profession: "محام · دكتور في القانون",
-        company: "محام بهيئة الرباط",
-        description: "الأستاذ جلال أشرف بوخالف، محام بهيئة الرباط ودكتور في القانون، يمارس المهنة منذ أكثر من ستة عشر سنة. يقدم الاستشارة والدفاع للأشخاص والشركات والإدارات أمام جميع المحاكم المغربية.",
+        nameAr: "Rachid Rmidi",
+        profession: "",
+        company: "",
+        description: "الأستاذ رشيد الرميدي، حاصل على شهادة ممرض مساعد، عضو الهلال الأحمر المغربي لجنة عمالة سلا. اشتغل في مجموعة من الأعمال منها صحافي محترف، وهو الآن يشتغل كاتب الإجراءات.",
         address: "الرباط، المغرب",
         whatsappLabel: "حجز موعد",
         whatsappSubtitle: "عبر كتابة المكتب",
         whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخالف بخصوص: ",
         servicesTitle: "تواصل",
-        actions: [
-          { label: "المكتب", sub: "التخصصات ومعلومات الاتصال", url: "/cabinet-boukhalf", icon: "briefcase" }
-        ],
-        saveSubtitle: "حفظ الأستاذ بوخالف في هاتفك",
+        saveSubtitle: "حفظ الأستاذ الرميدي في هاتفك",
         badgesTitle: "باختصار",
         badges: [
-          { label: "دكتور في القانون", sub: "شهادة جامعية", icon: "grad" },
-          { label: "هيئة الرباط", sub: "محام مسجل", icon: "scale" },
-          { label: "أكثر من 16 سنة", sub: "من الممارسة القانونية", icon: "trophy" },
+          { label: "شهادة جامعية", sub: "تقني متخصص", icon: "grad" },
+          { label: "الهلال الأحمر", sub: "عضو مسجل", icon: "heart" },
+          { label: "أكثر من 18 سنة", sub: "من الممارسة الميدانية", icon: "trophy" },
           { label: "السرية", sub: "السر المهني", icon: "shield" }
         ],
         chipGroups: [
-          { title: "مجالات التدخل", items: ["قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
+          { title: "مجالات التدخل", items: ["تحرير الشكايات", "الوساطة الاجتماعية", "الاستشارة القانونية", "قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
         ]
       }
     }
