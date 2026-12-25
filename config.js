@@ -2524,9 +2524,9 @@ const PROFILES = [
   {
     // DR. JALAL ACHRAF BOUKHALF (Rabat) — profil personnel, bilingue FR / AR — vraie carte client, ne pas supprimer
     slug: "jalal-achraf-boukhalf",
-    firstName: "Rachid",
+    firstName: "Maître Rachid",
     lastName: "Rmidi",
-    nameAr: "رشيد الرميدي",
+    nameAr: "الأستاذ رشيد الرميدي",
     profession: "",
     company: "",
     photo: "/photos/jalal-achraf-boukhalf.jpg",
@@ -2567,9 +2567,9 @@ const PROFILES = [
     lang: "fr",
     i18n: {
       ar: {
-        firstName: "رشيد",
+        firstName: "الأستاذ رشيد",
         lastName: "الرميدي",
-        nameAr: "Rachid Rmidi",
+        nameAr: "Maître Rachid Rmidi",
         profession: "",
         company: "",
         description: "الأستاذ رشيد الرميدي، حاصل على شهادة ممرض مساعد، عضو الهلال الأحمر المغربي لجنة عمالة سلا. اشتغل في مجموعة من الأعمال منها صحافي محترف، وهو الآن يشتغل كاتب الإجراءات.",
