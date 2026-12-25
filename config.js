@@ -1857,6 +1857,49 @@ const PROFILES = [
   },
 
   {
+    // GOÛT DE PARFUM (Slimane Alaoui, Casablanca) — parfums authentiques & décantes 10 ml — vraie carte client, ne pas supprimer
+    slug: "gout-de-parfum",
+    firstName: "Goût de Parfum",
+    lastName: "",
+    profession: "Parfums authentiques · Décantes 10 ml",
+    company: "Slimane Alaoui · Casablanca",
+    photo: "/photos/gout-de-parfum.jpg",
+    description: "« Le parfum est le souvenir de l'âme. »\nDes produits authentiques, des parfums originaux.\nNos décantes 10 ml vous permettent de tester un parfum avant d'acheter le grand flacon.",
+
+    phone: "+212 7 77 54 60 36",
+    email: "",
+    address: "Casablanca, Maroc",
+    mapsUrl: "",
+
+    whatsapp: "+212777546036",
+    whatsappLabel: "Commander sur WhatsApp",
+    whatsappSubtitle: "Parfum, décante ou coffret cadeau",
+    whatsappMessage: "Bonjour Goût de Parfum, je voudrais commander : ",
+    servicesTitle: "Commander",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Notre boutique en ligne", sub: "goutdeparfum.com", url: "https://goutdeparfum.com", icon: "globe" },
+      { label: "Instagram", sub: "gout_de_parfum · nouveautés et avis clients", url: "https://www.instagram.com/gout_de_parfum", icon: "instagram" }
+    ],
+
+    badgesTitle: "Pourquoi Goût de Parfum",
+    badges: [
+      { label: "100 % authentiques", sub: "des parfums originaux", icon: "shield" },
+      { label: "Décantes 10 ml", sub: "testez avant le grand flacon", icon: "sparkle" },
+      { label: "Idées cadeaux", sub: "coffrets et sélections", icon: "heart" },
+      { label: "Conseils personnalisés", sub: "trouvez votre signature", icon: "star" }
+    ],
+    chipGroups: [
+      { title: "Notre univers", items: ["Parfums originaux", "Décantes 10 ml", "Coffrets cadeaux", "Collections", "Avis clients"] }
+    ],
+
+    instagram: "gout_de_parfum", facebook: "", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "noir"
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
