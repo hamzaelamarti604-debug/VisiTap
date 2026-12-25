@@ -402,6 +402,7 @@ dialog.team .card{text-align:left}
 .steps li + li{border-top:1px solid var(--line)}
 .steps li.rich{align-items:flex-start}.steps li.rich .sn{margin-top:1px}
 .steps .st{display:flex;flex-direction:column;gap:3px}.steps .st b{font-weight:600;font-size:15px}.steps .st small{font-size:13px;line-height:1.45;color:var(--muted)}
+.steps .sd{flex:none;width:12px;text-align:center;font-weight:700;font-size:16px;line-height:1;color:var(--gold)}
 .steps .sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:13.5px;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--on-gold);background:var(--gold-grad)}
 .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .badge{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--ink-rgb),.045),rgba(var(--ink-rgb),.018));font-size:13px;font-weight:600;line-height:1.3;color:var(--text)}
@@ -1202,14 +1203,14 @@ html[dir="rtl"] .hours .ht{text-align:left}
     });
     return n ? [box, n > 1 ? el('p', { class: 'ghint' }, T('Faites glisser pour voir plus →')) : null] : null;
   }
-  function stepsCard(steps) {
+  function stepsCard(steps, dash) {
     var list = Array.isArray(steps) ? steps : [], ol = el('ol', { class: 'steps' }), n = 0;
     list.forEach(function (s) {
       var o = s && typeof s === 'object', t = o ? str(s.title) : str(s);
       if (!t) return;
       n++;
       var body = o && str(s.text) ? el('span', { class: 'st' }, el('b', null, t), el('small', null, str(s.text))) : el('span', null, t);
-      ol.appendChild(el('li', o ? { class: 'rich' } : null, el('span', { class: 'sn', 'aria-hidden': 'true' }, String(n)), body));
+      ol.appendChild(el('li', o ? { class: 'rich' } : null, dash ? el('span', { class: 'sd', 'aria-hidden': 'true' }, '–') : el('span', { class: 'sn', 'aria-hidden': 'true' }, String(n)), body));
     });
     return n ? el('div', { class: 'card' }, ol) : null;
   }
@@ -1386,7 +1387,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     // galleryAtEnd: true -> la galerie s'affiche en bas, juste avant les réseaux
     var gsec = gb ? el('section', { 'aria-label': T('Galerie') }, stitle(str(p.galleryTitle) || T('Galerie')), gb) : null;
     if (gsec && !p.galleryAtEnd) IN(gsec);
-    var sc = stepsCard(p.steps);
+    var sc = stepsCard(p.steps, p.stepsStyle === 'dash');
     if (sc) IN(el('section', { 'aria-label': T('Étapes') }, stitle(str(p.stepsTitle) || T('Comment commander')), sc));
     var bg = badgesGrid(p.badges);
     // badgesIntro (facultatif) : petit texte affiché sous le titre des pastilles
