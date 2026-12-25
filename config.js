@@ -1862,7 +1862,7 @@ const PROFILES = [
     firstName: "Goût de Parfum",
     lastName: "",
     profession: "Parfums authentiques · Décantes 10 ml",
-    company: "Slimane Alaoui · Casablanca",
+    company: "Slimane El Alaoui · Head Manager",
     photo: "/photos/gout-de-parfum.jpg",
     description: "« Le parfum est le souvenir de l'âme. »\nDes produits authentiques, des parfums originaux.\nNos décantes 10 ml vous permettent de tester un parfum avant d'acheter le grand flacon.",
 
