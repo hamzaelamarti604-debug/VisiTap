@@ -2428,27 +2428,24 @@ const PROFILES = [
   {
     // CABINET DR. JALAL ACHRAF BOUKHALF (Rabat) — profil du cabinet, bilingue FR / AR — vraie carte client, ne pas supprimer
     slug: "cabinet-boukhalf",
-    firstName: "Cabinet",
+    firstName: "Dr. Jalal Achraf",
     lastName: "Boukhalf",
-    nameAr: "مكتب الأستاذ الدكتور جلال أشرف بوخالف",
+    nameAr: "الأستاذ الدكتور جلال أشرف بوخالف",
     profession: "Cabinet d'avocat · Conseil juridique",
     company: "Dr. Jalal Achraf Boukhalf · Avocat au Barreau de Rabat",
     photo: "/photos/cabinet-boukhalf.jpg",
     description: "Cabinet d'avocat et de conseil juridique à Rabat, inscrit au Barreau de Rabat. Plus de 16 ans de pratique du droit, avec un attachement particulier à la confidentialité et au professionnalisme.",
 
-    phone: "+212 6 61 07 76 71",
-    email: "rachidlhaj092@gmail.com",
+    phone: "+212 6 61 18 55 17",
+    email: "jalalbouka@gmail.com",
     address: "Rabat, Maroc",
     mapsUrl: "https://maps.app.goo.gl/ef9isBbCH9etFn3u7",
 
-    whatsapp: "+212719193666",
+    whatsapp: "+212661185517",
     whatsappLabel: "Prendre rendez-vous",
-    whatsappSubtitle: "Secrétariat du cabinet · WhatsApp",
+    whatsappSubtitle: "Sur WhatsApp",
     whatsappMessage: "Bonjour, je souhaite prendre rendez-vous avec Maître Boukhalf au sujet de : ",
     servicesTitle: "Contact",
-    actions: [
-      { label: "Rachid Rmidi", sub: "Secrétaire administratif · 0661 07 76 71", url: "tel:+212661077671", icon: "phone" }
-    ],
     saveSubtitle: "Enregistrer le cabinet dans votre téléphone",
     website: "",
 
@@ -2484,20 +2481,17 @@ const PROFILES = [
     lang: "fr",
     i18n: {
       ar: {
-        firstName: "مكتب",
-        lastName: "الأستاذ بوخالف",
-        nameAr: "Cabinet Dr. Jalal Achraf Boukhalf",
+        firstName: "الدكتور جلال أشرف",
+        lastName: "بوخالف",
+        nameAr: "Dr. Jalal Achraf Boukhalf",
         profession: "مكتب محاماة · استشارات قانونية",
         company: "الدكتور جلال أشرف بوخالف · محام بهيئة الرباط",
         description: "مكتب محاماة واستشارات قانونية بمدينة الرباط، ينتمي إلى هيئة المحامين بالرباط، ويتمتع بخبرة تزيد عن ستة عشر سنة في الممارسة القانونية مع التركيز على السرية والمهنية.",
         address: "الرباط، المغرب",
         whatsappLabel: "حجز موعد",
-        whatsappSubtitle: "كتابة المكتب · واتساب",
+        whatsappSubtitle: "عبر واتساب",
         whatsappMessage: "السلام عليكم، أود حجز موعد مع الأستاذ بوخالف بخصوص: ",
         servicesTitle: "تواصل معنا",
-        actions: [
-          { label: "رشيد الرميدي", sub: "كاتب إداري · ⁦0661 07 76 71⁩", url: "tel:+212661077671", icon: "phone" }
-        ],
         saveSubtitle: "حفظ المكتب في هاتفك",
         badgesTitle: "المكتب",
         badges: [
