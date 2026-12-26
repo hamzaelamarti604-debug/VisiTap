@@ -1940,7 +1940,7 @@ const PROFILES = [
       { label: "MDF & Bois", sub: "placards, cuisines, habillages", icon: "star" }
     ],
     chipGroups: [
-      { title: "Partout au Maroc", items: ["El Jadida", "Casablanca", "Rabat", "Zemamra", "Rahma"] },
+      { title: "Zone d'intervention", items: ["Partout au Maroc"] },
       { title: "Pourquoi nous choisir", items: ["Travail sur mesure", "Finitions soignées", "Matériaux durables", "Devis sur demande"] }
     ],
 
