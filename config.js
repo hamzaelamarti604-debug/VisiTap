@@ -1619,8 +1619,13 @@ const PROFILES = [
     ],
 
     galleryAtEnd: true,
-    galleryTitle: "Notre savoir-faire",
+    galleryTitle: "Nos créations & notre savoir-faire",
     gallery: [
+      { src: "/photos/bijouterie-sbaai/6.jpg", caption: "Collier de perles et pendentif doré" },
+      { src: "/photos/bijouterie-sbaai/7.jpg", caption: "Bracelet bleu et maillons dorés" },
+      { src: "/photos/bijouterie-sbaai/8.jpg", caption: "Collier de perles torsadé" },
+      { src: "/photos/bijouterie-sbaai/9.jpg", caption: "Collier de perles multicolores" },
+      { src: "/photos/bijouterie-sbaai/10.jpg", caption: "Parure perles et pierres vertes" },
       { src: "/photos/bijouterie-sbaai/5.jpg", caption: "Notre boutique à Kissariat El Mellah" },
       { src: "/photos/bijouterie-sbaai/3.jpg", caption: "Réparation d'une gourmette en or" },
       { src: "/photos/bijouterie-sbaai/2.jpg", caption: "Soudure d'une bague" },
@@ -1658,8 +1663,13 @@ const PROFILES = [
           { label: "إصلاح", sub: "جميع أنواع المجوهرات", icon: "tool" },
           { label: "ثقب الأذنين", sub: "وتشكيل العقيق", icon: "star" }
         ],
-        galleryTitle: "حرفتنا",
+        galleryTitle: "إبداعاتنا وحرفتنا",
         gallery: [
+          { src: "/photos/bijouterie-sbaai/6.jpg", caption: "قلادة لؤلؤ بقلادة ذهبية" },
+          { src: "/photos/bijouterie-sbaai/7.jpg", caption: "سوار أزرق بحلقات ذهبية" },
+          { src: "/photos/bijouterie-sbaai/8.jpg", caption: "قلادة لؤلؤ مجدولة" },
+          { src: "/photos/bijouterie-sbaai/9.jpg", caption: "قلادة بخرز ملون" },
+          { src: "/photos/bijouterie-sbaai/10.jpg", caption: "طقم لؤلؤ بأحجار خضراء" },
           { src: "/photos/bijouterie-sbaai/5.jpg", caption: "محلنا في قيسارية الملاح" },
           { src: "/photos/bijouterie-sbaai/3.jpg", caption: "إصلاح سلسلة ذهبية" },
           { src: "/photos/bijouterie-sbaai/2.jpg", caption: "لحام خاتم" },
