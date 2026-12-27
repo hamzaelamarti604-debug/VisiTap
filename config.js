@@ -1950,6 +1950,97 @@ const PROFILES = [
   },
 
   {
+    // BIJOUTERIE GOLD MARDY (Fès, Kissariat Al Manama, Monfleuri 1) — bijouterie or 18 carats (frère de Bijouterie Mardy), bilingue FR / AR — vraie carte client, ne pas supprimer
+    slug: "bijouterie-gold-mardy",
+    firstName: "Bijouterie Gold Mardy",
+    lastName: "",
+    nameAr: "مجوهرات مرضي",
+    profession: "Bijouterie · Or 18 carats",
+    company: "Kissariat Al Manama · Monfleuri 1, Fès",
+    photo: "/photos/bijouterie-gold-mardy.jpg",
+    description: "Bijoux en or 18 carats : or beldi et or romi, bagues, bracelets, chaînes, colliers et parures.\nDes produits garantis, un service après-vente et votre satisfaction avant tout.\nBienvenue à Kissariat Al Manama, Monfleuri 1, Fès.",
+
+    phone: "+212 6 66 38 20 05",
+    email: "",
+    address: "Kissariat Al Manama, local n° 167, Monfleuri 1 – Fès",
+    mapsUrl: "https://maps.app.goo.gl/5i8jmSyp9pMRePD3A",
+
+    whatsapp: "+212660159078",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappSubtitle: "Prix, modèles, disponibilité",
+    whatsappMessage: "Bonjour Bijouterie Gold Mardy, je voudrais des informations sur vos bijoux : ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Enregistrer le numéro dans votre téléphone",
+    website: "",
+    actions: [
+      { label: "Instagram", sub: "bijouterie_gold_mardy · nos nouveautés", url: "https://www.instagram.com/bijouterie_gold_mardy", icon: "instagram" },
+      { label: "TikTok", sub: "bijouterie_gold_m · nos vidéos", url: "https://www.tiktok.com/@bijouterie_gold_m", icon: "tiktok" }
+    ],
+    badgesTitle: "Notre bijouterie",
+    badges: [
+      { label: "Or 18 carats", sub: "uniquement de l'or 18 K", icon: "sparkle" },
+      { label: "Or beldi & or romi", sub: "traditionnel et moderne", icon: "star" },
+      { label: "Produits garantis", sub: "garantie sur nos bijoux", icon: "shield" },
+      { label: "Service après-vente", sub: "toujours à votre écoute", icon: "tool" }
+    ],
+    chipGroups: [
+      { title: "Votre satisfaction, notre priorité", items: ["Bagues", "Bracelets", "Chaînes & gourmettes", "Colliers & parures"] }
+    ],
+
+    galleryAtEnd: true,
+    galleryTitle: "Notre bijouterie en images",
+    gallery: [
+      { src: "/photos/bijouterie-gold-mardy/2.jpg", caption: "L'inauguration de la bijouterie" },
+      { src: "/photos/bijouterie-gold-mardy/1.jpg", caption: "Notre boutique à Kissariat Al Manama, Fès" },
+      { src: "/photos/bijouterie-gold-mardy/3.jpg", caption: "Notre vitrine" },
+      { src: "/photos/bijouterie-gold-mardy/4.jpg", caption: "L'intérieur de la boutique" }
+    ],
+
+    instagram: "bijouterie_gold_mardy", facebook: "", tiktok: "bijouterie_gold_m", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "",
+    otherSocials: [],
+    theme: "ivoire",
+
+    lang: "fr",
+    i18n: {
+      ar: {
+        firstName: "مجوهرات مرضي",
+        lastName: "",
+        nameAr: "Bijouterie Gold Mardy",
+        profession: "مجوهرات · ذهب عيار 18",
+        company: "قيسارية المنامة · مونفلوري 1، فاس",
+        description: "مجوهرات من الذهب عيار 18: الذهب البلدي والذهب الرومي، خواتم، دمالج، سلاسل، قلادات وأطقم.\nمنتجات مضمونة، خدمة ما بعد البيع، ورضاكم أولويتنا.\nمرحبا بكم في قيسارية المنامة، مونفلوري 1، فاس.",
+        address: "قيسارية المنامة، المحل رقم ⁦167⁩، مونفلوري 1 – فاس",
+        whatsappLabel: "راسلنا على واتساب",
+        whatsappSubtitle: "الأثمنة، الموديلات، التوفر",
+        whatsappMessage: "السلام عليكم، أريد معلومات عن المجوهرات: ",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        actions: [
+          { label: "إنستغرام", sub: "bijouterie_gold_mardy · جديدنا", url: "https://www.instagram.com/bijouterie_gold_mardy", icon: "instagram" },
+          { label: "تيك توك", sub: "bijouterie_gold_m · فيديوهاتنا", url: "https://www.tiktok.com/@bijouterie_gold_m", icon: "tiktok" }
+        ],
+        badgesTitle: "مجوهراتنا",
+        badges: [
+          { label: "ذهب عيار 18", sub: "الذهب عيار 18 فقط", icon: "sparkle" },
+          { label: "الذهب البلدي والرومي", sub: "تقليدي وعصري", icon: "star" },
+          { label: "منتجات مضمونة", sub: "ضمان على مجوهراتنا", icon: "shield" },
+          { label: "خدمة ما بعد البيع", sub: "دائما في خدمتكم", icon: "tool" }
+        ],
+        chipGroups: [
+          { title: "رضاكم أولويتنا", items: ["خواتم", "دمالج", "سلاسل", "قلادات وأطقم"] }
+        ],
+        galleryTitle: "مجوهراتنا بالصور",
+        gallery: [
+          { src: "/photos/bijouterie-gold-mardy/2.jpg", caption: "افتتاح المحل" },
+          { src: "/photos/bijouterie-gold-mardy/1.jpg", caption: "محلنا في قيسارية المنامة، فاس" },
+          { src: "/photos/bijouterie-gold-mardy/3.jpg", caption: "واجهة المحل" },
+          { src: "/photos/bijouterie-gold-mardy/4.jpg", caption: "داخل المحل" }
+        ]
+      }
+    }
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
