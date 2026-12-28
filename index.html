@@ -130,6 +130,22 @@ html[data-theme="robechic"]{
 }
 html[data-theme="robechic"] .grain{opacity:.035;mix-blend-mode:multiply}
 /* Bleu Systemair & blanc (clair) */
+html[data-theme="bawwabaty"]{
+  --bg:#f3f7fc; --bg-2:#e6eff9; --ink-rgb:8,52,98;
+  --text:#0c1f38; --muted:#4b5e78; --faint:#7d8ca2;
+  --gold-rgb:10,108,189; --gold:#0a6cbd; --gold-hi:#d3e6f8; --gold-lo:#08548f;
+  --gold-grad:linear-gradient(135deg,#2280cf 0%,#0a6cbd 55%,#08548f 100%); --on-gold:#ffffff;
+  --name-a:#08548f; --name-b:#0a6cbd; --glow2:rgba(245,110,20,.14);
+  --notch:#edf3fa; --dlg-top:#ffffff; --photo-a:#ffffff; --photo-b:#e3eef9; --photo-shadow:0 18px 36px -16px rgba(8,60,110,.35);
+  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 40px -28px rgba(8,60,110,.35);
+  color-scheme:light;
+}
+html[data-theme="bawwabaty"] .grain{opacity:.03;mix-blend-mode:multiply}
+html[data-theme="bawwabaty"] .role::before,html[data-theme="bawwabaty"] .role::after{background:linear-gradient(90deg,transparent,#f26a10);width:30px;height:2px}
+html[data-theme="bawwabaty"] .stitle i{background:#f26a10;opacity:1}
+html[data-theme="bawwabaty"] .badge .bi{color:#f26a10;background:rgba(242,106,16,.1);border-color:rgba(242,106,16,.22)}
+html[data-theme="bawwabaty"] .stile .ic{color:#f26a10}
+html[data-theme="bawwabaty"] .chip{border-color:rgba(242,106,16,.35)}
 html[data-theme="systemair"]{
   --bg:#f3f6fa; --bg-2:#e9eff6; --ink-rgb:12,40,76;
   --text:#0f1d33; --muted:#4d5d74; --faint:#7b889d;
@@ -479,7 +495,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
 
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
-  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609', systemair: '#f3f6fa', robechic: '#f7f3ec', sable: '#efe7da', claire: '#f6f4fb', racing: '#070708', taha: '#fff8ef' };
+  var THEMES = { noir: '#08080a', ivoire: '#f6f2eb', nuit: '#060a14', emeraude: '#050f0b', bordeaux: '#110609', systemair: '#f3f6fa', robechic: '#f7f3ec', sable: '#efe7da', claire: '#f6f4fb', racing: '#070708', taha: '#fff8ef', bawwabaty: '#f3f7fc' };
 
   var ICONS = {
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',

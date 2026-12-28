@@ -2041,6 +2041,96 @@ const PROFILES = [
   },
 
   {
+    // YASSINE FARHATE — Bawwabaty (agence de voyages), Errachidia Branch Manager — bilingue EN / AR — vraie carte client, ne pas supprimer
+    slug: "yassine-farhate",
+    lang: "en",
+    firstName: "Yassine",
+    lastName: "Farhate",
+    nameAr: "ياسين فرحات",
+    profession: "Errachidia Branch Manager",
+    company: "Bawwabaty · Tourism & Travel",
+    photo: "/photos/yassine-farhate.jpg",
+    description: "Your travel partner in Errachidia: Hajj and Umrah, organized tours in Morocco and abroad, flights, hotels and visas.\nA friendly welcome, personal follow-up and travellers who come back satisfied.",
+
+    phone: "+212 6 387 66 387",
+    phone2: "+212 5 357 93 583",
+    email: "Farhate@Bawwabaty.com",
+    address: "M11 BIS Kissaria Oued El Ahmar – rue Madghra 1, Errachidia",
+    mapsUrl: "https://maps.app.goo.gl/PzxE92WvaMZi92Zj6",
+
+    whatsapp: "+212638766387",
+    whatsappLabel: "Message on WhatsApp",
+    whatsappSubtitle: "Trips, prices, availability",
+    whatsappMessage: "Hello Mr. Farhate, I would like information about a trip: ",
+    servicesTitle: "Contact",
+    saveSubtitle: "Save the number in your phone",
+    website: "",
+    actions: [
+      { label: "Agency landline", sub: "+212 5 357 93 583 · Bawwabaty Errachidia", url: "tel:+212535793583", icon: "phone" },
+      { label: "X (Twitter)", sub: "@yassine_farhate", url: "https://x.com/yassine_farhate", icon: "x" },
+      { label: "Telegram", sub: "t.me/andostoller", url: "https://t.me/andostoller", icon: "telegram" }
+    ],
+
+    badgesTitle: "Our services",
+    badges: [
+      { label: "Hajj & Umrah", sub: "complete Hajj and Umrah trips", icon: "star" },
+      { label: "Organized tours", sub: "domestic & international trips", icon: "compass" },
+      { label: "Flight tickets", sub: "to every destination", icon: "plane" },
+      { label: "Hotels", sub: "in Morocco and abroad", icon: "bed" },
+      { label: "Tourist transport", sub: "comfortable transfers & tours", icon: "van" },
+      { label: "Visas", sub: "help with your visa file", icon: "doc" }
+    ],
+    chipGroups: [
+      { title: "Travel programs", items: ["Hajj", "Umrah", "Trips across Morocco", "International trips", "Group trips", "Family trips", "Honeymoons"] },
+      { title: "Why travel with us", items: ["Satisfied travellers", "Friendly, warm welcome", "Personal follow-up", "Advice before & during the trip"] }
+    ],
+
+    instagram: "yassinefarhate", facebook: "https://www.facebook.com/share/1GGmLKM2EK/", tiktok: "", linkedin: "", youtube: "", x: "", pinterest: "", snapchat: "https://snapchat.com/t/SNYi2skc",
+    otherSocials: [
+      { label: "Website", url: "https://www.bawwabaty.com", icon: "globe" }
+    ],
+    theme: "bawwabaty",
+
+    i18n: {
+      ar: {
+        firstName: "ياسين",
+        lastName: "فرحات",
+        nameAr: "Yassine Farhate",
+        profession: "مدير بوابتي الرشيدية",
+        company: "بوابتي للسياحة و السفر",
+        description: "شريككم في السفر بالرشيدية: الحج والعمرة، رحلات منظمة داخل المغرب وخارجه، تذاكر الطيران، الفنادق والتأشيرات.\nاستقبال ودود، مواكبة شخصية، وزبناء يعودون راضين.",
+        address: "M11 BIS قيسارية واد الأحمر – زنقة مدغرة 1، الرشيدية",
+        whatsappLabel: "راسلني على واتساب",
+        whatsappSubtitle: "الرحلات، الأثمنة، التوفر",
+        whatsappMessage: "السلام عليكم السيد فرحات، أريد معلومات عن رحلة: ",
+        servicesTitle: "تواصل معنا",
+        saveSubtitle: "حفظ الرقم في هاتفك",
+        actions: [
+          { label: "الهاتف الثابت للوكالة", sub: "0535793583", url: "tel:+212535793583", icon: "phone" },
+          { label: "إكس (تويتر)", sub: "@yassine_farhate", url: "https://x.com/yassine_farhate", icon: "x" },
+          { label: "تيليغرام", sub: "t.me/andostoller", url: "https://t.me/andostoller", icon: "telegram" }
+        ],
+        otherSocials: [
+          { label: "الموقع الإلكتروني", url: "https://www.bawwabaty.com", icon: "globe" }
+        ],
+        badgesTitle: "خدماتنا",
+        badges: [
+          { label: "الحج والعمرة", sub: "رحلات الحج والعمرة", icon: "star" },
+          { label: "رحلات منظمة", sub: "رحلات داخلية وخارجية", icon: "compass" },
+          { label: "تذاكر الطيران", sub: "إلى جميع الوجهات", icon: "plane" },
+          { label: "الفنادق", sub: "داخل وخارج المملكة", icon: "bed" },
+          { label: "النقل السياحي", sub: "تنقلات مريحة وجولات", icon: "van" },
+          { label: "التأشيرات", sub: "مساعدة في ملف التأشيرة", icon: "doc" }
+        ],
+        chipGroups: [
+          { title: "برامج الرحلات", items: ["الحج", "العمرة", "رحلات داخل المغرب", "رحلات خارج المغرب", "رحلات جماعية", "رحلات عائلية", "شهر العسل"] },
+          { title: "لماذا تسافر معنا", items: ["زبناء راضون", "استقبال ودود ومعاملة طيبة", "مواكبة شخصية", "نصائح قبل وأثناء الرحلة"] }
+        ]
+      }
+    }
+  },
+
+  {
     // HOUDA MABTOUL (El Jadida) — Secrétaire générale ESEF, Docteur en Sciences de Gestion — vraie carte client, ne pas supprimer
     slug: "houda-mabtoul",
     nameOneLine: true,
