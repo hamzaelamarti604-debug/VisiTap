@@ -214,6 +214,26 @@ export default {
         return json({ ok: true, slug: r.slug, data: merged });
       }
 
+      // Questionnaires clients (page /questionnaire-…) : lecture et enregistrement avec la clé secrète du lien.
+      // Seule l'empreinte de la clé est en base ; une clé inconnue ne crée jamais rien.
+      if (path === '/api/form' && request.method === 'POST') {
+        const body = await readJson(request);
+        if (!body || typeof body.key !== 'string' || body.key.length < 20 || body.key.length > 80) return json({ ok: false, error: 'Lien non reconnu.' }, 404);
+        const hash = await sha256(body.key);
+        if (body.set === undefined) {
+          const row = await env.DB.prepare('SELECT data FROM forms WHERE key_hash = ?').bind(hash).first();
+          return row ? json({ ok: true, data: JSON.parse(row.data) }) : json({ ok: false, error: 'Lien non reconnu.' }, 404);
+        }
+        const entries = body.set && typeof body.set === 'object' ? Object.entries(body.set) : [];
+        if (!entries.length || entries.length > 60 || !entries.every(([k, v]) => /^[a-z0-9_]{1,40}$/.test(k) && typeof v === 'string' && v.length <= 4000)) {
+          return json({ ok: false, error: 'Requête invalide.' }, 400);
+        }
+        const r = await env.DB.prepare(
+          "UPDATE forms SET data = json_patch(data, ?2), updated_at = datetime('now') WHERE key_hash = ?1 AND length(data) < 600000"
+        ).bind(hash, JSON.stringify(Object.fromEntries(entries))).run();
+        return r.meta.changes ? json({ ok: true }) : json({ ok: false, error: 'Lien non reconnu.' }, 404);
+      }
+
       return json({ ok: false, error: 'Adresse inconnue.' }, 404);
     } catch (e) {
       console.error('[VisiTap API]', e);

@@ -33,3 +33,11 @@ CREATE TABLE IF NOT EXISTS attempts (
   window_start INTEGER NOT NULL,
   failures     INTEGER NOT NULL DEFAULT 0
 );
+
+-- Questionnaires clients : une ligne par lien (empreinte SHA-256 de la clé), réponses en JSON.
+CREATE TABLE IF NOT EXISTS forms (
+  key_hash   TEXT PRIMARY KEY,
+  name       TEXT NOT NULL,
+  data       TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
