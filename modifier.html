@@ -284,6 +284,14 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     inp.type = 'tel'; inp.placeholder = '+212 6 XX XX XX XX'; inp.maxLength = 25;
     inp.removeAttribute('data-url'); inp.setAttribute('data-wa', url);
   }
+  /* Bouton d'appel (lien tel:) : le client voit et change un simple numéro. */
+  var TEL = /^tel:/i;
+  function telField(container, path, url) {
+    field(container, path, 'Numéro appelé', url.replace(TEL, ''));
+    var inp = container.lastChild;
+    inp.type = 'tel'; inp.placeholder = '+212 5 XX XX XX XX'; inp.maxLength = 25;
+    inp.removeAttribute('data-url'); inp.setAttribute('data-tel', url);
+  }
   function hasWaButton() { return (base.actions || []).some(function (a) { return a && WA.test(S(a.url)); }); }
   function urlEditable(v) { return !has(v) || vtUrlOk(S(v)); }
   function listItem(box, path, o, c, spec, title) {
@@ -295,6 +303,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       if (ctx.lang && (k === 'url' || k === 'copy')) return;   // liens : communs à toutes les langues
       if (k === 'url' && !urlEditable(o[k])) return;           // lien interne (catalogue PDF…) : non modifiable
       if (k === 'url' && WA.test(S(c ? c[k] : o[k]))) { waField(d, path + '.url', S(c ? c[k] : o[k])); return; }
+      if (k === 'url' && TEL.test(S(c ? c[k] : o[k]))) { telField(d, path + '.url', S(c ? c[k] : o[k])); return; }
       field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 });
     });
     (spec.strings || []).forEach(function (k) {
@@ -428,6 +437,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
         var num = waDigits(v);
         if ((num.length < 10 || num.length > 15) && !bad) { bad = 'Le numéro WhatsApp n’est pas correct (ex. +212 6 12 34 56 78).'; badInp = inp; }
         v = inp.getAttribute('data-wa').replace(WA, 'https://wa.me/' + num);
+      }
+      if (inp.hasAttribute('data-tel')) {
+        var old = inp.getAttribute('data-tel'), tel = waDigits(v);
+        if ((tel.length < 3 || tel.length > 15) && !bad) { bad = 'Le numéro de téléphone n’est pas correct (ex. +212 5 35 12 34 56).'; badInp = inp; }
+        v = v === old.replace(TEL, '') ? old : 'tel:' + (tel.length > 9 ? '+' : '') + tel;
       }
       var parts = inp.getAttribute('data-path').split('.'), o = data;
       for (var i = 0; i < parts.length - 1; i++) {

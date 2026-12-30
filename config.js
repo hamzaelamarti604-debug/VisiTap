@@ -2043,6 +2043,7 @@ const PROFILES = [
   {
     // YASSINE FARHATE — Bawwabaty (agence de voyages), Errachidia Branch Manager — bilingue EN / AR — vraie carte client, ne pas supprimer
     slug: "yassine-farhate",
+    editable: true,                     // espace de modification (/modifier) — ouvert le 30 déc. 2026
     lang: "en",
     firstName: "Yassine",
     lastName: "Farhate",
