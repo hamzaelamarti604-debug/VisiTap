@@ -757,7 +757,8 @@ html[dir="rtl"] .hours .ht{text-align:left}
     if (b) return b;
     return location.protocol === 'file:' ? '' : location.origin;
   }
-  function profileUrl(slug) { return siteBase() + '/' + encodeURIComponent(slug); }
+  var URL_PATH = Object.create(null);   // slug → écriture du lien affichée (ex. « Rachid-rmidi »)
+  function profileUrl(slug) { return siteBase() + '/' + encodeURIComponent(URL_PATH[slug] || slug); }
   function fullName(p, slug) { return [str(p.firstName), str(p.lastName)].filter(Boolean).join(' ') || str(p.company) || slug; }
   // Nom : nameScale (taille), nameOneLine (une seule ligne), nameParts [{ text, gold }] (mots en doré)
   function nameStyle(p) {
@@ -826,6 +827,11 @@ html[dir="rtl"] .hours .ht{text-align:left}
       if (!/^[a-z0-9][a-z0-9\-_]*$/.test(s)) console.warn('[VisiTap] Slug « ' + s + ' » : utilisez uniquement minuscules, chiffres et tirets.');
       if (map[s]) { console.warn('[VisiTap] Slug en double « ' + s + ' » (profil n°' + (i + 1) + ') : seul le premier est utilisé.'); return; }
       map[s] = p;
+    });
+    // Anciens liens (aliases) : ils ouvrent le même profil, puis l'adresse affichée devient le lien actuel
+    list.forEach(function (p) {
+      if (!p || typeof p !== 'object' || !Array.isArray(p.aliases)) return;
+      p.aliases.forEach(function (a) { var k = normSlug(a); if (k && !map[k]) map[k] = p; });
     });
     return map;
   }
@@ -1565,6 +1571,15 @@ html[dir="rtl"] .hours .ht{text-align:left}
       return renderHome();
     }
     if (index[slug]) {
+      var canon = normSlug(index[slug].slug) || slug, shown = str(index[slug].urlPath) || canon;
+      if (str(index[slug].urlPath)) URL_PATH[canon] = shown;
+      if (canon !== slug || str(index[slug].urlPath)) {
+        var segs0 = location.pathname.split('/').filter(Boolean);
+        if (location.protocol !== 'file:' && !/[?&]p=/.test(location.search) && segs0.length === 1 && segs0[0] !== shown) {
+          try { history.replaceState(null, '', '/' + shown + location.search + location.hash); } catch (e) {}
+        }
+        slug = canon;
+      }
       if (index[slug].editable === true && brand.editsEnabled !== false) return loadEdits(index[slug], slug);
       tapGo(index[slug]);
       renderLocalized(index[slug], slug);

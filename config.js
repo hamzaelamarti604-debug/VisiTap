@@ -2715,7 +2715,9 @@ const PROFILES = [
 
   {
     // DR. JALAL ACHRAF BOUKHALF (Rabat) — profil personnel, bilingue FR / AR — vraie carte client, ne pas supprimer
-    slug: "jalal-achraf-boukhalf",
+    slug: "rachid-rmidi",
+    urlPath: "Rachid-rmidi",            // écriture du lien demandée par le client
+    aliases: ["jalal-achraf-boukhalf"], // ancien lien des cartes (NFC + QR) : il ouvre ce profil et affiche /Rachid-rmidi
     firstName: "Maître Rachid",
     lastName: "Rmidi",
     nameAr: "الأستاذ رشيد الرميدي",
@@ -2778,6 +2780,28 @@ const PROFILES = [
         ],
         chipGroups: [
           { title: "مجالات التدخل", items: ["تحرير الشكايات", "الوساطة الاجتماعية", "الاستشارة القانونية", "قانون الأسرة", "القانون الإداري", "الصفقات العمومية", "المدني والتجاري", "الشركات", "العقار", "الجنائي", "الجنحي"] }
+        ]
+      },
+      en: {
+        firstName: "Maître Rachid",
+        lastName: "Rmidi",
+        descriptionCollapse: 2,
+        description: "Maître Rachid Rmidi holds a diploma as an auxiliary nursing technician, as well as a diploma as a professional press correspondent.\n\nHe is a member of the Bureau of the Moroccan Red Crescent – Salé Prefectural Committee. He also serves as an international officer and member of the International Red Cross and Red Crescent Movement. He is, moreover, the founding president of the National Authority for First Aid and Rescue.\n\nHe also holds an international-level 1st Dan black belt in Taekwondo.\n\nProfessionally, he worked in a law firm under the Rabat Bar Association as a clerk in charge of legal procedures.\n\nHe currently works as a public scribe, social mediator and advisor on administrative procedures and legal consultations.",
+        address: "Rabat, Morocco",
+        whatsappLabel: "Book an appointment",
+        whatsappSubtitle: "Via the office secretariat",
+        whatsappMessage: "Hello, I would like to book an appointment with Maître Rmidi regarding: ",
+        servicesTitle: "Contact",
+        saveSubtitle: "Save Maître Rmidi to your phone",
+        badgesTitle: "At a glance",
+        badges: [
+          { label: "University diploma", sub: "specialised technician", icon: "grad" },
+          { label: "Red Crescent", sub: "registered member", icon: "heart" },
+          { label: "18+ years", sub: "of field experience", icon: "trophy" },
+          { label: "Confidentiality", sub: "professional secrecy", icon: "shield" }
+        ],
+        chipGroups: [
+          { title: "Areas of practice", items: ["Drafting complaints", "Social mediation", "Legal consultation", "Family law", "Administrative law", "Public procurement", "Civil & commercial", "Companies", "Real estate", "Criminal", "Misdemeanours"] }
         ]
       }
     }
