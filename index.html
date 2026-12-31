@@ -240,6 +240,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .company{margin:8px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;color:var(--muted)}
 .company.like-name{font-style:normal;font-weight:600;letter-spacing:.005em;font-size:16px;text-wrap:balance}
 .desc{margin:18px auto 0;max-width:33ch;font-size:15px;line-height:1.7;color:var(--muted);text-wrap:pretty}
+.desc-more{display:block;margin:10px auto 0;padding:6px 14px;border:0;background:none;color:var(--gold);font:600 14px/1 inherit;font-family:inherit;letter-spacing:.02em;cursor:pointer}
+.desc-more::after{content:' \2193'}.desc-more[aria-expanded="true"]::after{content:' \2191'}
 
 /* ---------- Bouton principal ---------- */
 .cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;
@@ -602,6 +604,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
   // Langue de l'interface : « fr » par défaut ; l'anglais n'est utilisé que pour les profils bilingues (champ i18n)
   var LANG = 'fr';
   var UI_EN = {
+    'Lire plus': 'Read more', 'Lire moins': 'Read less',
     'Ajouter aux contacts': 'Save contact', 'Enregistrer le numéro dans votre téléphone': 'Save the number to your phone',
     'Écrire un message': 'Send a message', 'Site web': 'Website', 'Avis Google': 'Google reviews', 'Laisser un avis Google': 'Leave a Google review',
     'Consulter ou laisser un avis': 'Read or leave a review', 'Services': 'Services', 'Galerie': 'Gallery',
@@ -618,6 +621,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
     'Nos entreprises': 'Our companies', 'Notre flotte': 'Our fleet', 'Visiter le site': 'Visit website', 'Photo de ': 'Photo of '
   };
   var UI_AR = {
+    'Lire plus': 'اقرأ المزيد', 'Lire moins': 'عرض أقل',
     'Ajouter aux contacts': 'إضافة إلى جهات الاتصال', 'Enregistrer le numéro dans votre téléphone': 'حفظ الرقم في هاتفك',
     'Écrire un message': 'أرسل رسالة', 'Site web': 'الموقع الإلكتروني', 'Avis Google': 'تقييمات Google', 'Laisser un avis Google': 'اترك تقييمك على Google',
     'Consulter ou laisser un avis': 'اطّلع على التقييمات أو أضف تقييمك', 'Services': 'الخدمات', 'Galerie': 'معرض الصور',
@@ -633,6 +637,16 @@ html[dir="rtl"] .hours .ht{text-align:left}
     'QR code indisponible.': 'رمز QR غير متوفر.', 'Faites glisser pour voir plus →': '← اسحب لرؤية المزيد',
     'Nos entreprises': 'شركاتنا', 'Notre flotte': 'أسطولنا', 'Visiter le site': 'زيارة الموقع', 'Photo de ': 'صورة '
   };
+  // descriptionCollapse: N (facultatif) -> n'affiche que les N premiers paragraphes, puis un bouton « Lire plus »
+  function descBlock(text, n) {
+    var paras = text.split(/\n\s*\n/);
+    var pre = text.indexOf('\n') >= 0 ? 'white-space:pre-line' : null;
+    if (!n || paras.length <= n) return el('p', { class: 'desc', style: pre }, text);
+    var rest = el('p', { class: 'desc', style: 'white-space:pre-line;display:none;margin-top:0' }, '\n' + paras.slice(n).join('\n\n'));
+    var btn = el('button', { class: 'desc-more', type: 'button', 'aria-expanded': 'false' }, T('Lire plus'));
+    btn.addEventListener('click', function () { var open = rest.style.display === 'none'; rest.style.display = open ? 'block' : 'none'; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? T('Lire moins') : T('Lire plus'); });
+    return el('div', null, el('p', { class: 'desc', style: 'white-space:pre-line;margin-bottom:0' }, paras.slice(0, n).join('\n\n')), rest, btn);
+  }
   function T(s) { return LANG === 'en' && UI_EN[s] ? UI_EN[s] : (LANG === 'ar' && UI_AR[s] ? UI_AR[s] : s); }
   function el(tag, props) {
     var n = document.createElement(tag);
@@ -1298,7 +1312,7 @@ html[dir="rtl"] .hours .ht{text-align:left}
       nameAr ? el('p', { class: 'name-ar', lang: 'ar', dir: 'rtl' }, nameAr) : null,
       profession ? el('p', { class: 'role' }, profession) : null,
       company ? el('p', { class: 'company' + (p.companyLikeName ? ' like-name' : '') }, company) : null,
-      description ? el('p', { class: 'desc', style: description.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, description) : null,
+      description ? descBlock(description, +p.descriptionCollapse || 0) : null,
       descriptionAr ? el('p', { class: 'desc-ar', lang: 'ar', dir: 'rtl', style: descriptionAr.indexOf('\n') >= 0 ? 'white-space:pre-line' : null }, descriptionAr) : null));
 
     // Bouton principal : « Ajouter aux contacts » (par défaut) ou WhatsApp si primaryAction: "whatsapp"

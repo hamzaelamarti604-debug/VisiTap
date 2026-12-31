@@ -2722,6 +2722,7 @@ const PROFILES = [
     profession: "",
     company: "",
     photo: "/photos/jalal-achraf-boukhalf.jpg",
+    descriptionCollapse: 2,
     description: "Maître Rachid Rmidi est titulaire d’un diplôme de technicien en infirmiers auxiliaires, ainsi que d’un diplôme de correspondant de presse professionnelle.\n\nIl est membre du Bureau du Croissant-Rouge Marocain – Comité préfectoral de Salé. Il exerce également en qualité de cadre international et de membre du Mouvement international de la Croix-Rouge et du Croissant-Rouge. Il est par ailleurs président fondateur de l’Instance Nationale de Secourisme et de Sauvetage.\n\nIl est également titulaire d’une ceinture noire, 1er Dan, de niveau international en Taekwondo.\n\nSur le plan professionnel, il a exercé au sein d’un cabinet d’avocats relevant du Barreau de Rabat, en qualité de secrétaire chargé des procédures juridiques.\n\nActuellement, il exerce en tant qu’écrivain public, médiateur social et conseiller en matière de démarches administratives et de consultations juridiques.",
 
     phone: "+212 6 61 07 76 71",
@@ -2760,6 +2761,7 @@ const PROFILES = [
         nameAr: "Maître Rachid Rmidi",
         profession: "",
         company: "",
+        descriptionCollapse: 0,
         description: "الأستاذ رشيد الرميدي حاصل على شهادة تقني ممرض مساعد، ودبلوم مراسل صحافي محترف، وكذا عضو بمكتب الهلال الأحمر المغربي لجنة عمالة سلا، إطار دولي وعضو في منظمة الصليب الأحمر الدولي والهلال الأحمر، وكذا رئيس مؤسس للهيئة الوطنية للإسعاف والإنقاذ.\n\nحاصل على حزام أسود درجة أولى دولي في رياضة التايكواندو.\n\nاشتغل في مكتب المحاماة التابع لهيئة المحامين بالرباط «كاتب الإجراءات»، وهو الآن يشتغل كاتبًا عموميًا ووسيطًا اجتماعيًا، ويقدّم الاستشارات الإدارية والقانونية.",
         address: "الرباط، المغرب",
         whatsappLabel: "حجز موعد",
