@@ -142,6 +142,7 @@ const view=v=>{
   return[back('Toutes les pièces',{l:1}),E('h2',{textContent:'Pièce '+v.p}),field(k+'nom','Nom de la pièce'),field(k+'arabe','Son nom en arabe, si elle en a un'),E('div',{className:'two'},field(k+'prix','Prix en AED'),field(k+'photos','Numéro des photos')),
   lab('Type',pick(k+'type',['Caftan','Gandoura','Autre'])),lab('Pour quelle occasion ?',pick(k+'occasion',['Ramadan','Aïd'],true)),
   E('div',{className:'two',style:'margin-top:10px'},field(k+'couleur','Couleur'),field(k+'tissu','Tissu'),field(k+'doublure','Doublure'),field(k+'broderie','Broderie')),
+  lab('La ceinture est-elle incluse ?',pick(k+'ceinture',['Oui','Non','Pas de ceinture'])),lab('Comment la nettoyer ?',pick(k+'nettoyage',['Nettoyage à sec','Lavage à la main','Machine, programme délicat'])),
   lab('Combien en avez-vous dans chaque taille ?',E('div',{className:'five'},...['XS','S','M','L','XL'].map(s=>E('label',{},s,text(k+'qte_'+s.toLowerCase()))))),
   lab('Possible aussi',pick(k+'aussi',['Sur mesure','Dans une autre couleur'],true)),lab('Son histoire en une ou deux phrases',E('div',{style:'margin-top:8px'},text(k+'histoire','Son histoire',3))),
   v.p<n?next('Pièce suivante',{p:v.p+1}):next('Voir toutes les pièces',{l:1})]}
