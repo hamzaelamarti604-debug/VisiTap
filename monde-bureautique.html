@@ -161,7 +161,7 @@ a{color:inherit;text-decoration:none}
 <div class="toast" id="toast"></div>
 <script>
 (function(){
- var URL_="https://visitap.carte-ma.workers.dev/monde-bureautique", VCF="BEGIN:VCARD\r\nVERSION:3.0\r\nN:BENHAYOUN;Souhail;;;\r\nFN:Souhail BENHAYOUN - MONDE BUREAUTIQUE\r\nORG:MONDE BUREAUTIQUE\r\nTITLE:Dirigeant\r\nTEL;TYPE=CELL,VOICE:+212661366879\r\nEMAIL;TYPE=WORK:d.mondebureautique@gmail.com\r\nURL:https://www.mondebureautique.com\r\nADR;TYPE=WORK:;;54 rue d'Agadir;Casablanca;;20140;Maroc\r\nNOTE:https://visitap.carte-ma.workers.dev/monde-bureautique\r\nEND:VCARD";
+ var URL_="https://visitap.carte-ma.workers.dev/monde-bureautique", VCF="BEGIN:VCARD\r\nVERSION:3.0\r\nN:BENHAYOUN;Souhail;;;\r\nFN:Souhail BENHAYOUN\r\nORG:MONDE BUREAUTIQUE\r\nTITLE:Chargé d’affaires\r\nTEL;TYPE=WORK,VOICE:+212522471571\r\nTEL;TYPE=CELL,VOICE:+212661366879\r\nEMAIL;TYPE=WORK:d.mondebureautique@gmail.com\r\nEMAIL;TYPE=WORK:contact@mondebureautique.ma\r\nADR;TYPE=WORK:;;54 rue d’Agadir;Casablanca;;20140;Maroc\r\nURL;TYPE=WORK:https://www.mondebureautique.ma\r\nURL:https://www.mondebureautique.com\r\nEND:VCARD\r\n";
  function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
  document.getElementById('save').onclick=function(){
   var b=new Blob([VCF],{type:'text/vcard;charset=utf-8'}),a=document.createElement('a');
