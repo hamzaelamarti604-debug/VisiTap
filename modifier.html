@@ -242,6 +242,24 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   /* ---------- Construction du formulaire (seulement ce que la carte contient déjà) ---------- */
   var LABELS = { label: 'Texte', sub: 'Sous-titre', url: 'Lien', copy: 'Texte copié', days: 'Jours', time: 'Heures', note: 'Remarque',
     title: 'Titre', text: 'Texte', name: 'Nom', role: 'Fonction', whatsapp: 'WhatsApp', subtitle: 'Sous-titre', message: 'Message WhatsApp pré-rempli' };
+  /* Profils « openSlots: true » : cases libres laissées vides dans config.js, que le client remplit lui-même.
+     Une case vide ne s'affiche pas sur la carte. Ces exemples apparaissent en gris dans les cases vides. */
+  var HINTS = {
+    firstName: 'votre prénom', lastName: 'votre nom', profession: 'votre fonction', company: 'votre société', description: 'présentez-vous en quelques lignes',
+    phone: '+212 6 XX XX XX XX', phone2: '+212 6 XX XX XX XX', whatsapp: '+212 6 XX XX XX XX', email: 'nom@exemple.com',
+    address: 'adresse du bureau', mapsUrl: 'https://maps.app.goo.gl/…', website: 'https://www.votresite.com', googleReviewsUrl: 'https://g.page/…', appointmentUrl: 'https://…',
+    instagram: '@votrecompte', facebook: 'lien de votre page', tiktok: '@votrecompte', linkedin: 'lien de votre profil', youtube: 'lien de votre chaîne', snapchat: '@votrecompte', x: '@votrecompte', pinterest: '@votrecompte',
+    'actions.label': 'ex. Nos projets', 'actions.sub': 'ex. Voir les photos', 'actions.url': 'https://…',
+    'badges.label': 'nom du service', 'badges.sub': 'petit détail, facultatif',
+    'hours.days': 'ex. Lundi – Vendredi', 'hours.time': 'ex. 9h – 18h', 'hours.note': 'facultatif',
+    'companies.text': 'présentez votre société', 'companies.url': 'https://…'
+  };
+  var SLOT_NOTE = {
+    actions: 'Un bouton s’affiche quand son texte ET son lien sont remplis. Laissez vide pour ne pas l’afficher.',
+    badges: 'Écrivez un service par case. Une case vide ne s’affiche pas.',
+    hours: 'Remplissez les jours et les heures. Une ligne vide ne s’affiche pas.',
+    companies: 'Présentez votre société ici.'
+  };
   var LONG = { description: 1, text: 1, message: 1, whatsappMessage: 1, badgesIntro: 1 };
   function field(container, path, label, value, opts) {
     opts = opts || {};
@@ -259,6 +277,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     if (isInput && /^(phone2?|whatsapp)$/.test(key)) inp.type = 'tel';
     if (isInput && key === 'email') inp.type = 'email';
     if (opts.req) inp.setAttribute('data-req', '1');
+    if (base.openSlots) { var ht = HINTS[path] || HINTS[path.replace(/\.\d+\./, '.')]; if (ht) inp.placeholder = '(à remplir : ' + ht + ')'; }
     container.appendChild(l); container.appendChild(inp);
   }
   function card(title, note) {
@@ -279,10 +298,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     return /^0\d{9}$/.test(d) ? '212' + d.slice(1) : d;
   }
   function waField(container, path, url) {
-    field(container, path, 'Numéro WhatsApp', '+' + url.match(WA)[1]);
+    var m = url.match(WA);   // vide : case libre « waSlot », le client écrit juste son numéro
+    field(container, path, 'Numéro WhatsApp', m ? '+' + m[1] : '');
     var inp = container.lastChild;
     inp.type = 'tel'; inp.placeholder = '+212 6 XX XX XX XX'; inp.maxLength = 25;
-    inp.removeAttribute('data-url'); inp.setAttribute('data-wa', url);
+    inp.removeAttribute('data-url'); inp.setAttribute('data-wa', m ? url : 'https://wa.me/0');
   }
   /* Bouton d'appel (lien tel:) : le client voit et change un simple numéro. */
   var TEL = /^tel:/i;
@@ -302,9 +322,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       if (!(k in o)) return;
       if (ctx.lang && (k === 'url' || k === 'copy')) return;   // liens : communs à toutes les langues
       if (k === 'url' && !urlEditable(o[k])) return;           // lien interne (catalogue PDF…) : non modifiable
+      if (k === 'url' && o.waSlot) { waField(d, path + '.url', S(c ? c[k] : o[k])); d.lastChild.setAttribute('data-opt', '1'); d.lastChild.placeholder = '(à remplir : 06 XX XX XX XX)'; return; }
       if (k === 'url' && WA.test(S(c ? c[k] : o[k]))) { waField(d, path + '.url', S(c ? c[k] : o[k])); return; }
       if (k === 'url' && TEL.test(S(c ? c[k] : o[k]))) { telField(d, path + '.url', S(c ? c[k] : o[k])); return; }
-      field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 });
+      field(d, path + '.' + k, LABELS[k] || k, c ? c[k] : o[k], { req: spec.req.indexOf(k) >= 0 && has(o[k]) });   // case libre (vide à l'origine) : peut rester vide
     });
     (spec.strings || []).forEach(function (k) {
       if (!Array.isArray(o[k])) return;
@@ -320,11 +341,12 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     var arr = src[k];
     if (!Array.isArray(arr) || !arr.length) return;
     if (ctx.lang && k === 'otherSocials') return;
-    var c = card(title, 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer' + (k === 'fleet' ? ', ou changer une photo' : '') + ', écrivez à VisiTap.');
+    var c = card(title, base.openSlots && SLOT_NOTE[k] ? SLOT_NOTE[k] : 'Modifiez le texte de chaque élément. Pour en ajouter ou en retirer' + (k === 'fleet' ? ', ou changer une photo' : '') + ', écrivez à VisiTap.');
     if (titleKey && has(src[titleKey])) field(c, titleKey, 'Titre de la section', val[titleKey], { req: 1 });
     if (k === 'badges' && has(src.badgesIntro)) field(c, 'badgesIntro', 'Texte de présentation', val.badgesIntro);
     arr.forEach(function (o, i) {
       var t = typeof o === 'string' ? o : S(o && (o.label || o.title || o.name || o.days));
+      if (!t && val[k][i]) t = S(val[k][i].label || val[k][i].title || val[k][i].name || val[k][i].days) || 'Case libre';
       listItem(c, k + '.' + i, o, val[k][i], VT_LISTS[k], (i + 1) + '. ' + vtNoBidi(t));
     });
   }
@@ -385,7 +407,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     field(c, 'firstName', 'Prénom', cur.firstName); field(c, 'lastName', 'Nom', cur.lastName);
     field(c, 'profession', 'Métier / fonction', cur.profession); field(c, 'company', 'Entreprise', cur.company);
     field(c, 'description', 'Description', cur.description);
-    c = card('Coordonnées');
+    c = card('Coordonnées', base.openSlots ? 'Une case vide ne s’affiche pas sur votre carte. Pour la localisation : ouvrez Google Maps, touchez « Partager » puis « Copier le lien », et collez-le ici.' : '');
     field(c, 'phone', 'Téléphone', cur.phone); field(c, 'phone2', 'Deuxième téléphone', cur.phone2);
     // WhatsApp déjà présent en bouton : pas de deuxième champ, le numéro se change dans « Boutons et liens ».
     if (has(base.whatsapp) || !hasWaButton()) field(c, 'whatsapp', 'WhatsApp', cur.whatsapp);
@@ -395,7 +417,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
     field(c, 'email', 'E-mail', cur.email); field(c, 'address', 'Adresse', cur.address);
     field(c, 'mapsUrl', 'Lien Google Maps', cur.mapsUrl); field(c, 'website', 'Site web', cur.website);
     if (has(base.appointmentUrl)) { field(c, 'appointmentUrl', 'Lien de prise de rendez-vous', cur.appointmentUrl); if ('appointmentLabel' in base) field(c, 'appointmentLabel', 'Texte du bouton rendez-vous', cur.appointmentLabel); }
-    if (has(base.googleReviewsUrl)) field(c, 'googleReviewsUrl', 'Lien des avis Google', cur.googleReviewsUrl);
+    if (has(base.googleReviewsUrl) || base.openSlots) field(c, 'googleReviewsUrl', 'Lien des avis Google', cur.googleReviewsUrl);
     if (base.team && Array.isArray(base.team.members) && base.team.members.length) {
       c = card('Équipe (contacts WhatsApp)', 'Modifiez les noms, fonctions et numéros. Pour ajouter ou retirer une personne, écrivez à VisiTap.');
       ['label', 'subtitle', 'message'].forEach(function (k) { if (k in base.team) field(c, 'team.' + k, LABELS[k], cur.team[k], { req: k === 'label' }); });
@@ -433,7 +455,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
       var v = inp.value.trim(), lab = inp.getAttribute('data-label');
       if (inp.getAttribute('data-req') && !v && !bad) { bad = 'Ce texte ne peut pas être vide : « ' + lab + ' ».'; badInp = inp; }
       if (inp.getAttribute('data-url') && v && !vtUrlOk(v) && !bad) { bad = 'Le lien « ' + lab + ' » doit commencer par https://'; badInp = inp; }
-      if (inp.hasAttribute('data-wa')) {
+      if (inp.hasAttribute('data-wa') && !(inp.hasAttribute('data-opt') && !v)) {
         var num = waDigits(v);
         if ((num.length < 10 || num.length > 15) && !bad) { bad = 'Le numéro WhatsApp n’est pas correct (ex. +212 6 12 34 56 78).'; badInp = inp; }
         v = inp.getAttribute('data-wa').replace(WA, 'https://wa.me/' + num);

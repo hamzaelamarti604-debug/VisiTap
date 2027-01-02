@@ -2041,6 +2041,68 @@ const PROFILES = [
   },
 
   {
+    // JALAL MOKHTARI — Terraprom (promotion immobilière) — vraie carte client, ne pas supprimer
+    // Cases libres : une case vide ne s'affiche pas ; le client les remplit lui-même sur /modifier.
+    slug: "jalal-mokhtari",
+    firstName: "Jalal",
+    lastName: "Mokhtari",
+    profession: "Commercial",
+    company: "TERRAPROM",
+    photo: "/photos/jalal-mokhtari.png",
+    vcardPhoto: false,
+    description: "Commercial chez TERRAPROM, société de promotion immobilière.\nJe vous accompagne dans votre projet immobilier : contactez-moi par téléphone, WhatsApp ou e-mail.",
+
+    phone: "+212 6 66 05 63 56", phone2: "+212 6 61 97 57 06", email: "jalal.mokhtari81@gmail.com", address: "", mapsUrl: "",
+
+    whatsapp: "+212666056356", whatsappLabel: "WhatsApp", whatsappSubtitle: "06 66 05 63 56",
+    whatsappMessage: "Bonjour M. Mokhtari, je souhaite des informations sur vos projets immobiliers.",
+    website: "",
+    appointmentUrl: "", appointmentLabel: "",
+    googleReviewsUrl: "",
+
+    servicesTitle: "Contact",
+    actions: [
+      { label: "Téléphone 1", sub: "06 66 05 63 56", url: "tel:+212666056356", icon: "phone" },
+      { label: "Téléphone 2", sub: "06 61 97 57 06", url: "tel:+212661975706", icon: "phone" },
+      { label: "WhatsApp 2", sub: "Écrire un message", url: "", icon: "whatsapp", waSlot: true },   // case libre : le client écrit juste son numéro
+      { label: "", sub: "", url: "", icon: "link" },
+      { label: "", sub: "", url: "", icon: "link" },
+      { label: "", sub: "", url: "", icon: "link" }
+    ],
+
+    companiesTitle: "La société",
+    companies: [
+      { name: "TERRAPROM", text: "TERRAPROM est une société de promotion immobilière.", url: "" }
+    ],
+
+    badgesTitle: "Nos services",
+    badges: [
+      { label: "Promotion immobilière", sub: "", icon: "city" },
+      { label: "", sub: "", icon: "home" },
+      { label: "", sub: "", icon: "key" },
+      { label: "", sub: "", icon: "check" },
+      { label: "", sub: "", icon: "check" },
+      { label: "", sub: "", icon: "check" },
+      { label: "", sub: "", icon: "check" },
+      { label: "", sub: "", icon: "check" }
+    ],
+
+    hours: [
+      { days: "", time: "", note: "" },
+      { days: "", time: "", note: "" },
+      { days: "", time: "", note: "" }
+    ],
+
+    instagram: "", facebook: "", tiktok: "", linkedin: "",
+    youtube: "", x: "", snapchat: "", pinterest: "",
+    otherSocials: [],
+
+    editable: true,                     // espace de modification (/modifier)
+    openSlots: true,                    // /modifier montre les cases vides avec « (à remplir : …) »
+    theme: "terraprom"
+  },
+
+  {
     // YASSINE FARHATE — Bawwabaty (agence de voyages), Errachidia Branch Manager — bilingue EN / AR — vraie carte client, ne pas supprimer
     slug: "yassine-farhate",
     editable: true,                     // espace de modification (/modifier) — ouvert le 30 déc. 2026
